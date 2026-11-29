@@ -1510,6 +1510,35 @@ Decided November 22, 2026, before the hypotheses.
   tenth by hand would leave it unlike the other nine tenths, would miss errors both models share,
   and would happen after coded results exist. Area 4 is unchanged: a hit counts only when both
   models find it.
+- **Three tiers of questions** (November 29, 2026). Primary questions are few and fixed exactly
+  before the holdout check. Secondary questions are stated predictions, reported whatever the
+  result. Exploratory questions are described with no prediction. Each is labelled in the
+  registration.
+- **The framing.** The study asks whether apologetic arguments built on NDE content, such as
+  Miller's, hold up against base rates in what submitters wrote. Whether life continues after
+  death is out of its scope, either way: results that fit conditioning are reported as fitting
+  it, never as evidence on that question. The competing explanations are named before any
+  result is seen (cultural conditioning; Catholic or Orthodox-style realism; Protestant-style
+  realism; divine accommodation; God starting people on a search; non-Christians reluctant to
+  report), with what each predicts, and with what the data can't separate: accommodation
+  predicts the same frequencies as conditioning, and reluctance to report can be named but not
+  measured.
+- **Both versions of conditioning are registered, each with its own prediction for Mary.**
+  Priming (people meet whom they were primed to meet) predicts more Marian figures, named or not,
+  among Catholics and Orthodox than among Protestants and the unaffiliated. Reading a shared core
+  through one's own framework predicts unidentified radiant women who interact with the
+  experiencer at similar rates in every group, with Catholics and Orthodox naming them Mary more
+  often. Telling the two apart needs Mary's first level, so the Marian pass is piloted and run on
+  its flagged accounts before the analysis.
+- **The primary questions:** the rate of Jesus encounters across the dataset against Miller's 18
+  percent; Jesus claims among people with no Christian background against other religions'
+  figures among Christians, within a table crossing prior affiliation with the majority religion
+  of the person's country (the non-Christian, non-Christian-majority cell declared descriptive
+  and underpowered in advance, with "insufficient data" a possible result); and Mary across
+  Catholics and Orthodox, Protestants, and the unaffiliated, counted from explicit
+  identifications alone and again with hedged ones and resemblances. Still to fix: the rung that
+  matches Miller's definition and his denominator, whether each question has a predicted
+  direction, and what result would count as support for Miller's argument.
 
 ## Pre-registered tables
 
