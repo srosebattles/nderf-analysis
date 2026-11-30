@@ -1536,9 +1536,35 @@ Decided November 22, 2026, before the hypotheses.
   of the person's country (the non-Christian, non-Christian-majority cell declared descriptive
   and underpowered in advance, with "insufficient data" a possible result); and Mary across
   Catholics and Orthodox, Protestants, and the unaffiliated, counted from explicit
-  identifications alone and again with hedged ones and resemblances. Still to fix: the rung that
-  matches Miller's definition and his denominator, whether each question has a predicted
-  direction, and what result would count as support for Miller's argument.
+  identifications alone and again with hedged ones and resemblances. Still to fix: whether the
+  cross-tradition and Mary questions have a predicted direction.
+- **Miller's figures, matched** (November 30, 2026). Miller read 141 consecutive NDERF cases, a
+  fifth of which brought up Jesus; after setting aside drug experiences, dreams and visions,
+  attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
+  self-contradiction, authors selling books), 18 of the remaining 100 claimed to see Jesus,
+  meaning a distinct being recognized by appearance or by knowing, not a light taken for him.
+  - His 18 percent is matched by the share of people with a qualifying experience who report an
+    encounter with a Jesus claim of any certainty. His warning signs aren't exclusions here, so a
+    sensitivity analysis approximates them by dropping pages with a hallucination-linked
+    condition or a public telling in a book. His fifth of all 141 is matched by the same rung over
+    every page, and by the rung for any affirmative mention of Jesus, since "brought up" may be
+    broader than "saw."
+  - The registered prediction is that his figure doesn't replicate: the whole dataset's 95
+    percent interval lies entirely below 18 percent. His own 18 of 100 spans roughly 12 to 27
+    percent, so an interval below about 12 percent is also reported as the stronger reading, a
+    gap his sample size can't explain. If his 141 cases can be identified, they are coded too, to
+    show whether a gap comes from his sample or from the definition.
+  - Stated as support for his argument: an interval that includes 18 percent or lies above it.
+    Two secondary questions test his other claims. Against Kenneth Ring's expectation that a
+    light is simply read as Jesus, Jesus encounters are mostly a distinct being identified
+    during the experience, by recognition, appearance, or knowing, rather than a being of light
+    named afterward (from each claim's timing and means, and whether the same encounter carries a
+    being-of-light claim). And within NDERF, the Jesus rate is set beside the rates of meeting
+    deceased people and of a life review, the latter read by rule from the questionnaire's item
+    on scenes from the past, which also gives a check against published life-review rates.
+  - His five explanations join the framing: his first is realism; his second and third are the
+    two versions of conditioning; his fourth is accommodation; his fifth, deceptive spirits, is
+    named, with the note that it predicts what realism does.
 
 ## Pre-registered tables
 
