@@ -1550,6 +1550,45 @@ Decided November 22, 2026, before the hypotheses.
   Christians), so the data can't separate those two either. Mary encounters are expected to be
   relatively rare; if conditioning were the whole story, Catholics should report her
   markedly more often, so her relative absence would point away from it.
+- **The secondary questions** (November 30, 2026), each reported whatever the result:
+  - Creedal doctrine: fewer than 1 percent of people with a qualifying experience report the
+    experience itself conveying, showing, or teaching any of six creedal doctrines (the virgin
+    birth, the resurrection of Jesus, a general resurrection, a final judgment, the Trinity, the
+    divinity of Jesus), checked separately for affirming and for denying or reinterpreting, and
+    holding if the upper end of the 95 percent interval is below 1 percent. Each doctrine is also
+    reported alone, and people's own views before or after are reported with no threshold: the
+    practice set showed them on several pages of fifty, all as views held afterward, and none
+    from an experience.
+  - The dead against the living: earlier studies find that people met in NDEs are
+    disproportionately dead, so the expectation is that among people known in life who are met
+    as part of the experience (those physically present excluded), the dead outnumber the
+    living, the interval for their share lying above half. High rates of living people would
+    weigh toward hallucination and against realist readings of the encounters, a reading that
+    bears on the apologetic argument, not on whether life continues after death.
+  - Animals: dead against living animals the person knew; every case where the person didn't
+    know the animal had died, listed and read; and the ratio of dead pets to dead people, set
+    beside Hyland's UK figure of about two-fifths as context only, since UK pet ownership is a
+    loose benchmark for a mostly American corpus.
+  - How and when Jesus is identified, by prior affiliation, expecting non-Christians to skew
+    toward identifying him afterward; people whose religion changed after the experience are
+    flagged.
+  - Mary within Catholic cultures, by the country groups, and among Catholics who state a prior
+    devotion to her against other Catholics, a measure flagged as weak since it's coded only
+    when stated.
+  - Non-religious historical figures in fewer than 1 percent of accounts, mostly hedged or as
+    resemblances; extraterrestrials, folkloric beings, and mechanical beings as negative
+    controls, rare and no different across affiliations.
+  - Miller's two further claims (above).
+- **The exploratory tier** describes, with no prediction, and uses only the first run and the
+  Marian and people passes, which both run before the analysis: the rates of each kind of
+  relationship (parents, grandparents, siblings, children, spouses and partners, other
+  relatives, ancestors never met, children who died before birth or weren't yet born, the dead
+  not known to be dead, friends by type, patients and military comrades among them); which
+  species appear; pets met alongside their owners; animals in children's experiences; tone and
+  the person's own labels; the comparison group of drug, dream, and meditation experiences; and
+  Jesus rates by posting year. Anything needing the appearance, conduct, or hostile-and-distress
+  passes (how beings look, what they do, the kinds of distressing content) goes to a second
+  write-up.
 - **Miller's figures, matched** (November 30, 2026). Miller read 141 consecutive NDERF cases, a
   fifth of which brought up Jesus; after setting aside drug experiences, dreams and visions,
   attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
