@@ -1536,8 +1536,20 @@ Decided November 22, 2026, before the hypotheses.
   of the person's country (the non-Christian, non-Christian-majority cell declared descriptive
   and underpowered in advance, with "insufficient data" a possible result); and Mary across
   Catholics and Orthodox, Protestants, and the unaffiliated, counted from explicit
-  identifications alone and again with hedged ones and resemblances. Still to fix: whether the
-  cross-tradition and Mary questions have a predicted direction.
+  identifications alone and again with hedged ones and resemblances. Both are tested in both
+  directions, with the author's expectations stated in the prose (below).
+- **The author's stated expectations** (November 30, 2026), registered so that no reading of
+  the results can be called an afterthought. Jesus encounters probably track prior religion. If
+  they don't, that would be very significant, since neither version of conditioning explains it
+  easily. If they do, that isn't necessarily a problem for realism: Jesus might make himself
+  known more readily to people who already follow him, or be recognized more readily by them.
+  This reading joins the named explanations. The registration also says plainly that tracking
+  can't decide among conditioning, accommodation, and this reading, since all three predict it,
+  and that "recognized more readily" predicts the same pattern as the framework version of
+  conditioning (beings left unidentified by non-Christians, the same kind named Jesus by
+  Christians), so the data can't separate those two either. Mary encounters are expected to be
+  relatively rare; if conditioning were the whole story, Catholics should report her
+  markedly more often, so her relative absence would point away from it.
 - **Miller's figures, matched** (November 30, 2026). Miller read 141 consecutive NDERF cases, a
   fifth of which brought up Jesus; after setting aside drug experiences, dreams and visions,
   attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
