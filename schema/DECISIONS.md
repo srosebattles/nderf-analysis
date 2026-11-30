@@ -1552,8 +1552,20 @@ Decided November 22, 2026, before the hypotheses.
   - The registered prediction is that his figure doesn't replicate: the whole dataset's 95
     percent interval lies entirely below 18 percent. His own 18 of 100 spans roughly 12 to 27
     percent, so an interval below about 12 percent is also reported as the stronger reading, a
-    gap his sample size can't explain. If his 141 cases can be identified, they are coded too, to
-    show whether a gap comes from his sample or from the definition.
+    gap his sample size can't explain.
+  - His cases (decided November 30, 2026). The book gives no date or list, but it quotes eight of
+    them as Jesus encounters, by number: 37, 40, 41, 53, 61, 67, 92, and 122. The registration
+    assumes his 141 are NDERF's first 141 cases, the numbers being his own count, with NDERF's
+    running numbers and posting order as the guide (today's index keeps only about half of the
+    running numbers 1 to 141, and by posting the first 141 run from January 1999 to June 2002).
+    After the freeze, the passages he quotes are looked for in the accounts at those eight
+    positions; if they're there, the frame is confirmed, and if not, it's dropped and only the
+    dataset-wide test stands. Pages withdrawn or reformatted since shrink the 141, and how many
+    is reported. Our codes are then set beside his as two coders with different definitions,
+    never as a check of either: our rate over the 141 against his fifth, our rate among the
+    qualifying ones against his 18 percent, and, case by case, whether each of his eight carries
+    a Jesus claim in our codes. The earliest pages mostly predate the named-figures item, so the
+    narrative-only rung is reported too.
   - Stated as support for his argument: an interval that includes 18 percent or lies above it.
     Two secondary questions test his other claims. Against Kenneth Ring's expectation that a
     light is simply read as Jesus, Jesus encounters are mostly a distinct being identified
