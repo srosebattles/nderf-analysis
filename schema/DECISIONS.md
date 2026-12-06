@@ -1591,6 +1591,32 @@ Decided November 22, 2026, before the hypotheses.
     resemblances; extraterrestrials, folkloric beings, and mechanical beings as negative
     controls, rare and no different across affiliations.
   - Miller's two further claims (above).
+- **Decided before writing the registration** (December 6, 2026):
+  - Country, for the cross table only: a country's figure comes from the person, NDERF's tags,
+    or the search app's quick facts. Pages whose country is presumed US or guessed by NDERF's AI
+    are left out of this table, counted, and added back in a sensitivity analysis: presuming US
+    is weakest for exactly the non-Christians the table is about, and an AI guess made from the
+    account could carry its religion into the country. Every other use of country keeps every
+    page. How countries are sorted is settled separately.
+  - Regions: Pew's six, or the UN's standard regions if the frozen Pew file doesn't list
+    membership, for description only.
+  - The country table is built at the freeze from Pew Research Center, How the Global Religious
+    Landscape Changed From 2010 to 2020 (June 2025), Appendix B, a public file anyone can check.
+  - The fifty practice pages are left out of the primary and secondary tests, since they shaped
+    the prompts and some expectations, and kept in descriptive totals. Area 4 keeps its own rule.
+  - What a person reports only in a questionnaire answer counts like the narrative: an answer's
+    comment is their own words. The narrative-only figure is shown beside every Jesus result, and
+    questionnaire form is adjusted for, since the named-figures item that arrived in 2011 names
+    Jesus.
+  - The holdout check: the author hand-codes all 200 holdout pages' main outcomes. The full run
+    goes ahead if, for Jesus claims, the main coder finds at least 9 in 10 of the author's and at
+    least 9 in 10 of its own are ones the author accepts; and if it agrees with the author on at
+    least 90 percent of pages for which episodes qualify and for prior religion. Cohen's kappa is
+    reported alongside, not used as the bar.
+  - Every rate gets a 95 percent Wilson interval.
+  - A power estimate is drafted for the author to check, from the religion menu's counts and
+    published base rates, never from our own codes. It changes no test; it shows which
+    comparisons can show little, backing the cells declared descriptive.
 - **The exploratory tier** describes, with no prediction, and uses only the first run and the
   Marian and people passes, which both run before the analysis: the rates of each kind of
   relationship (parents, grandparents, siblings, children, spouses and partners, other
@@ -1613,10 +1639,9 @@ Decided November 22, 2026, before the hypotheses.
     every page, and by the rung for any affirmative mention of Jesus, since "brought up" may be
     broader than "saw."
   - The registered prediction is that his figure doesn't replicate: the whole dataset's 95
-    percent interval lies entirely below 18 percent. His own 18 of 100 has a 95 percent interval of
-    about 11 to 27 percent (11.0 exact, 11.7 Wilson; the method is set with the analysis plan),
-    so an interval below that interval's lower end is also reported as the stronger reading, a
-    gap his sample size can't explain.
+    percent interval lies entirely below 18 percent. His own 18 of 100 has a 95 percent Wilson
+    interval of 11.7 to 26.7 percent, so an interval below 11.7 percent is also reported as the
+    stronger reading, a gap his sample size can't explain.
   - His cases (decided November 30, 2026). The book gives no date or list, but it quotes eight of
     them as Jesus encounters, by number: 37, 40, 41, 53, 61, 67, 92, and 122. The registration
     assumes his 141 are NDERF's first 141 cases, and keeps two readings of his numbers: his own
