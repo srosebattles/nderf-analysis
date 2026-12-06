@@ -1597,7 +1597,12 @@ Decided November 22, 2026, before the hypotheses.
     are left out of this table, counted, and added back in a sensitivity analysis: presuming US
     is weakest for exactly the non-Christians the table is about, and an AI guess made from the
     account could carry its religion into the country. Every other use of country keeps every
-    page. How countries are sorted is settled separately.
+    page. Countries are sorted by their largest religion, the unaffiliated set aside: Christian
+    or not. On Pew's figures this puts every Western country, the most secular included, on the
+    Christian side and India, China, and Iran on the other, and no country changes side between
+    2010 and 2020; the 2010 figures are used. It differs from a cut at a fifth of the population
+    Christian only for a few countries NDERF rarely tags (Hong Kong, Christian; Nigeria and
+    Lebanon, not).
   - Regions: Pew's six, or the UN's standard regions if the frozen Pew file doesn't list
     membership, for description only.
   - The country table is built at the freeze from Pew Research Center, How the Global Religious
@@ -1614,6 +1619,12 @@ Decided November 22, 2026, before the hypotheses.
     least 90 percent of pages for which episodes qualify and for prior religion. Cohen's kappa is
     reported alongside, not used as the bar.
   - Every rate gets a 95 percent Wilson interval.
+  - The tested comparisons are logistic regressions of whether each person reports the
+    encounter on their group, adjusted for account length, posting era, questionnaire form, and
+    translation, with the raw rates shown beside them. Rare categories are reported as case
+    listings, and rates of stigmatized content, such as hostile beings, as floors.
+  - No length cutoff: the main results use every account. A second run of the same tests leaves
+    out accounts with under 100 words of narrative and is reported beside them.
   - A power estimate is drafted for the author to check, from the religion menu's counts and
     published base rates, never from our own codes. It changes no test; it shows which
     comparisons can show little, backing the cells declared descriptive.
