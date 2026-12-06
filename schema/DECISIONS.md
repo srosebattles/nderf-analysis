@@ -1537,11 +1537,14 @@ Decided November 22, 2026, before the hypotheses.
   and underpowered in advance, with "insufficient data" a possible result); and Mary across
   Catholics and Orthodox, Protestants, and the unaffiliated, counted from explicit
   identifications alone and again with hedged ones and resemblances. Both are tested in both
-  directions, with the author's expectations stated in the prose (below). Still to define for
-  the cross-tradition comparison: who counts as having no Christian background (where
-  Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, New Age, and the
-  unaffiliated go), and what counts as another religion's figure (whether figures Christians
-  share, such as Moses, count).
+  directions, with the author's expectations stated in the prose (below). In the
+  cross-tradition comparison (December 6, 2026), "another religion's figure" is a named figure
+  the pre-registered table gives no Christian home, so Old Testament figures such as Moses never
+  count. Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New Age stay
+  non-Christian everywhere, but in the comparison of Jesus claims they are reported as a group of
+  their own rather than among people with no Christian background: they follow Jesus, or speak of
+  Christ, so counting them would treat Jesus appearing to his own followers as an appearance
+  outside his tradition.
 - **The author's stated expectations** (November 30, 2026), registered so that no reading of
   the results can be called an afterthought. Jesus encounters probably track prior religion. If
   they don't, that would be very significant, since neither version of conditioning explains it
