@@ -1511,13 +1511,13 @@ Decided November 22, 2026, before the hypotheses.
   and would happen after coded results exist. Area 4 is unchanged: a hit counts only when both
   models find it.
 - **Three tiers of questions** (November 29, 2026). Primary questions are few and fixed exactly
-  before the holdout check. Secondary questions are stated predictions, reported whatever the
+  in the registration, at the freeze. Secondary questions are stated predictions, reported whatever the
   result. Exploratory questions are described with no prediction. Each is labelled in the
   registration.
 - **The framing.** The study asks whether apologetic arguments built on NDE content, such as
-  Miller's, hold up against base rates in what submitters wrote. Whether life continues after
-  death is out of its scope, either way: results that fit conditioning are reported as fitting
-  it, never as evidence on that question. The competing explanations are named before any
+  Miller's, hold up against base rates in what submitters wrote. It doesn't take up the opposite
+  claim, that findings fitting conditioning show there is no afterlife (revised December 6, 2026,
+  to the author's own caveat). The competing explanations are named before any
   result is seen (cultural conditioning; Catholic or Orthodox-style realism; Protestant-style
   realism; divine accommodation; God starting people on a search; non-Christians reluctant to
   report), with what each predicts, and with what the data can't separate: accommodation
@@ -1537,7 +1537,11 @@ Decided November 22, 2026, before the hypotheses.
   and underpowered in advance, with "insufficient data" a possible result); and Mary across
   Catholics and Orthodox, Protestants, and the unaffiliated, counted from explicit
   identifications alone and again with hedged ones and resemblances. Both are tested in both
-  directions, with the author's expectations stated in the prose (below).
+  directions, with the author's expectations stated in the prose (below). Still to define for
+  the cross-tradition comparison: who counts as having no Christian background (where
+  Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, New Age, and the
+  unaffiliated go), and what counts as another religion's figure (whether figures Christians
+  share, such as Moses, count).
 - **The author's stated expectations** (November 30, 2026), registered so that no reading of
   the results can be called an afterthought. Jesus encounters probably track prior religion. If
   they don't, that would be very significant, since neither version of conditioning explains it
@@ -1559,22 +1563,27 @@ Decided November 22, 2026, before the hypotheses.
     reported alone, and people's own views before or after are reported with no threshold: the
     practice set showed them on several pages of fifty, all as views held afterward, and none
     from an experience.
-  - The dead against the living: earlier studies find that people met in NDEs are
-    disproportionately dead, so the expectation is that among people known in life who are met
-    as part of the experience (those physically present excluded), the dead outnumber the
-    living, the interval for their share lying above half. High rates of living people would
-    weigh toward hallucination and against realist readings of the encounters, a reading that
-    bears on the apologetic argument, not on whether life continues after death.
+  - The dead against the living (revised December 6, 2026): among people known in life who are
+    met as part of the experience (those physically present excluded), the dead are expected to
+    be far more than half, as in earlier work, which the author recalls as over 90 percent among
+    people interviewed in hospital (source still to be identified; Kelly 2001, Death Studies 25,
+    229 to 249, is the closest found so far). A share that high is what a spiritual reality would
+    lead one to expect, but it could also come from people leaving out living people they met,
+    knowing such encounters would be taken for hallucination; the registration names both. High
+    rates of living people would weigh toward hallucination and against realist readings.
   - Animals: dead against living animals the person knew; every case where the person didn't
     know the animal had died, listed and read; and the ratio of dead pets to dead people, set
-    beside Hyland's UK figure of about two-fifths as context only, since UK pet ownership is a
-    loose benchmark for a mostly American corpus.
+    beside a UK figure as context only: in Hyland (2026), *PLoS One* 21(1): e0339213, a quota
+    sample of 975 UK adults from online panels (March 2024), 32.6 percent had lost a pet and 81.9
+    percent a person, about two-fifths as many. It counts people bereaved, not deaths, and a UK
+    panel is a loose benchmark for a mostly American corpus.
   - How and when Jesus is identified, by prior affiliation, expecting non-Christians to skew
     toward identifying him afterward; people whose religion changed after the experience are
     flagged.
-  - Mary within Catholic cultures, by the country groups, and among Catholics who state a prior
-    devotion to her against other Catholics, a measure flagged as weak since it's coded only
-    when stated.
+  - Mary among Catholics who state a prior devotion to her, against other Catholics, a measure
+    flagged as weak since it's coded only when stated. No country-level Marian group: devotion
+    varies more within countries than between them, so the person's own affiliation carries it
+    (December 6, 2026).
   - Non-religious historical figures in fewer than 1 percent of accounts, mostly hedged or as
     resemblances; extraterrestrials, folkloric beings, and mechanical beings as negative
     controls, rare and no different across affiliations.
@@ -1601,16 +1610,18 @@ Decided November 22, 2026, before the hypotheses.
     every page, and by the rung for any affirmative mention of Jesus, since "brought up" may be
     broader than "saw."
   - The registered prediction is that his figure doesn't replicate: the whole dataset's 95
-    percent interval lies entirely below 18 percent. His own 18 of 100 spans roughly 12 to 27
-    percent, so an interval below about 12 percent is also reported as the stronger reading, a
+    percent interval lies entirely below 18 percent. His own 18 of 100 has a 95 percent interval of
+    about 11 to 27 percent (11.0 exact, 11.7 Wilson; the method is set with the analysis plan),
+    so an interval below that interval's lower end is also reported as the stronger reading, a
     gap his sample size can't explain.
   - His cases (decided November 30, 2026). The book gives no date or list, but it quotes eight of
     them as Jesus encounters, by number: 37, 40, 41, 53, 61, 67, 92, and 122. The registration
-    assumes his 141 are NDERF's first 141 cases, the numbers being his own count, with NDERF's
-    running numbers and posting order as the guide (today's index keeps only about half of the
-    running numbers 1 to 141, and by posting the first 141 run from January 1999 to June 2002).
-    After the freeze, the passages he quotes are looked for in the accounts at those eight
-    positions; if they're there, the frame is confirmed, and if not, it's dropped and only the
+    assumes his 141 are NDERF's first 141 cases, and keeps two readings of his numbers: his own
+    count through the cases in posting order, or NDERF's running numbers (four of his eight
+    aren't running numbers in today's index, which may mean his own count or pages withdrawn
+    since). Today's index keeps only about half of the running numbers 1 to 141, and by
+    posting the first 141 run from January 1999 to June 2002. After the freeze, the passages he
+    quotes are looked for in the accounts at those eight positions under each reading; if they're there, the frame is confirmed, and if not, it's dropped and only the
     dataset-wide test stands. Pages withdrawn or reformatted since shrink the 141, and how many
     is reported. Our codes are then set beside his as two coders with different definitions,
     never as a check of either: our rate over the 141 against his fifth, our rate among the
@@ -1618,13 +1629,13 @@ Decided November 22, 2026, before the hypotheses.
     a Jesus claim in our codes. The earliest pages mostly predate the named-figures item, so the
     narrative-only rung is reported too.
   - Stated as support for his argument: an interval that includes 18 percent or lies above it.
-    Two secondary questions test his other claims. Against Kenneth Ring's expectation that a
-    light is simply read as Jesus, Jesus encounters are mostly a distinct being identified
+    Two secondary questions test his other claims. Against Kenneth Ring's expectation, as Miller reports
+    it, that a light is simply read as Jesus, Jesus encounters are mostly a distinct being identified
     during the experience, by recognition, appearance, or knowing, rather than a being of light
     named afterward (from each claim's timing and means, and whether the same encounter carries a
     being-of-light claim). And within NDERF, the Jesus rate is set beside the rates of meeting
     deceased people and of a life review, the latter read by rule from the questionnaire's item
-    on scenes from the past, which also gives a check against published life-review rates.
+    on scenes from the past (the derived file's `contentItems.pastScenes`, added December 6, 2026), which also gives a check against published life-review rates.
   - His five explanations join the framing: his first is realism; his second and third are the
     two versions of conditioning; his fourth is accommodation; his fifth, deceptive spirits, is
     named, with the note that it predicts what realism does.

@@ -353,6 +353,16 @@ export const ProvenanceItemAnswers = obj({
 });
 export type ProvenanceItemAnswers = z.infer<typeof ProvenanceItemAnswers>;
 
+/** Items about what the experience contained, parsed by rule like the others. "Did scenes from
+ *  your past come back to you?" is the Greyson scale's life-review item; it gives NDERF's own
+ *  life-review rate, set beside the Jesus rate and checked against published rates (DECISIONS.md,
+ *  Miller's figures). 'flashed' is "My past flashed before me, out of my control"; 'neither' is
+ *  an older form's option. */
+export const ContentItemAnswers = obj({
+  pastScenes: finding(z.enum(['flashed', 'remembered_many', 'neither', 'no', 'unrecognized'])),
+});
+export type ContentItemAnswers = z.infer<typeof ContentItemAnswers>;
+
 /** Pre-registered keywords for a naive search, the loosest rungs of the Jesus ladder. Narrow:
  *  what King (2024) searched. Broad: adds spellings and titles. Kept separate, never merged,
  *  so analysis can combine them as it likes. */
@@ -398,6 +408,7 @@ export const DerivedPart = obj({
   lifeThreat: finding(LifeThreatAnswer),
   beingItems: BeingItemAnswers,
   provenanceItems: ProvenanceItemAnswers,
+  contentItems: ContentItemAnswers,
   /** One entry per keyword in JESUS_KEYWORDS_BROAD, zeros included. Null until counted: the
    *  counts run only after the codebook is frozen. */
   jesusKeywordHits: z.array(KeywordHits).refine(

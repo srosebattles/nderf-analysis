@@ -90,6 +90,7 @@ const derived: DerivedRecordType = {
         realityNow: { status: 'present', value: 'definitely_real', evidence: [qa(47)] },
         memoryAccuracy: { status: 'not_asked' },
       },
+      contentItems: { pastScenes: { status: 'present', value: 'remembered_many', evidence: [qa(30)] } },
       jesusKeywordHits: JESUS_KEYWORDS_BROAD.map((keyword) => ({
         keyword, narrative: keyword === 'jesus' ? 1 : 0, answers: keyword === 'jesus' ? 1 : 0, questionWording: keyword === 'jesus' ? 1 : 0,
       })),

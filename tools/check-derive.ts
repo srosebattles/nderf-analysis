@@ -106,7 +106,7 @@ for (const account of accounts) {
     bump(forms, d.questionnaire.form);
     if (d.questionnaire.flags.length > 0) formFlagged += 1;
     if (d.questionnaire.form === 'A' && !part.qa.some((x) => itemOf(x.question) === 'checklist')) formANothingTicked += 1;
-    for (const [name, f] of Object.entries({ ...d.beingItems, ...d.provenanceItems, ...d.religionField })) tally(name, f);
+    for (const [name, f] of Object.entries({ ...d.beingItems, ...d.provenanceItems, ...d.contentItems, ...d.religionField })) tally(name, f);
     tally('lifeThreat', d.lifeThreat);
     if (d.lifeThreat.status === 'present') {
       if (d.lifeThreat.value.answer === null) lifeThreatNoAnswer += 1;

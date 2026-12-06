@@ -8,7 +8,7 @@
 // the codebook is frozen.
 
 import type {
-  BeingItemAnswers, DerivedReligionFields, Evidence, Finding, ItemsAsked, LifeThreatAnswer, Lengths, NderfReligionOption,
+  BeingItemAnswers, ContentItemAnswers, DerivedReligionFields, Evidence, Finding, ItemsAsked, LifeThreatAnswer, Lengths, NderfReligionOption,
   ProvenanceItemAnswers, QuestionnaireForm, ReligionFieldValue, Tradition,
 } from '../schema/codebook-schema.ts';
 import type { ScrapedPart, ScrapedQA } from './input.ts';
@@ -64,6 +64,7 @@ export const ITEM_PATTERNS = {
   realityShortlyAfter: /^what did you believe about the reality of your experience shortly/,
   realityNow: /^what do you believe about the reality of your experience (now|at the current time)/,
   memoryAccuracy: /^how accurately do you remember the experience in comparison to other life events/,
+  pastScenes: /^did scenes from your past come back( to you)?/,
   religionPrior: /^what was your religion pri?or to your experience/,
   religionNow: /^what is your religion now/,
   practicesChanged: /^have your religious practices changed/,
@@ -113,6 +114,13 @@ const MEMORY_ACCURACY = [
   ['I remember the experience as accurately as other life events', 'as'],
   ['I remember the experience less accurately than other life events', 'less'],
   ['I do not know how my remembrance of the experience compares', 'do_not_know'],
+] as const;
+
+/** The Greyson scale's life-review item. The older wording drops "My"; one older form offers
+ *  "Neither". */
+const PAST_SCENES = [
+  ['My past flashed before me, out of my control', 'flashed'], ['Past flashed before me, out of my control', 'flashed'],
+  ['I remembered many past events', 'remembered_many'], ['Neither', 'neither'], ['No', 'no'],
 ] as const;
 
 const IMPORTANCE = [
@@ -245,7 +253,7 @@ function gluedCause(text: string): { value: string; rest: string } | null {
  *  here. */
 export const MENU_LABELS: readonly string[] = [
   ...[
-    YES_NO_UNCERTAIN, SAW_SENSED, MYSTICAL_BEING, REALITY, MEMORY_ACCURACY, IMPORTANCE, BELIEF_IN_GOD, BELIEF_IN_AFTERLIFE,
+    YES_NO_UNCERTAIN, SAW_SENSED, MYSTICAL_BEING, REALITY, MEMORY_ACCURACY, PAST_SCENES, IMPORTANCE, BELIEF_IN_GOD, BELIEF_IN_AFTERLIFE,
     CHECKLIST_UNEARTHLY_BEINGS, CHECKLIST_DECEASED_PERSONS, ORIENTATION, RELIGION_MENU, CAUSE_OPTIONS, SEVERITY, SHORT_SEVERITY,
   ].flatMap((options: Options<unknown>) => options.map(([label]) => label)),
   'Other',
@@ -263,6 +271,7 @@ export interface DerivedQuestionnaire {
   lifeThreat: Finding<LifeThreatAnswer>;
   beingItems: BeingItemAnswers;
   provenanceItems: ProvenanceItemAnswers;
+  contentItems: ContentItemAnswers;
   religionField: DerivedReligionFields;
   lengths: Lengths;
 }
@@ -398,6 +407,9 @@ export function deriveQuestionnaire(part: ScrapedPart, partIndex: number, firstP
       realityShortlyAfter: menu('realityShortlyAfter', REALITY),
       realityNow: menu('realityNow', REALITY),
       memoryAccuracy: menu('memoryAccuracy', MEMORY_ACCURACY),
+    },
+    contentItems: {
+      pastScenes: menu('pastScenes', PAST_SCENES),
     },
     religionField: {
       prior: religion('religionPrior'),
