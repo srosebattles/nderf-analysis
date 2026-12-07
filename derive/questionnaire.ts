@@ -4,8 +4,9 @@
 // menu labels) and the position of a menu answer at the start of a response; it never
 // interprets what a person wrote. A comment after a menu answer is left for the coder.
 //
-// The keyword counts (Jesus keywords, area 4's word rules) are not here: they run only after
-// the codebook is frozen.
+// The keyword counts are not here: the Jesus keywords are counted in keywords.ts, area 4's word
+// rules are matched by its table (media-sources.ts) into a file of their own, and both run only
+// after the codebook is frozen.
 
 import type {
   BeingItemAnswers, ContentItemAnswers, DerivedReligionFields, Evidence, Finding, ItemsAsked, LifeThreatAnswer, Lengths, NderfReligionOption,
@@ -278,11 +279,14 @@ export interface DerivedQuestionnaire {
 
 const words = (s: string | null | undefined): number => (s ?? '').trim().split(/\s+/).filter(Boolean).length;
 
-/** Narrative words, and the questionnaire's free text as the scraper splits it: each answer's
- *  comment, or the whole response when it has no leading menu answer. */
+/** The experiencer's free text in one answer, as the scraper splits it: the comment, or the
+ *  whole response when it has no leading menu answer. */
+export const answerText = (qa: ScrapedQA): string => qa.comment ?? (qa.answer === null ? qa.response : '');
+
+/** Narrative words, and the questionnaire's free text (answerText). */
 export function lengthsOf(part: ScrapedPart): Lengths {
   const narrativeWords = words(part.narrative);
-  const questionnaireFreeTextWords = part.qa.reduce((n, q) => n + words(q.comment ?? (q.answer === null ? q.response : '')), 0);
+  const questionnaireFreeTextWords = part.qa.reduce((n, q) => n + words(answerText(q)), 0);
   return { narrativeWords, questionnaireFreeTextWords, totalWords: narrativeWords + questionnaireFreeTextWords };
 }
 

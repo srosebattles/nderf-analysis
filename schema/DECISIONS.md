@@ -1705,9 +1705,14 @@ Decided November 22, 2026, before the hypotheses.
     Christian only for a few countries NDERF rarely tags (Hong Kong, Christian; Nigeria and
     Lebanon, not).
   - Regions: Pew's six, or the UN's standard regions if the frozen Pew file doesn't list
-    membership, for description only.
-  - The country table is built at the freeze from Pew Research Center, How the Global Religious
-    Landscape Changed From 2010 to 2020 (June 2025), Appendix B, a public file anyone can check.
+    membership, for description only. It doesn't (Appendix B gives only regional totals), so
+    the table carries the UN's M49 regions and sub-regions (December 7, 2026).
+  - The country table is built from Pew Research Center, How the Global Religious Landscape
+    Changed From 2010 to 2020 (June 2025), Appendix B, a public file anyone can check. Built
+    December 7, 2026, before the freeze: `tables/countries.json`, by
+    `tools/build-country-table.ts`, readable in [tables/COUNTRIES.md](tables/COUNTRIES.md). Its
+    tests confirm that no country changes side between 2010 and 2020, and that every country
+    NDERF's tags and quick facts can name is in it.
   - The fifty practice pages are left out of the primary and secondary tests, since they shaped
     the prompts and some expectations, and kept in descriptive totals. Area 4 keeps its own rule.
   - What a person reports only in a questionnaire answer counts like the narrative: an answer's
@@ -1732,7 +1737,8 @@ Decided November 22, 2026, before the hypotheses.
     out accounts with under 100 words of narrative and is reported beside them.
   - A power estimate is drafted for the author to check, from the religion menu's counts and
     published base rates, never from our own codes. It changes no test; it shows which
-    comparisons can show little, backing the cells declared descriptive.
+    comparisons can show little, backing the cells declared descriptive. Drafted December 7,
+    2026: [prereg/power-estimate.md](../prereg/power-estimate.md), by `tools/power-estimate.ts`.
 - **The exploratory tier** describes, with no prediction, and uses only the first run and the
   Marian and people passes, which both run before the analysis: the rates of each kind of
   relationship (parents, grandparents, siblings, children, spouses and partners, other
@@ -1968,21 +1974,24 @@ pre-registered tables (Marian, named figures, visual features, and area 4's sour
 details). Built since: the prompts for passes A to C (pass A 0.5-draft, pass B 0.3-draft, pass C
 0.2-draft), piloted with both coding models on the fifty practice pages and given a final
 practice run; the first-run record that joins them; and the resolvers for areas 1 and 2 (which
-episodes qualify, country, language, and religion; `resolve-area1.ts`, `resolve-area2.ts`).
+episodes qualify, country, language, and religion; `resolve-area1.ts`, `resolve-area2.ts`);
+and, on December 7, 2026, the country table and the power estimate's draft (both above).
 Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as full JSON
 records in the private repository) and the snags settled.
 
 Not built yet:
 
-- The rules-only derived file's keyword counts. Everything else is built and tested
-  (`derive/`): one record per account, validated against the schema, with the questionnaire
+- The full rules-only derived file, which is generated at the freeze. Its code is built and
+  tested (`derive/`): one record per account, validated against the schema, with the questionnaire
   (form, items asked, menu answers, the religion field, the life-threat item, and lengths;
   the life-threat item's severity is also read where a page prints a bare "Clinical death,"
   which the pass A pilot turned up and which adds a severity to 470 parts),
   dates, NDERF's editorial layer and search-site fields, and the country and language claims in
   NDERF's tags. `npm run check:derive` builds every record and reports how well the rules read
-  the pages, without showing which options were picked. The Jesus keyword counts (null in the
-  record until then) and area 4's word-rule counts run only after the freeze. Decided
+  the pages, without showing which options were picked. The Jesus keyword counts
+  (`derive/keywords.ts`, December 7, 2026) are null in the record until the full run
+  (`npm run derive -- <data> --all`), which refuses while the schema version is a draft; area
+  4's word-rule counts also run only after the freeze, into a file of their own. Decided
   (November 2026): before the freeze, records are written only for the practice pages, to the
   private repository (`npm run derive -- <data> --practice` writes `derived/practice.jsonl`
   there), since the records hold per-account answers to the items about beings, which are
@@ -1995,5 +2004,7 @@ Not built yet:
 To settle before the freeze:
 
 - Which models code: see "The coding models," in the pre-registration section above.
-- Living status in the named-figures table is rechecked at the freeze, and names added after it
+- Living status in the named-figures table was rechecked December 7, 2026: the six living
+  figures (the Dalai Lama, Mata Amritanandamayi, Leo XIV, Bartholomew I, Kirill, and Tawadros
+  II) are all alive. It's checked once more when the codebook is frozen, and names added after it
   are logged in an addendum.

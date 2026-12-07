@@ -102,7 +102,7 @@ export function deriveEditorial(account: ScrapedAccount, entry: SearchEntry | nu
  *  tags, its search app's quick facts, and its search site's AI-inferred country. A part of a
  *  country maps to the country (a US state to the US); null is a place with no single code (a
  *  former country, a town that could be in several). */
-const PLACES: Readonly<Record<string, string | null>> = {
+export const PLACES: Readonly<Record<string, string | null>> = {
   algeria: 'DZ', algiers: 'DZ', argentina: 'AR', australia: 'AU', tasmania: 'AU', austria: 'AT', bangladesh: 'BD', belarus: 'BY',
   belgium: 'BE', bolivia: 'BO', brazil: 'BR', bulgaria: 'BG', canada: 'CA', chile: 'CL', 'easter island': 'CL', china: 'CN',
   'northern china': 'CN', colombia: 'CO', columbia: 'CO', 'costa rica': 'CR', croatia: 'HR', cuba: 'CU', cyprus: 'CY',

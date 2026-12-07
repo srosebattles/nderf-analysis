@@ -1,6 +1,6 @@
 # Named figures: review view
 
-Generated from `named-figures.ts` (table version 0.1-draft; living status as of 2026-11)
+Generated from `named-figures.ts` (table version 0.1-draft; living status as of 2026-12-07)
 by `node tools/render-named-figures.ts`. Edit the table, not this file. Rules are in
 [DECISIONS.md](../DECISIONS.md). "Homes" are the traditions in whose mainstream teaching or devotion the
 figure is revered.

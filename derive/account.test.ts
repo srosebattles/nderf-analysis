@@ -61,6 +61,14 @@ test('one record per account, valid against the schema', () => {
   assert.deepEqual(r.lengths, { narrativeWords: 11, questionnaireFreeTextWords: 0, totalWords: 11 });
 });
 
+test('the keyword counts are filled only when asked', () => {
+  const r = deriveAccount(ACCOUNT, null, { countKeywords: true });
+  assert.ok(DerivedRecord.safeParse(r).success);
+  const jesus = r.parts[0].jesusKeywordHits?.find((h) => h.keyword === 'jesus');
+  assert.deepEqual(jesus, { keyword: 'jesus', narrative: 0, answers: 0, questionWording: 1 }); // the named-figures item's wording
+  assert.equal(r.parts[1].jesusKeywordHits?.length, 10);
+});
+
 test("the text's source is read from the page address", () => {
   assert.equal(textSourceOf('https://www.nderf.org/Experiences/1example_x_nde.htm'), 'archive');
   assert.equal(textSourceOf('https://search.nderf.org/experiences/12345'), 'search_app');
