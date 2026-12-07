@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  If you use this project's codebook, pre-registered tables, prompts, or coded data, please cite
+  it as below.
+title: "nderf-analysis: a pre-registered content analysis of near-death experience accounts from NDERF"
+authors:
+  - given-names: Sarah Rose
+    family-names: Battles
+repository-code: "https://github.com/srosebattles/nderf-analysis"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  A pre-registered content analysis of about 5,900 near-death experience accounts submitted to
+  the Near Death Experience Research Foundation (NDERF). Rules read the questionnaire and NDERF's
+  labels, a large language model codes what needs judgment against a fixed codebook, and
+  pre-registered rules combine the two. The code is MIT-licensed; the codebook, tables, prompts,
+  and data are CC BY 4.0. No account text is published.
+keywords:
+  - near-death experience
+  - content analysis
+  - pre-registration
+  - religion
+  - large language models

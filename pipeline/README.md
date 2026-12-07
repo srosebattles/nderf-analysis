@@ -1,80 +1,382 @@
-# Coding in-session (prototype)
+# pipeline/: coding with a language model
 
-A way to run the coding passes through Claude Code's non-interactive mode (`claude -p`) on the
-subscription Claude Code is logged in with, instead of paying for the API. Built to compare with
-an API pipeline before choosing one; nothing here has coded an account yet.
+Codes each account against the codebook with a large language model (LLM), in three passes,
+and joins the passes into one first-run record per account. Every answer is checked against the
+schema before anything is kept.
 
-```bash
-npm run pass -- ../nderf-raw-data --pass probe-religion --model claude-sonnet-5-5 --effort low --practice --limit 5 --dry-run
-```
+**Status (December 7, 2026):** built and tested; each pass piloted with both coding models on
+the fifty practice pages and given a final practice run. No other page has been coded. The full
+run waits for the freeze and the check on the holdout. Runs go through Claude Code on the
+author's own Claude plan: they draw on its limited usage and start only with the author's
+go-ahead.
+
+## The passes
+
+Each pass is one fresh call per account, with its own prompt (shared conventions in
+[`prompts/common.md`](../prompts/common.md), then the pass's own file), its own part of the
+schema, and what earlier passes found.
+
+| Pass | Codes | Is also given | Prompt | Version |
+|---|---|---|---|---|
+| A | parts and episodes; eligibility (who reports, the circumstance, age, dates, tone); text that isn't the experiencer's; country and language in the text; religion and heritage; stated conditions; how the memory came to be told; a longing to return | | [`pass-a.md`](../prompts/pass-a.md) | 0.5-draft |
+| B | every being met, as a census, with who the text says it was | pass A's episodes | [`pass-b.md`](../prompts/pass-b.md) | 0.3-draft |
+| C | doctrinal statements, and every mention of Jesus | pass A's episodes and pass B's encounters | [`pass-c.md`](../prompts/pass-c.md) | 0.2-draft |
+| D | area 4's checklist of details from widely read books (not built yet) | pass A's episodes | | |
+
+Both coding models are given the main coder's episodes and encounters, so their agreement on
+beings isn't muddied by splitting episodes differently. A later pass can't add to an earlier
+one: it reports a missing episode or being with its evidence, and the page is listed for a
+rerun. Why the work is split this way is in
+[DECISIONS.md, "How the coding runs"](../schema/DECISIONS.md#how-the-coding-runs).
 
 ## How one account is coded
 
-- **One fresh process per account** (`claude-code.ts`), in an empty working directory, so nothing
-  carries over from one account to the next and nothing is summarized partway.
+- **One fresh process per account** ([`claude-code.ts`](claude-code.ts)), in an empty working
+  directory, so nothing carries over from one account to the next and nothing is summarized
+  partway.
 - **Only the coding prompt.** It replaces Claude Code's own system prompt. No tools, no MCP
   servers, no settings files, no CLAUDE.md or other customizations, and nothing saved to disk.
-- **Only what the experiencer wrote** (`coder-input.ts`): narratives and NDERF's questions with
-  the answers, each labeled with the place evidence points to. Never NDERF's classification,
-  tags, summary, or dates, and never the account ID, which carries NDERF's classification in its
-  name; the coder gets a neutral key (`A0007`) and the runner puts the ID back.
-- **The model is pinned.** No fallback model, and Claude Code reports which model served each
-  call; a call any other model touched is rejected.
-- **Structured output.** The answer is constrained to the pass's JSON Schema, then validated
-  again with zod, cross-field rules included. A failure is retried once, in a fresh call, with
-  the problems listed. If the retry's only problem is copied text over six words, each such copy
-  is cut to its first six and the record is kept, with the cut fields in the log line; any other
-  second failure is logged and nothing is kept.
-- **Everything is kept privately** (`run-pass.ts`): each attempt's full result, the coded answer,
-  and a log line per account with tokens, time, and the Claude Code version, under
-  `<data>/llm-raw/<runId>/`. A call that fails outright (a usage limit, a network error) stops the
-  run without logging that account, so the same command resumes it. A run is resumable, and refuses to continue if the prompt, schema,
-  model, or effort changed. Claude Code's version isn't controlled, since a cloud session gets
-  whatever its image has: each account records the version that coded it, and the run's
-  manifest lists every version it has seen.
+- **Only what the experiencer wrote** ([`coder-input.ts`](coder-input.ts)): narratives and
+  NDERF's questions with the answers, each passage labeled with the place evidence points to.
+  Never NDERF's classification, tags, summary, or dates, and never the account ID, which
+  carries NDERF's classification in its name; the coder gets a neutral key (`A0007`) and the
+  runner puts the ID back.
+- **The model is pinned.** No fallback model; Claude Code reports which model served each call,
+  and a call any other model touched is rejected.
+- **Structured output.** The answer is held to the pass's JSON Schema, then validated again
+  with zod, cross-field rules included, and each pass's own checks run (every part coded once;
+  links that point to real episodes and encounters).
+- **Evidence from quotes** ([`locate.ts`](locate.ts)). The coder backs each value with a short
+  quote; the pipeline finds it in the account, stores character offsets, and drops the quote.
+  A quote that can't be found fails, which catches invented evidence.
+- **One retry.** A failed answer is retried once, in a fresh call, with the problems listed. If
+  the retry's only problem is copied text over six words, each such copy is cut to its first
+  six and the record is kept, with the cut fields logged; any other second failure is logged
+  and nothing is kept.
 
-## What was checked (November 10, 2026)
+What the coder sees, for an invented account with one part (the key replaces the account ID):
 
-On invented text only, so no account has been sent anywhere yet:
+```
+ACCOUNT A0001
 
-- The plumbing, end to end, against a stand-in for `claude` (`run-pass.test.ts`): pinning, the
-  neutral key, the retry, rejection of another model's answer, and resuming.
-- Real calls on an invented account, with the probe pass (area 2's religion and heritage
-  statements, a real slice of the schema): the answer validated with zod; about 8 seconds a
-  call; the instructions and schema were cached between separate processes (about 5,000 tokens
-  read from the cache on the second call).
-- Two things had to be fixed for real calls: Claude Code's own schema check knows only draft 7,
-  while the API wants draft 2020-12, so tuples (evidence spans) are rewritten as fixed-length
-  lists and formats are dropped (`forClaudeCode`).
+--- background:0 ---
+Date NDE Occurred: Spring 1977
 
-## Still open
+--- narrative:0 ---
+The kayak rolled beside the salt marsh, and the chill emptied my lungs. ...
 
-- **Data terms.** Coding through a personal subscription sends the accounts through it, so the
-  account's setting for using conversations to train models must be off; NDERF permits private
-  research use only. Confirmed off by the project's author (November 10, 2026).
-- **Usage limits.** The plan is Claude Pro, whose usage resets in five-hour windows. How much of
-  a window one account uses isn't known; the probe on a few practice pages will show it.
-- **Quotes.** The pipeline turns a short quote from the coder into character offsets. The
-  model-facing schema needs a quote field for that, and the step that locates and strips it.
-- **The real passes.** How to split the first run into passes, and each pass's prompt.
-- **Variation.** The same invented account, coded twice, gave different amounts of output (and
-  thinking on one call, none on the other). Agreement between runs needs measuring like
-  agreement between coders.
+--- qa:0:0 ---
+Q: Did you see an unearthly light?
+A: Yes  Dim and bluish, like a lantern under ice.
+```
 
-## Passes that take an earlier pass's output
+## Running a pass
 
-Pass B is given a pass A run's episodes (`--episodes-from <run ID>`); pass C is given those and a
-pass B run's encounters (`--encounters-from <run ID>`); that pass B run has to share the pass A
-run. Both are recorded in the run's manifest, so a resumed run can't change them.
+```bash
+npm run pass -- <path to nderf-raw-data> --pass pass-a --model <model ID> --effort high --practice --run-id pass-a-main-1 --dry-run
+```
 
-A rerun of some pages (`--pages 14,32`, practice page numbers) is a run of its own, under a new run
-ID. Later passes and the join then take it and the run it patches as a list, newest first
-(`--episodes-from pass-a-x-3,pass-a-x-2`; `runs.ts`): each page comes from the first run in the list
-that attempted it, never from an older run when the rerun failed, and the joined record's header
-names the run, and so the prompt version, that coded each page.
+- `--practice` is required: only the practice pages can be coded before the freeze.
+- `--dry-run` prints sizes only (never account text) and calls nothing.
+- Pass B also takes `--episodes-from <pass A run>`; pass C takes that and
+  `--encounters-from <pass B run>`, which must have used the same pass A run.
+- `--pages 14,32` codes only those practice pages (numbered from 1): a rerun of some pages,
+  under a new run ID. Later passes and the join then take it and the run it patches as a list,
+  newest first: `--episodes-from pass-a-main-2,pass-a-main-1`. Each page comes from the first
+  run in the list that attempted it, never from an older run when the rerun failed
+  ([`runs.ts`](runs.ts)).
+- `--run-id` is required (except with `--dry-run`). **Name runs by role**: `pass-a-main-1` for the
+  main coder, `pass-a-second-1` for the second, never after the model. (The practice runs, from
+  before this convention, are named after the model family.)
+- A run is resumable: the same command picks up where it stopped. A call that fails outright
+  (a usage limit, a network error) stops the run without logging that account, so resuming
+  codes it again. A run refuses to resume if its pass, prompt version, prompt or schema
+  fingerprint, model, effort, or inputs from earlier runs changed.
+
+## What a run keeps
+
+Everything stays in the private data repository, under `llm-raw/<run ID>/`:
+
+| File | What it holds |
+|---|---|
+| `run.json` | The run's manifest: pass, prompt version, model, effort, SHA-256 fingerprints of the exact prompt and JSON Schema sent, the earlier runs it took input from, its accounts, and every Claude Code version it has seen. |
+| `<account ID>.<n>.json` | Each attempt's full result from Claude Code. Holds quotes, so it is never published. |
+| `<account ID>.coded.json` | The validated answer, with quotes turned into offsets. |
+| `log.jsonl` | One line per account: whether it was coded, attempts, any problem, fields cut to the cap, tokens, time, and the Claude Code version. |
 
 ## Joining the passes
 
-`npm run join -- <data> --pass-a <run ID> --pass-b <run ID> --pass-c <run ID> --out <name>` joins
-the main coder's pass A, B, and C runs into first-run records (`join.ts`), written privately to
-`<data>/first-run/<name>.jsonl`, with the pages to rerun in `<name>.reruns.json`.
+```bash
+npm run join -- <path to nderf-raw-data> --pass-a <run> --pass-b <run> --pass-c <run> --out <name>
+```
+
+[`join.ts`](join.ts) joins the main coder's three runs into `first-run/<name>.jsonl` (private,
+since records hold labels describing each account), with the pages to rerun, and why, in
+`first-run/<name>.reruns.json`. A page with no record from some pass, or one that fails the
+checks between passes, is left out and listed. A page where a later pass found something an
+earlier one missed is joined, flagged, and listed for a rerun of that earlier pass and every
+pass after it. A run that took its episodes or encounters from runs other than the ones being
+joined is refused. The second coder's passes aren't joined; they are compared with the main
+coder's pass by pass.
+
+## Reading a first-run record
+
+An invented record for the invented account `1example_x_nde`: one experience, one being, and the
+mention of Jesus that goes with it. It is valid against the schema (`FirstRunRecord` in
+[first-run.ts](../schema/first-run.ts)). The offsets point into an invented narrative.
+
+```json
+{
+  "accountId": "1example_x_nde",
+  "coding": {
+    "passA": {
+      "runId": "pass-a-main-1",
+      "passVersion": "0.5-draft",
+      "model": "<model ID>",
+      "effort": "high",
+      "claudeCodeVersion": "<version>",
+      "truncated": []
+    },
+    "passB": {
+      "runId": "pass-b-main-1",
+      "passVersion": "0.3-draft",
+      "model": "<model ID>",
+      "effort": "high",
+      "claudeCodeVersion": "<version>",
+      "truncated": []
+    },
+    "passC": {
+      "runId": "pass-c-main-1",
+      "passVersion": "0.2-draft",
+      "model": "<model ID>",
+      "effort": "high",
+      "claudeCodeVersion": "<version>",
+      "truncated": []
+    }
+  },
+  "parts": [{"index": 0, "relation": "sole", "episodeIds": ["1example_x_nde#1"]}],
+  "episodes": [
+    {
+      "episodeId": "1example_x_nde#1",
+      "label": "the kayak capsizing at forty",
+      "reporter": {"role": "experiencer", "relationship": null, "assistance": null, "evidence": []},
+      "questionnaireRefersTo": "this_episode",
+      "recurrent": false,
+      "textDate": {"status": "not_stated"},
+      "child": {
+        "value": "no",
+        "evidence": [
+          {
+            "source": {"kind": "narrative", "part": 0},
+            "span": [40, 52],
+            "basis": "explicit"
+          }
+        ]
+      },
+      "age": {
+        "status": "present",
+        "value": {"years": 40, "basis": "stated"},
+        "evidence": [
+          {
+            "source": {"kind": "narrative", "part": 0},
+            "span": [40, 52],
+            "basis": "explicit"
+          }
+        ]
+      },
+      "circumstance": {
+        "context": "illness_or_injury",
+        "inducer": "none",
+        "overdose": null,
+        "suicideAttempt": false,
+        "psychoactiveMedicationAtOnset": false,
+        "closeness": "bodily_crisis",
+        "cardiacArrest": {"reported": false, "basis": null},
+        "timing": "during",
+        "evidence": [{"source": {"kind": "narrative", "part": 0}, "span": [0, 38], "basis": "explicit"}]
+      },
+      "psychiatricMedication": [],
+      "describesExperience": "yes",
+      "experienceToldIn": {"narrative": true, "questionnaire": false},
+      "tone": "pleasant",
+      "experiencerLabels": [],
+      "surroundingsAlive": {"value": false, "words": null, "evidence": []}
+    }
+  ],
+  "nonExperiencerText": [],
+  "textClaims": {"countries": [], "language": null},
+  "background": {"religionStatements": [], "heritageStatements": []},
+  "conditions": [],
+  "provenance": {
+    "exposures": [],
+    "priorDevotion": [],
+    "memory": [],
+    "priorTellings": [],
+    "tellingVaries": [],
+    "reactions": [],
+    "disclaimers": [],
+    "naturalExplanations": [],
+    "predispositions": [],
+    "influenceStatements": []
+  },
+  "longingToReturn": [],
+  "encounters": [
+    {
+      "encounterId": "1example_x_nde#1/e1",
+      "episodeId": "1example_x_nde#1",
+      "sameBeingAs": null,
+      "label": "the man by the salt marsh",
+      "perceivedBy": ["seen", "mind_to_mind"],
+      "presence": "part_of_experience",
+      "count": {"kind": "individual", "n": null},
+      "identity": [
+        {
+          "words": ["a man in grey linen", "the Nazarene"],
+          "category": "jesus",
+          "name": null,
+          "suggestedSubcategory": null,
+          "tie": null,
+          "when": "during",
+          "how": ["knowing"],
+          "certainty": "asserted",
+          "hedgedElsewhere": false,
+          "evidence": [
+            {
+              "source": {"kind": "narrative", "part": 0},
+              "span": [120, 160],
+              "basis": "explicit"
+            }
+          ]
+        }
+      ],
+      "familiarity": {"value": "not_stated", "words": null, "evidence": []},
+      "vital": null,
+      "apparentSex": "male",
+      "imageComparisons": [],
+      "evidence": [
+        {
+          "source": {"kind": "narrative", "part": 0},
+          "span": [120, 200],
+          "basis": "explicit"
+        }
+      ]
+    }
+  ],
+  "missingEpisodes": [],
+  "doctrinalStatements": [],
+  "jesusMentions": [
+    {
+      "words": "the Nazarene",
+      "refersTo": "jesus",
+      "kind": "encounter",
+      "encounterId": "1example_x_nde#1/e1",
+      "doctrineId": null,
+      "episodeId": "1example_x_nde#1",
+      "when": "during",
+      "polarity": "affirmative",
+      "evidence": [
+        {
+          "source": {"kind": "narrative", "part": 0},
+          "span": [148, 160],
+          "basis": "explicit"
+        }
+      ]
+    }
+  ],
+  "passCMissing": {"encounters": [], "episodes": []},
+  "needsPassARerun": false,
+  "needsPassBRerun": false
+}
+```
+
+### The header
+
+| Field | Meaning |
+|---|---|
+| `accountId` | NDERF's account ID. Every file joins on it. |
+| `coding.passA`, `passB`, `passC` | What coded each pass: its run, prompt version, model, effort, and Claude Code version, and `truncated`, any field whose copied words were cut to six. |
+| `needsPassARerun`, `needsPassBRerun` | A later pass found an experience, or a being, that an earlier pass missed. |
+
+### From pass A
+
+| Field | Meaning |
+|---|---|
+| `parts` | Each part of the page, how it relates to the others (`sole`, `first_telling`, `retelling`, `follow_up`, `separate_experience`), and which episodes it tells. |
+| `episodes` | Each experience on the page, with an ID (`<account ID>#1`), a short label in the coder's words, and the eligibility fields: who reports it, the circumstance, child or adult and age, dates, tone, the experiencer's own labels, and more. Which episodes qualify is decided later, by rule ([`resolve/`](../resolve/)). |
+| `nonExperiencerText` | Text on the page that isn't the experiencer's, such as an editor's note or a relative's addition. |
+| `textClaims` | Country and language as the person states them. |
+| `background` | Religion and heritage as the person states them, each with when it applied. |
+| `conditions` | Mental health and neurodevelopmental conditions the person states, and sleep apnea; some raise a flag for conditions that can produce hallucinations. |
+| `provenance` | How the memory came to be told: earlier exposure to NDE accounts, earlier tellings, reactions, natural explanations offered, and more. |
+| `longingToReturn` | A stated longing to return, with the episodes it concerns. |
+
+### From pass B
+
+| Field | Meaning |
+|---|---|
+| `encounters` | Every being met, in a pass A episode. `encounterId` is the episode ID plus `/e1`, `/e2`. `perceivedBy` says how (seen, heard, sensed, touched, mind to mind); `presence` whether it was physically there or part of the experience; `count`, one or a group. |
+| `encounters[].identity` | Who the text says the being was, one claim per identity and timing: the words used (`words`, each at most six words), a `category` (one of twenty-eight, such as `jesus`, `mary`, `family`, or `being_of_light`), a canonical `name` for named figures, `when` it was known (`during` the experience or `after`), `how` (announced, recognized, by appearance, and so on), and `certainty` (`asserted`, `hedged`, or `resemblance`). |
+| `encounters[].vital` | For people and animals: alive or dead at the time, and whether the experiencer knew. |
+| `missingEpisodes` | Experiences pass B found a being in that pass A didn't list. |
+
+### From pass C
+
+| Field | Meaning |
+|---|---|
+| `doctrinalStatements` | Statements of doctrine (life after death, judgment, reincarnation, the divinity of Jesus, and others): who conveyed each, and in which episode. |
+| `jesusMentions` | Every mention of Jesus or a title for him: the words, whether they refer to Jesus, what kind of mention it is (an encounter, a prayer, the person's faith, an idiom, a church's name, and others), when, and whether it affirms, denies, or asks. |
+| `passCMissing` | Beings or experiences pass C needed that earlier passes didn't list. |
+
+Every value carries `evidence`: the place (`narrative` of a part, or a numbered questionnaire
+item), the character offsets (`span`, start and end), and whether it was stated (`explicit`) or
+`inferred`. The definitions of every field are in
+[DECISIONS.md, Area 3](../schema/DECISIONS.md#area-3-encounters) and the areas before it; the
+fields that wait for later passes (Mary in detail, what beings look like, people in detail,
+what beings do, and hostile beings and distress) are
+listed in [`passes.ts`](../schema/passes.ts).
+
+**Labels are private.** Episode and encounter labels describe the account, so they stay in the
+private repository; the coded data published later will drop them.
+
+## What was checked
+
+- **The plumbing,** end to end against a stand-in for Claude Code
+  ([`fixtures/fake-claude.mjs`](fixtures/fake-claude.mjs), [`run-pass.test.ts`](run-pass.test.ts)):
+  pinning, the neutral key, the retry, rejection of another model's answer, resuming, and reruns
+  of some pages.
+- **The first real calls** (November 10, 2026), on an invented account with a probe pass
+  ([`probe-pass.ts`](probe-pass.ts)), a small slice of the schema with a short prompt whose output
+  isn't kept as data. They showed two fixes were needed: Claude Code's schema check knows only
+  JSON Schema draft 7, so tuples are rewritten as fixed-length lists and formats dropped
+  (`forClaudeCode`).
+- **The pilots and the final practice runs** (November 20 to 22, 2026): each pass with both
+  models on the fifty practice pages, compared with the author's hand-coding. The reviews are
+  private, since they describe the pages.
+
+## Known limitations
+
+- **Usage limits.** The author's plan resets in five-hour windows, so a full run takes weeks of
+  windows; a run stops cleanly at a limit and resumes.
+- **Claude Code's version isn't controlled.** A cloud session gets whatever version its image
+  has; each account records the version that coded it, and the run's manifest lists them all.
+- **Variation.** The same account coded twice can come back different; agreement between runs
+  is measured like agreement between coders.
+- **Data terms.** Coding through a personal subscription sends the accounts through it, so the
+  plan's setting for using conversations to train models is off (confirmed November 10, 2026).
+
+## Files
+
+| File | What it does |
+|---|---|
+| [`run-pass.ts`](run-pass.ts) | Runs a pass over a list of accounts: manifest, retries, logging, resuming. |
+| [`claude-code.ts`](claude-code.ts) | One call to Claude Code, and reading its result. |
+| [`coder-input.ts`](coder-input.ts) | What the coder sees, and the neutral key. |
+| [`locate.ts`](locate.ts) | Turns quotes into offsets. |
+| [`pass-a.ts`](pass-a.ts), [`pass-b.ts`](pass-b.ts), [`pass-c.ts`](pass-c.ts) | Each pass's prompt, schema, input from earlier runs, and own checks. |
+| [`probe-pass.ts`](probe-pass.ts) | The probe used for the first real calls. |
+| [`runs.ts`](runs.ts) | Run lists: which run each page comes from. |
+| [`join.ts`](join.ts) | The join into first-run records. |
+| [`fixtures/fake-claude.mjs`](fixtures/fake-claude.mjs) | A stand-in for Claude Code, for the tests. |
+
+The command-line entry points are [`tools/run-pass.ts`](../tools/run-pass.ts) and
+[`tools/join.ts`](../tools/join.ts).

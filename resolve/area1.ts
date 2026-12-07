@@ -7,7 +7,7 @@
 import {
   type CodedPart, type ConditionStatement, type CountryClaim, type DerivedPart, type DerivedRecord, type Episode,
   HALLUCINATION_FLAG_CONDITIONS, type LanguageClaim, type PriorTelling, ResolvedAccount, ResolvedEpisode,
-} from './codebook-schema.ts';
+} from '../schema/codebook-schema.ts';
 import type { z } from 'zod';
 
 export const AREA1_RULE_VERSION = '0.1';

@@ -1,12 +1,12 @@
 // Fixtures are invented: '1example_x_nde' is not a real account, and no text here comes from one.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { ConditionStatement, CountryClaim, DerivedPart, LanguageClaim, PriorTelling as PriorTellingSchema } from './codebook-schema.ts';
+import type { ConditionStatement, CountryClaim, DerivedPart, LanguageClaim, PriorTelling as PriorTellingSchema } from '../schema/codebook-schema.ts';
 import type { z } from 'zod';
 type PriorTelling = z.infer<typeof PriorTellingSchema>;
 import {
   type DerivedEpisodeInput, type EpisodeRuleInput, OVERDOSE_CAUSE, resolveAccount, resolveCountry, resolveEpisodes, resolveLanguage, SUICIDE_CAUSE,
-} from './resolve-area1.ts';
+} from './area1.ts';
 
 const ID = '1example_x_nde';
 type Ep = EpisodeRuleInput['episodes'][number];

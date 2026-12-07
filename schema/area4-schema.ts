@@ -1,7 +1,8 @@
 // Output schema for area 4 (DECISIONS.md, area 4): its own coding pass and its rule-based counts.
-// Kept apart from the main coded record, in files of its own, joined on accountId:
-//   coded/<codebookVersion>/area4-<runId>.jsonl   the area 4 pass (LLM), quotes stripped
-//   derived/area4.jsonl                            word-rule counts (rules only), run after the freeze
+// Kept apart from the main coded record, in files of its own, joined on accountId (planned; pass D
+// and the word-rule run aren't built yet):
+//   the area 4 pass (LLM), quotes stripped, one file per run
+//   derived/area4.jsonl    word-rule counts (rules only), run after the freeze
 // The area 4 pass runs after the main passes and is given their list of episodes, so a hit can
 // name its episode; the main coder never sees area 4's checklist. Item ids are the table's; the
 // prompt shows the coder neutral codes and the pipeline maps them back, so no id hints at a source.

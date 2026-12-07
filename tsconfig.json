@@ -11,5 +11,5 @@
     "types": ["node"],
     "skipLibCheck": true
   },
-  "include": ["schema", "samples", "tools"]
+  "include": ["schema", "derive", "pipeline", "resolve", "samples", "tools"]
 }

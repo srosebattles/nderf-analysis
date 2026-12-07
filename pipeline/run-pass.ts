@@ -3,6 +3,7 @@
 //
 //   <data>/llm-raw/<runId>/run.json                   what was run: pass, model, effort, hashes
 //   <data>/llm-raw/<runId>/<accountId>.<n>.json       each attempt's full result (contains quotes)
+//   <data>/llm-raw/<runId>/<accountId>.coded.json     the validated answer, quotes turned into offsets
 //   <data>/llm-raw/<runId>/log.jsonl                  one line per account: outcome, tokens, time,
 //                                                     and the Claude Code version that coded it
 //

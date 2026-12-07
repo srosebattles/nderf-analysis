@@ -51,7 +51,7 @@ const ACCOUNT: ScrapedAccount = {
   parts: [{
     heading: null, background: {},
     narrative: 'On the copper bridge a robed man waited, and the lantern called him Jesus. He hummed that no soul stays lost forever.',
-    qa: [{ question: 'What are your beliefs now?', response: 'Maybe we all wear many lifetimes, and at dusk I whisper to Jesus.' }],
+    qa: [{ section: null, question: 'What are your beliefs now?', response: 'Maybe we all wear many lifetimes, and at dusk I whisper to Jesus.', answer: null, comment: null }],
   }],
 };
 const EP = '1example_x_nde#1';

@@ -5,11 +5,15 @@
 // were revised after trial-coding the first fifty practice accounts. Area 4 has its own module,
 // area4-schema.ts. Decisions, their reasons, and open questions: DECISIONS.md.
 //
-// Files, joined on accountId:
-//   derived/accounts.jsonl                  rules only; regenerated whenever the parser changes
-//   coded/<codebookVersion>/<runId>.jsonl   LLM output, quotes stripped; one folder per codebook version
-//   (private) nderf-raw-data/llm-raw/<runId>/   raw LLM responses, which contain quotes
-// The Resolved* views at the bottom are computed from both by pre-registered rules, not stored.
+// Files, joined on accountId, all written first to the private data repository (nderf-raw-data):
+//   derived/accounts.jsonl     rules only (derive/); generated at the freeze and published here
+//   llm-raw/<runId>/           raw coder output, which contains quotes; stays private
+//   first-run/<name>.jsonl     passes A to C joined (first-run.ts); stays private, since it holds
+//                              labels describing accounts
+// Published coded data will be a later export of the first-run records that drops the labels
+// (DECISIONS.md, "How the coding runs"); it isn't built yet.
+// The Resolved* views at the bottom are computed from both by pre-registered rules (resolve/), not
+// stored.
 //
 // This is everything the project wants to know, not what one run codes. The first run codes
 // whatever needs every account; passes.ts lists the detail that waits for a later pass, which
@@ -441,7 +445,7 @@ export const DerivedRecord = obj({
 });
 export type DerivedRecord = z.infer<typeof DerivedRecord>;
 
-// ─── File 2: coded/<codebookVersion>/<runId>.jsonl (LLM) ────────────────────────────────
+// ─── File 2: the coded record (LLM; first-run.ts has the first run's form of it) ────────
 // The LLM sees only what the experiencer wrote (narrative and questionnaire), never NDERF's
 // classification, tags, or summary, so its coding is independent of NDERF's.
 
@@ -1661,7 +1665,7 @@ export const ResolvedAccount = obj({
    *  country, in any role. A claim naming no particular country is skipped; deciding claims that
    *  disagree leave it unknown, flagged. With no country from any of these: presumed US, unless
    *  the account was translated or its original language isn't English (unknown). Computed in
-   *  resolve-area1.ts. */
+   *  resolve/area1.ts. */
   country: obj({
     code: CountryCode.nullable(),
     role: z.enum(['origin', 'residence', 'unspecified']).nullable(),
@@ -1747,7 +1751,7 @@ export type ResolvedAffiliation = z.infer<typeof ResolvedAffiliation>;
  *    Baptist), or conflicts with it: no religion against a religion, two different churches,
  *    or two different kinds of no religion. A conflict is flagged and the menu wins.
  *  Now: menu > 'now' statements > statements about after the experience, same rules.
- *  Computed in resolve-area2.ts (DECISIONS.md, area 2, "Resolving religion"). */
+ *  Computed in resolve/area2.ts (DECISIONS.md, area 2, "Resolving religion"). */
 export const ResolvedReligion = obj({
   accountId: z.string().min(1),
   ruleVersion: z.string(),
@@ -1762,7 +1766,7 @@ export type ResolvedReligion = z.infer<typeof ResolvedReligion>;
  *  and described, with a known inducer, whatever the context or timing (meditation and dreams
  *  have no threat). excluded: everything else, with every reason that applies; an unclear
  *  context or inducer, or an unknown reporter, is 'unclear' and enters neither set.
- *  Computed in resolve-area1.ts (DECISIONS.md, area 1). */
+ *  Computed in resolve/area1.ts (DECISIONS.md, area 1). */
 export const ResolvedEpisode = obj({
   episodeId: z.string(),
   ruleVersion: z.string(),
@@ -1785,7 +1789,7 @@ export const ResolvedEpisode = obj({
 });
 export type ResolvedEpisode = z.infer<typeof ResolvedEpisode>;
 
-// ─── Area 3 analysis-time views (computed in resolve-area3.ts; never coded) ─────────────
+// ─── Area 3 analysis-time views (computed in resolve/area3.ts; never coded) ─────────────
 
 /** One per encounter. */
 export const ResolvedEncounter = obj({

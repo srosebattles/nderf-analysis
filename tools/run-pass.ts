@@ -1,8 +1,11 @@
 // Runs a coding pass in-session, through Claude Code's non-interactive mode on its logged-in
 // subscription (pipeline/run-pass.ts), and prints what it cost in time and tokens:
 //
-//   npm run pass -- <path to nderf-raw-data> --pass probe-religion --model claude-sonnet-5-5 \
-//     --effort low --practice [--limit 5] [--run-id <id>] [--concurrency 1] [--dry-run]
+//   npm run pass -- <path to nderf-raw-data> --pass pass-a --model <full model ID> \
+//     --effort high --practice --run-id <id> [--limit 5] [--concurrency 1] [--dry-run]
+//
+// --run-id is required (except with --dry-run), so that no run is named after its model by
+// default: name runs by role, as pass-a-main-1 for the main coder and pass-a-second-1 for the second.
 //
 // Pass B also takes --episodes-from <pass A run ID>: the run whose episodes it codes encounters in.
 // Pass C takes --episodes-from and --encounters-from <pass B run ID>: the runs whose episodes and
@@ -53,8 +56,10 @@ const PASSES: Record<string, () => PassDefinition> = {
 const pass = PASSES[value('pass') ?? '']?.();
 const model = value('model');
 const effort = (value('effort') ?? 'low') as 'low' | 'medium' | 'high' | 'xhigh' | 'max';
-if (!dataDir || !pass || !model || !flag('practice')) {
-  console.error(`usage: npm run pass -- <data> --pass <${Object.keys(PASSES).join('|')}> --model <full model ID> [--effort low] --practice [--episodes-from <run IDs>] [--encounters-from <run IDs>] [--limit n] [--pages n,n] [--run-id id] [--concurrency n] [--dry-run]`);
+const runId = value('run-id');
+if (!dataDir || !pass || !model || !flag('practice') || (!runId && !flag('dry-run'))) {
+  console.error(`usage: npm run pass -- <data> --pass <${Object.keys(PASSES).join('|')}> --model <full model ID> [--effort low] --practice --run-id <id> [--episodes-from <run IDs>] [--encounters-from <run IDs>] [--limit n] [--pages n,n] [--concurrency n] [--dry-run]`);
+  if (pass && model && !runId) console.error('--run-id is required: name the run by role (pass-a-main-1, pass-a-second-1), not by model');
   process.exit(1);
 }
 
@@ -78,9 +83,8 @@ console.log(`pass ${pass.id} ${pass.version}; model ${model}, effort ${effort}; 
 console.log(`system prompt ${kb(pass.systemPrompt)}, JSON Schema ${kb(pass.jsonSchema)}`);
 const sizes = accounts.map((a, i) => Buffer.byteLength(renderForCoder(a, neutralKey(i)).text)).sort((x, y) => x - y);
 console.log(`coder input per page: median ${(sizes[Math.floor(sizes.length / 2)] / 1024).toFixed(1)} KB, largest ${(sizes[sizes.length - 1] / 1024).toFixed(1)} KB`);
-if (flag('dry-run')) process.exit(0);
+if (flag('dry-run') || !runId) process.exit(0);
 
-const runId = value('run-id') ?? `${pass.id}-${model}-${effort}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}`;
 let lines: LogLine[];
 try {
   lines = await runPass(pass, accounts, {
@@ -90,7 +94,7 @@ try {
 } catch (e) {
   if (!(e instanceof RunStopped)) throw e;
   // Usually a usage limit. The account it stopped on isn't logged, so the same command resumes.
-  console.log(`\nSTOPPED: ${e.message}\nRun the same command with --run-id ${runId} to resume.`);
+  console.log(`\nSTOPPED: ${e.message}\nRun the same command to resume.`);
   lines = (e as RunStopped & { lines: LogLine[] }).lines;
   process.exitCode = 2;
 }

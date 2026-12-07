@@ -95,12 +95,13 @@ test('pass B\'s rules', () => {
   assert.equal(check(answer([encounter({ perceivedBy: ['not_stated', 'seen'] })])), false);
   assert.equal(check(answer([encounter({ perceivedBy: ['not_stated'] })])), true);
   assert.equal(check(answer([encounter({ identity: [claim(), claim()] })])), false); // one claim per referent per timing
-  const aunt = claim({ category: 'family', tie: { relationship: { role: 'aunt_or_uncle', sex: 'female', greats: 0, side: 'not_stated', link: 'not_stated', words: 'my aunt' }, religiousRole: null } });
+  const auntTie = { relationship: { role: 'aunt_or_uncle', sex: 'female', greats: 0, side: 'not_stated', link: 'not_stated', words: 'my aunt' }, religiousRole: null };
+  const aunt = claim({ category: 'family', tie: auntTie });
   assert.equal(check(answer([encounter({ identity: [aunt] })])), false); // vital status required
   const vital = { status: 'dead', diedBeforeBirth: null, experiencerKnew: 'knew', evidence: [] };
   assert.equal(check(answer([encounter({ identity: [aunt], vital })])), true);
   // Fields that wait for a later pass are rejected, not ignored.
-  assert.equal(check(answer([encounter({ identity: [{ ...aunt, tie: { ...aunt.tie, friendTypes: [] } }], vital })])), false);
+  assert.equal(check(answer([encounter({ identity: [{ ...aunt, tie: { ...auntTie, friendTypes: [] } }], vital })])), false);
   assert.equal(check(answer([encounter({ identity: [aunt], vital: { ...vital, timeSinceDeath: null } })])), false);
   assert.equal(check(answer([encounter({ disposition: ['loving'] })])), false);
 });

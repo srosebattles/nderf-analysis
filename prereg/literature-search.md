@@ -21,12 +21,17 @@ bibliography it returned, so it's clear what I had in hand before the hypotheses
 
 | | |
 | --- | --- |
-| Model | Claude Opus 5.5 (Anthropic), "Extra" setting |
+| Model | A Claude model (Anthropic), "Extra" setting |
 | Interface | Claude.ai |
 | Date run | 2026-10-30 |
 | Added to this repository | 2026-10-30 |
 
 The git history shows when this page was added and any changes made to it since.
+
+On December 7, 2026, the model's name in this table was generalized, under the project's rule of
+keeping model identifiers out of the repository, and this page moved from the repository's root to
+`prereg/`. The exact model is in the page's git history (`git log --follow -p
+prereg/literature-search.md`).
 
 ## Prompt
 
