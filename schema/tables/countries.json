@@ -10,6 +10,17 @@
    "citation": "UN Statistics Division, Standard country or area codes for statistical use (M49)",
    "url": "https://unstats.un.org/unsd/methodology/m49/overview/",
    "retrieved": "2026-12-07"
+  },
+  "pew2012": {
+   "citation": "Pew Research Center, The Global Religious Landscape (December 2012), Table: Religious Composition by Country",
+   "url": "https://assets.pewresearch.org/wp-content/uploads/sites/11/2014/01/global-religion-full.pdf",
+   "pdfSha256": "b13a522ce127454ea0f465b449f529aa14f47dec94e8990e9e65e085a8ebc47a",
+   "textTool": "pdftotext -layout (poppler 24.02.0)"
+  },
+  "census": {
+   "citation": "Australian Bureau of Statistics, 2021 Census QuickStats, religious affiliation",
+   "url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/",
+   "retrieved": "2026-12-07"
   }
  },
  "rows": [
@@ -5264,6 +5275,704 @@
    },
    "largest2010": "christian",
    "largest2020": "christian"
+  }
+ ],
+ "supplements": [
+  {
+   "code": "AD",
+   "place": "Andorra",
+   "unRegion": "Europe",
+   "unSubregion": "Southern Europe",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 89.5,
+    "muslim": 0.8,
+    "unaffiliated": 8.8,
+    "buddhist": "<0.1",
+    "hindu": 0.5,
+    "jewish": 0.3,
+    "other": 0.1
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "AG",
+   "place": "Antigua and Barbuda",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 93,
+    "muslim": 0.6,
+    "unaffiliated": 1.7,
+    "buddhist": "<0.1",
+    "hindu": 0.2,
+    "jewish": "<0.1",
+    "other": 4.6
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "AI",
+   "place": "Anguilla",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 90.6,
+    "muslim": 0.3,
+    "unaffiliated": 4,
+    "buddhist": "<0.1",
+    "hindu": 0.4,
+    "jewish": 0.1,
+    "other": 4.5
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "AS",
+   "place": "American Samoa",
+   "unRegion": "Oceania",
+   "unSubregion": "Polynesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 98.3,
+    "muslim": "<0.1",
+    "unaffiliated": 0.7,
+    "buddhist": 0.3,
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 0.7
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "AX",
+   "place": "Åland Islands",
+   "unRegion": "Europe",
+   "unSubregion": "Northern Europe",
+   "source": "belongs_to",
+   "largest": "christian",
+   "shares2010": null,
+   "basis": "Part of Finland; no source found with religion figures"
+  },
+  {
+   "code": "BL",
+   "place": "Saint Barthélemy",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "belongs_to",
+   "largest": "christian",
+   "shares2010": null,
+   "basis": "A French territory; France collects no religion figures"
+  },
+  {
+   "code": "BM",
+   "place": "Bermuda",
+   "unRegion": "Americas",
+   "unSubregion": "Northern America",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 75,
+    "muslim": 1.1,
+    "unaffiliated": 19.4,
+    "buddhist": 0.5,
+    "hindu": "<0.1",
+    "jewish": 0.3,
+    "other": 3.8
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "BQ",
+   "place": "Bonaire, Sint Eustatius and Saba",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 93.9,
+    "muslim": 0.2,
+    "unaffiliated": 3.3,
+    "buddhist": 0.5,
+    "hindu": 0.2,
+    "jewish": 0.3,
+    "other": 1.5
+   },
+   "basis": "Pew 2012, 2010 figures for the Netherlands Antilles, which it belonged to until October 2010"
+  },
+  {
+   "code": "CC",
+   "place": "Cocos (Keeling) Islands",
+   "unRegion": "Oceania",
+   "unSubregion": "Australia and New Zealand",
+   "source": "census",
+   "largest": "muslim",
+   "shares2010": null,
+   "basis": "Australian Census 2021: Islam the largest broad religious group, 77.6% of those who answered"
+  },
+  {
+   "code": "CK",
+   "place": "Cook Islands",
+   "unRegion": "Oceania",
+   "unSubregion": "Polynesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 96,
+    "muslim": "<0.1",
+    "unaffiliated": 3.2,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 0.8
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "CX",
+   "place": "Christmas Island",
+   "unRegion": "Oceania",
+   "unSubregion": "Australia and New Zealand",
+   "source": "census",
+   "largest": "muslim",
+   "shares2010": null,
+   "basis": "Australian Census 2021: Islam the largest broad religious group, 30.1% of those who answered"
+  },
+  {
+   "code": "DM",
+   "place": "Dominica",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 94.4,
+    "muslim": 0.1,
+    "unaffiliated": 0.5,
+    "buddhist": 0.1,
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 4.7
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "FK",
+   "place": "Falkland Islands (Malvinas)",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 67.2,
+    "muslim": 0.3,
+    "unaffiliated": 31.5,
+    "buddhist": 0.2,
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 0.8
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "FO",
+   "place": "Faroe Islands",
+   "unRegion": "Europe",
+   "unSubregion": "Northern Europe",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 98,
+    "muslim": "<0.1",
+    "unaffiliated": 1.7,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 0.3
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "GI",
+   "place": "Gibraltar",
+   "unRegion": "Europe",
+   "unSubregion": "Southern Europe",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 88.8,
+    "muslim": 4,
+    "unaffiliated": 2.9,
+    "buddhist": "<0.1",
+    "hindu": 1.8,
+    "jewish": 2.1,
+    "other": 0.3
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "GL",
+   "place": "Greenland",
+   "unRegion": "Americas",
+   "unSubregion": "Northern America",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 96.1,
+    "muslim": "<0.1",
+    "unaffiliated": 2.5,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 1.4
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "IM",
+   "place": "Isle of Man",
+   "unRegion": "Europe",
+   "unSubregion": "Northern Europe",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 84.1,
+    "muslim": 0.2,
+    "unaffiliated": 15.4,
+    "buddhist": "<0.1",
+    "hindu": 0.2,
+    "jewish": "<0.1",
+    "other": "<0.1"
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "KN",
+   "place": "Saint Kitts and Nevis",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 94.6,
+    "muslim": 0.3,
+    "unaffiliated": 1.6,
+    "buddhist": "<0.1",
+    "hindu": 1.5,
+    "jewish": "<0.1",
+    "other": 2.1
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "KY",
+   "place": "Cayman Islands",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 83.5,
+    "muslim": 0.4,
+    "unaffiliated": 9.4,
+    "buddhist": "<0.1",
+    "hindu": 0.9,
+    "jewish": 0.8,
+    "other": 5.1
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "LI",
+   "place": "Liechtenstein",
+   "unRegion": "Europe",
+   "unSubregion": "Western Europe",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 91.9,
+    "muslim": 5,
+    "unaffiliated": 2.9,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": 0.1,
+    "other": "<0.1"
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "MC",
+   "place": "Monaco",
+   "unRegion": "Europe",
+   "unSubregion": "Western Europe",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 86,
+    "muslim": 0.4,
+    "unaffiliated": 11.7,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": 1.7,
+    "other": 0.2
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "MF",
+   "place": "Saint Martin (French Part)",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "belongs_to",
+   "largest": "christian",
+   "shares2010": null,
+   "basis": "A French territory; France collects no religion figures"
+  },
+  {
+   "code": "MH",
+   "place": "Marshall Islands",
+   "unRegion": "Oceania",
+   "unSubregion": "Micronesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 97.5,
+    "muslim": "<0.1",
+    "unaffiliated": 1.5,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 1.1
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "MP",
+   "place": "Northern Mariana Islands",
+   "unRegion": "Oceania",
+   "unSubregion": "Micronesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 81.3,
+    "muslim": 0.7,
+    "unaffiliated": 1,
+    "buddhist": 10.6,
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 6.4
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "MS",
+   "place": "Montserrat",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 93.5,
+    "muslim": "<0.1",
+    "unaffiliated": 4.8,
+    "buddhist": "<0.1",
+    "hindu": 0.1,
+    "jewish": "<0.1",
+    "other": 1.7
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "NF",
+   "place": "Norfolk Island",
+   "unRegion": "Oceania",
+   "unSubregion": "Australia and New Zealand",
+   "source": "census",
+   "largest": "christian",
+   "shares2010": null,
+   "basis": "Australian Census 2021: Christianity the largest broad religious group, 56.0% of those who answered"
+  },
+  {
+   "code": "NR",
+   "place": "Naoero",
+   "unRegion": "Oceania",
+   "unSubregion": "Micronesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 79,
+    "muslim": "<0.1",
+    "unaffiliated": 4.5,
+    "buddhist": 1.1,
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 15.5
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "NU",
+   "place": "Niue",
+   "unRegion": "Oceania",
+   "unSubregion": "Polynesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 96.4,
+    "muslim": "<0.1",
+    "unaffiliated": 3.3,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 0.2
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "PM",
+   "place": "Saint Pierre and Miquelon",
+   "unRegion": "Americas",
+   "unSubregion": "Northern America",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 94.7,
+    "muslim": 0.2,
+    "unaffiliated": 3.8,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 1.3
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "PN",
+   "place": "Pitcairn",
+   "unRegion": "Oceania",
+   "unSubregion": "Polynesia",
+   "source": "belongs_to",
+   "largest": "christian",
+   "shares2010": null,
+   "basis": "A British territory; no source found with religion figures"
+  },
+  {
+   "code": "PW",
+   "place": "Palau",
+   "unRegion": "Oceania",
+   "unSubregion": "Micronesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 86.7,
+    "muslim": "<0.1",
+    "unaffiliated": 1.2,
+    "buddhist": 0.8,
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 11.200000000000001
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "SH",
+   "place": "Saint Helena",
+   "unRegion": "Africa",
+   "unSubregion": "Sub-Saharan Africa",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 96.5,
+    "muslim": "<0.1",
+    "unaffiliated": 3.3,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 0.2
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "SJ",
+   "place": "Svalbard and Jan Mayen Islands",
+   "unRegion": "Europe",
+   "unSubregion": "Northern Europe",
+   "source": "belongs_to",
+   "largest": "christian",
+   "shares2010": null,
+   "basis": "Part of Norway; no source found with religion figures"
+  },
+  {
+   "code": "SM",
+   "place": "San Marino",
+   "unRegion": "Europe",
+   "unSubregion": "Southern Europe",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 91.6,
+    "muslim": "<0.1",
+    "unaffiliated": 7.2,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": 0.3,
+    "other": 0.9
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "SX",
+   "place": "Sint Maarten (Dutch part)",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 93.9,
+    "muslim": 0.2,
+    "unaffiliated": 3.3,
+    "buddhist": 0.5,
+    "hindu": 0.2,
+    "jewish": 0.3,
+    "other": 1.5
+   },
+   "basis": "Pew 2012, 2010 figures for the Netherlands Antilles, which it belonged to until October 2010"
+  },
+  {
+   "code": "TC",
+   "place": "Turks and Caicos Islands",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 92.1,
+    "muslim": "<0.1",
+    "unaffiliated": 4.6,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 3.3000000000000003
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "TK",
+   "place": "Tokelau",
+   "unRegion": "Oceania",
+   "unSubregion": "Polynesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 99.8,
+    "muslim": "<0.1",
+    "unaffiliated": "<0.1",
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 0.2
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "TV",
+   "place": "Tuvalu",
+   "unRegion": "Oceania",
+   "unSubregion": "Polynesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 96.7,
+    "muslim": 0.1,
+    "unaffiliated": 1.3,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 1.9
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "VA",
+   "place": "Holy See",
+   "unRegion": "Europe",
+   "unSubregion": "Southern Europe",
+   "source": "belongs_to",
+   "largest": "christian",
+   "shares2010": null,
+   "basis": "The seat of the Catholic Church; its residents are clergy, religious, and guards"
+  },
+  {
+   "code": "VG",
+   "place": "British Virgin Islands",
+   "unRegion": "Americas",
+   "unSubregion": "Latin America and the Caribbean",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 84.5,
+    "muslim": 1.2,
+    "unaffiliated": 3.9,
+    "buddhist": "<0.1",
+    "hindu": 1.2,
+    "jewish": "<0.1",
+    "other": 9.200000000000001
+   },
+   "basis": "Pew 2012, 2010 figures"
+  },
+  {
+   "code": "WF",
+   "place": "Wallis and Futuna Islands",
+   "unRegion": "Oceania",
+   "unSubregion": "Polynesia",
+   "source": "pew_2012",
+   "largest": "christian",
+   "shares2010": {
+    "christian": 97.4,
+    "muslim": "<0.1",
+    "unaffiliated": 0.6,
+    "buddhist": "<0.1",
+    "hindu": "<0.1",
+    "jewish": "<0.1",
+    "other": 2
+   },
+   "basis": "Pew 2012, 2010 figures"
+  }
+ ],
+ "uninhabited": [
+  {
+   "code": "AQ",
+   "place": "Antarctica"
+  },
+  {
+   "code": "BV",
+   "place": "Bouvet Island"
+  },
+  {
+   "code": "GS",
+   "place": "South Georgia and the South Sandwich Islands"
+  },
+  {
+   "code": "HM",
+   "place": "Heard Island and McDonald Islands"
+  },
+  {
+   "code": "IO",
+   "place": "British Indian Ocean Territory"
+  },
+  {
+   "code": "TF",
+   "place": "French Southern Territories"
+  },
+  {
+   "code": "UM",
+   "place": "United States Minor Outlying Islands"
   }
  ]
 }

@@ -1,7 +1,7 @@
 // Builds the country table (schema/tables/countries.json) and its readable view
-// (schema/tables/COUNTRIES.md) from two public files:
+// (schema/tables/COUNTRIES.md) from three public files:
 //
-//   npm run build:countries -- <Pew report as text> <UN M49 page>
+//   npm run build:countries -- <Pew 2025 report as text> <UN M49 page> <Pew 2012 report as text>
 //
 // 1. Pew Research Center, "How the Global Religious Landscape Changed From 2010 to 2020" (June
 //    2025), https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PR_2025.06.09_global-religious-change_report.pdf,
@@ -11,18 +11,25 @@
 //    https://unstats.un.org/unsd/methodology/m49/overview/, saved as HTML. Pew's appendix gives
 //    only regional totals, not which countries each region holds, so regions are the UN's
 //    (DECISIONS.md, "Decided before writing the registration").
+// 3. Pew Research Center, "The Global Religious Landscape" (December 2012),
+//    https://assets.pewresearch.org/wp-content/uploads/sites/11/2014/01/global-religion-full.pdf,
+//    as text: its table of religious composition by country gives 2010 figures for places the
+//    2025 appendix doesn't list. Places it doesn't list either take their side from a census or
+//    from the country they belong to (SIDES_FROM_ELSEWHERE, below).
 //
 // The table is built once, before the freeze, and frozen with the codebook. Every Pew place must
-// map to an ISO 3166-1 code and every code to a UN region, or the build stops.
+// map to an ISO 3166-1 code and every code to a UN region, and every place the UN lists must end
+// up with a side or be listed as uninhabited, or the build stops.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  COUNTRY_TABLE_SOURCES, CountryTable, RELIGION_COLUMNS, largestReligion, type CountryRow, type ReligionColumn, type Share,
+  COUNTRY_TABLE_SOURCES, CountryTable, RELIGION_COLUMNS, largestReligion, type AffiliatedColumn, type CountryRow, type ReligionColumn,
+  type Share, type SupplementRow,
 } from '../schema/tables/countries.ts';
 
-const [pewPath, m49Path] = process.argv.slice(2);
-if (!pewPath || !m49Path) {
-  console.error('usage: npm run build:countries -- <Pew report as text> <UN M49 page>');
+const [pewPath, m49Path, pew2012Path] = process.argv.slice(2);
+if (!pewPath || !m49Path || !pew2012Path) {
+  console.error('usage: npm run build:countries -- <Pew 2025 report as text> <UN M49 page> <Pew 2012 report as text>');
   process.exit(1);
 }
 
@@ -83,7 +90,7 @@ function readM49(html: string): M49Row[] {
   const start = html.indexOf('id = "downloadTableEN"');
   const end = html.indexOf('id = "downloadTableZH"');
   if (start < 0 || end < 0) throw new Error('M49 English table not found');
-  const unescape = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+  const unescape = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n))).replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
   const rows = [...html.slice(start, end).matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)].map((r) => [...r[1].matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map((c) => unescape(c[1])));
   const header = rows[0];
   const col = (name: string) => {
@@ -164,7 +171,101 @@ for (const place of places) {
 if (problems.length > 0) throw new Error(`the build stopped:\n${problems.join('\n')}`);
 
 rows.sort((a, b) => a.code.localeCompare(b.code));
-const table = CountryTable.parse({ sources: COUNTRY_TABLE_SOURCES, rows });
+
+// ─── Places the 2025 appendix doesn't list ──────────────────────────────────────────────
+
+/** Pew 2012's table: population, then Christian, Muslim, unaffiliated, Hindu, Buddhist, folk
+ *  religion, other religion, Jewish. */
+const CELL = String.raw`(<\s?0\.1|\d+(?:\.\d+)?)\s?%?`;
+const ROW_2012 = new RegExp(String.raw`^(\S.*?)\s{2,}(?:<\s?)?[\d,]+\s+` + Array(8).fill(CELL).join(String.raw`\s+`) + String.raw`\s*$`);
+
+function readPew2012(text: string): Map<string, Record<ReligionColumn, Share>> {
+  const all = text.split('\n');
+  const start = all.map((l) => l.trim()).lastIndexOf('Table: Religious Composition by Country');
+  if (start < 0) throw new Error('Pew 2012 table not found');
+  const out = new Map<string, Record<ReligionColumn, Share>>();
+  const cell = (c: string): number | '<0.1' => (c.replace(/\s/g, '') === '<0.1' ? '<0.1' : Number(c));
+  const add = (a: number | '<0.1', b: number | '<0.1'): Share => (a === '<0.1' && b === '<0.1' ? '<0.1' : (a === '<0.1' ? 0 : a) + (b === '<0.1' ? 0 : b));
+  for (const line of all.slice(start, start + 500)) {
+    const m = ROW_2012.exec(line);
+    if (!m) continue;
+    const [christian, muslim, unaffiliated, hindu, buddhist, folk, other, jewish] = m.slice(2, 10).map(cell);
+    out.set(m[1].trim(), { christian, muslim, unaffiliated, buddhist, hindu, jewish, other: add(folk, other) });
+  }
+  return out;
+}
+
+/** Pew 2012's names for the places the 2025 appendix lacks. Bonaire and Sint Maarten were part
+ *  of the Netherlands Antilles until October 2010, so they take its figures. */
+const PEW_2012_NAMES: Readonly<Record<string, string>> = {
+  AS: 'American Samoa', AD: 'Andorra', AI: 'Anguilla', AG: 'Antigua and Barbuda', BM: 'Bermuda', VG: 'British Virgin Islands',
+  KY: 'Cayman Islands', CK: 'Cook Islands', DM: 'Dominica', FO: 'Faeroe Islands', FK: 'Falkland Is. (Malvinas)', GI: 'Gibraltar',
+  GL: 'Greenland', IM: 'Isle of Man', LI: 'Liechtenstein', MH: 'Marshall Islands', MC: 'Monaco', MS: 'Montserrat', NR: 'Nauru',
+  NU: 'Niue', MP: 'Northern Mariana Is.', PW: 'Palau', SM: 'San Marino', SH: 'St. Helena', KN: 'St. Kitts and Nevis',
+  PM: 'St. Pierre and Miquelon', TK: 'Tokelau', TC: 'Turks and Caicos Islands', TV: 'Tuvalu', WF: 'Wallis and Futuna',
+  BQ: 'Netherlands Antilles', SX: 'Netherlands Antilles',
+};
+
+/** Places neither Pew table lists: the latest census where one gives religion, otherwise the
+ *  side of the country they belong to. The CIA World Factbook, the planned fallback, was
+ *  retired before the table was built. */
+const SIDES_FROM_ELSEWHERE: Readonly<Record<string, { source: 'census' | 'belongs_to'; largest: AffiliatedColumn | { belongsTo: string }; basis: string }>> = {
+  CX: { source: 'census', largest: 'muslim', basis: 'Australian Census 2021: Islam the largest broad religious group, 30.1% of those who answered' },
+  CC: { source: 'census', largest: 'muslim', basis: 'Australian Census 2021: Islam the largest broad religious group, 77.6% of those who answered' },
+  NF: { source: 'census', largest: 'christian', basis: 'Australian Census 2021: Christianity the largest broad religious group, 56.0% of those who answered' },
+  AX: { source: 'belongs_to', largest: { belongsTo: 'FI' }, basis: 'Part of Finland; no source found with religion figures' },
+  SJ: { source: 'belongs_to', largest: { belongsTo: 'NO' }, basis: 'Part of Norway; no source found with religion figures' },
+  PN: { source: 'belongs_to', largest: { belongsTo: 'GB' }, basis: 'A British territory; no source found with religion figures' },
+  BL: { source: 'belongs_to', largest: { belongsTo: 'FR' }, basis: 'A French territory; France collects no religion figures' },
+  MF: { source: 'belongs_to', largest: { belongsTo: 'FR' }, basis: 'A French territory; France collects no religion figures' },
+  VA: { source: 'belongs_to', largest: 'christian', basis: 'The seat of the Catholic Church; its residents are clergy, religious, and guards' },
+};
+
+/** Places the UN lists that have no permanent population. */
+const UNINHABITED = new Set(['AQ', 'BV', 'GS', 'HM', 'IO', 'TF', 'UM']);
+
+const pew2012 = readPew2012(readFileSync(pew2012Path, 'utf8'));
+const inTable = new Set(rows.map((r) => r.code));
+const supplements: SupplementRow[] = [];
+const uninhabited: { code: string; place: string }[] = [];
+for (const un of m49.filter((r) => !inTable.has(r.code)).sort((a, b) => a.code.localeCompare(b.code))) {
+  const region = { unRegion: un.region, unSubregion: un.subregion };
+  if (UNINHABITED.has(un.code)) {
+    uninhabited.push({ code: un.code, place: un.name });
+    continue;
+  }
+  const name2012 = PEW_2012_NAMES[un.code];
+  if (name2012) {
+    const shares = pew2012.get(name2012);
+    if (!shares) {
+      problems.push(`${un.code}: ${name2012} not read from Pew 2012`);
+      continue;
+    }
+    supplements.push({
+      code: un.code, place: un.name, ...region, source: 'pew_2012', largest: largestReligion(shares), shares2010: shares,
+      basis: name2012 === 'Netherlands Antilles' ? 'Pew 2012, 2010 figures for the Netherlands Antilles, which it belonged to until October 2010' : 'Pew 2012, 2010 figures',
+    });
+    continue;
+  }
+  const other = SIDES_FROM_ELSEWHERE[un.code];
+  if (!other) {
+    problems.push(`${un.code} ${un.name}: no side and not listed as uninhabited`);
+    continue;
+  }
+  const largest = typeof other.largest === 'string' ? other.largest : rows.find((r) => r.code === (other.largest as { belongsTo: string }).belongsTo)?.largest2010;
+  if (!largest) {
+    problems.push(`${un.code}: the country it belongs to isn't in the table`);
+    continue;
+  }
+  supplements.push({ code: un.code, place: un.name, ...region, source: other.source, largest, shares2010: null, basis: other.basis });
+}
+const unused = [...Object.keys(PEW_2012_NAMES), ...Object.keys(SIDES_FROM_ELSEWHERE), ...UNINHABITED].filter(
+  (code) => !supplements.some((r) => r.code === code) && !uninhabited.some((r) => r.code === code),
+);
+if (unused.length > 0) problems.push(`listed but not needed: ${unused.join(', ')}`);
+if (problems.length > 0) throw new Error(`the build stopped:\n${problems.join('\n')}`);
+
+const table = CountryTable.parse({ sources: COUNTRY_TABLE_SOURCES, rows, supplements, uninhabited });
 writeFileSync(new URL('../schema/tables/countries.json', import.meta.url), JSON.stringify(table, null, 1) + '\n');
 
 // ─── The readable view ──────────────────────────────────────────────────────────────────
@@ -177,7 +278,7 @@ const side = (r: CountryRow) => (r.largest2010 === 'christian' ? 'Christian' : '
 const md = [
   '# Country table',
   '',
-  `Generated by \`tools/build-country-table.ts\` from Pew Research Center, *How the Global Religious Landscape Changed From 2010 to 2020* (June 2025), Appendix B, and the UN's M49 regions. Don't edit by hand. ${rows.length} codes from ${places.length} places.`,
+  `Generated by \`tools/build-country-table.ts\` from Pew Research Center, *How the Global Religious Landscape Changed From 2010 to 2020* (June 2025), Appendix B, and the UN's M49 regions. Don't edit by hand. ${rows.length} codes from ${places.length} places, then ${supplements.length} places the appendix doesn't list.`,
   '',
   "A country's side is its largest religion in 2010 with the unaffiliated set aside: Christian or not (DECISIONS.md). Shares are percentages of the population.",
   '',
@@ -185,6 +286,16 @@ const md = [
   '| --- | --- | --- | --- | --- | --- | --- | --- |',
   ...rows.map((r) => `| ${r.code} | ${r.pewPlace} | ${side(r)} | ${LABEL[r.largest2010]} (${fmt(r.shares2010[r.largest2010])}) | ${fmt(r.shares2010.christian)} | ${LABEL[r.largest2020]} | ${r.unRegion} | ${r.unSubregion} |`),
   '',
+  '## Places the 2025 appendix doesn\'t list',
+  '',
+  "Each side was settled before any coding (December 7, 2026): Pew's December 2012 report, *The Global Religious Landscape*, where it lists the place (its 2010 figures, folk and other religions counted together as the 2025 report counts them); otherwise the latest census; otherwise the side of the country the place belongs to.",
+  '',
+  '| Code | Place | Side | Largest religion | How the side was found | UN region | UN sub-region |',
+  '| --- | --- | --- | --- | --- | --- | --- |',
+  ...supplements.map((r) => `| ${r.code} | ${r.place} | ${r.largest === 'christian' ? 'Christian' : 'not Christian'} | ${LABEL[r.largest]}${r.shares2010 ? ` (${fmt(r.shares2010[r.largest])})` : ''} | ${r.basis} | ${r.unRegion} | ${r.unSubregion} |`),
+  '',
+  `No permanent population, so no side: ${uninhabited.map((r) => `${r.place} (${r.code})`).join(', ')}.`,
+  '',
 ];
 writeFileSync(new URL('../schema/tables/COUNTRIES.md', import.meta.url), md.join('\n'));
-console.log(`wrote ${rows.length} codes from ${places.length} places; religion columns ${RELIGION_COLUMNS.length}`);
+console.log(`wrote ${rows.length} codes from ${places.length} places, ${supplements.length} supplements, ${uninhabited.length} uninhabited; religion columns ${RELIGION_COLUMNS.length}`);

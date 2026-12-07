@@ -1,5 +1,7 @@
 // The country table: each country's religious composition in 2010 and 2020, from Pew Research
-// Center's Appendix B, and its UN region. Generated into countries.json by
+// Center's Appendix B, and its UN region; then the places that appendix doesn't list, each given
+// a side from a written source (Pew's 2012 report, a census, or the country it belongs to); and
+// the uninhabited places left out. Generated into countries.json by
 // tools/build-country-table.ts; frozen with the codebook. Used only to sort countries for the
 // cross table of primary question 2 and to describe regions (DECISIONS.md, "Decided before
 // writing the registration").
@@ -43,6 +45,27 @@ export const CountryRow = z.strictObject({
 });
 export type CountryRow = z.infer<typeof CountryRow>;
 
+/** A place Pew's 2025 appendix doesn't list, with its side settled before any coding
+ *  (December 7, 2026): Pew's 2012 figures for 2010 where that report lists it (folk and other
+ *  religions together, as the 2025 report counts them); otherwise the latest census; otherwise
+ *  the side of the country it belongs to. */
+export const SupplementRow = z.strictObject({
+  code: z.string().regex(/^[A-Z]{2}$/),
+  /** The place as the UN names it. */
+  place: z.string().min(1),
+  unRegion: z.string().min(1),
+  unSubregion: z.string().min(1),
+  source: z.enum(['pew_2012', 'census', 'belongs_to']),
+  largest: AffiliatedColumn,
+  /** Pew 2012's figures, in the 2025 columns; null for the other sources. */
+  shares2010: Shares.nullable(),
+  /** How the side was found, in our words. */
+  basis: z.string().min(1),
+}).refine((r) => (r.source === 'pew_2012') === (r.shares2010 !== null) && (r.shares2010 === null || r.largest === largestReligion(r.shares2010)), {
+  message: "Pew 2012 rows carry shares, and the largest religion follows from them",
+});
+export type SupplementRow = z.infer<typeof SupplementRow>;
+
 export const COUNTRY_TABLE_SOURCES = {
   pew: {
     citation: 'Pew Research Center, How the Global Religious Landscape Changed From 2010 to 2020 (June 2025), Appendix B',
@@ -55,26 +78,55 @@ export const COUNTRY_TABLE_SOURCES = {
     url: 'https://unstats.un.org/unsd/methodology/m49/overview/',
     retrieved: '2026-12-07',
   },
+  pew2012: {
+    citation: 'Pew Research Center, The Global Religious Landscape (December 2012), Table: Religious Composition by Country',
+    url: 'https://assets.pewresearch.org/wp-content/uploads/sites/11/2014/01/global-religion-full.pdf',
+    pdfSha256: 'b13a522ce127454ea0f465b449f529aa14f47dec94e8990e9e65e085a8ebc47a',
+    textTool: 'pdftotext -layout (poppler 24.02.0)',
+  },
+  census: {
+    citation: 'Australian Bureau of Statistics, 2021 Census QuickStats, religious affiliation',
+    url: 'https://www.abs.gov.au/census/find-census-data/quickstats/2021/',
+    retrieved: '2026-12-07',
+  },
 } as const;
 
 export const CountryTable = z.strictObject({
   sources: z.strictObject({
     pew: z.strictObject({ citation: z.string(), url: z.string(), pdfSha256: z.string().regex(/^[0-9a-f]{64}$/), textTool: z.string() }),
     regions: z.strictObject({ citation: z.string(), url: z.string(), retrieved: z.string() }),
+    pew2012: z.strictObject({ citation: z.string(), url: z.string(), pdfSha256: z.string().regex(/^[0-9a-f]{64}$/), textTool: z.string() }),
+    census: z.strictObject({ citation: z.string(), url: z.string(), retrieved: z.string() }),
   }),
-  rows: z.array(CountryRow).refine((rows) => new Set(rows.map((r) => r.code)).size === rows.length, { message: 'one row per code' }),
-});
+  rows: z.array(CountryRow),
+  supplements: z.array(SupplementRow),
+  /** Places the UN lists with no permanent population: no one is from them, so they have no side. */
+  uninhabited: z.array(z.strictObject({ code: z.string().regex(/^[A-Z]{2}$/), place: z.string().min(1) })),
+}).refine((t) => {
+  const codes = [...t.rows, ...t.supplements, ...t.uninhabited].map((r) => r.code);
+  return new Set(codes).size === codes.length;
+}, { message: 'each code appears once across the rows, supplements, and uninhabited places' });
 export type CountryTable = z.infer<typeof CountryTable>;
 
-/** The generated table, validated on load. */
-export const COUNTRY_TABLE: CountryTable = CountryTable.parse(JSON.parse(readFileSync(new URL('./countries.json', import.meta.url), 'utf8')));
-const byCode = new Map(COUNTRY_TABLE.rows.map((r) => [r.code, r]));
+let loaded: { table: CountryTable; byCode: Map<string, CountryRow>; supplementByCode: Map<string, SupplementRow> } | null = null;
+/** The generated table, read and validated on first use (so the build can import this module
+ *  before the file exists). */
+function load() {
+  if (!loaded) {
+    const table = CountryTable.parse(JSON.parse(readFileSync(new URL('./countries.json', import.meta.url), 'utf8')));
+    loaded = { table, byCode: new Map(table.rows.map((r) => [r.code, r])), supplementByCode: new Map(table.supplements.map((r) => [r.code, r])) };
+  }
+  return loaded;
+}
 
-export const countryRow = (code: string): CountryRow | null => byCode.get(code) ?? null;
+export const countryTable = (): CountryTable => load().table;
+export const countryRow = (code: string): CountryRow | null => load().byCode.get(code) ?? null;
+export const supplementRow = (code: string): SupplementRow | null => load().supplementByCode.get(code) ?? null;
 
-/** The side of the cross table a country falls on, by its 2010 figures; null when Pew's table
- *  doesn't list the country. */
+/** The side of the cross table a country falls on: by Pew's 2010 figures, or for a place Pew's
+ *  2025 table doesn't list, by its supplement row. Null for an uninhabited place or a code the
+ *  UN doesn't list. */
 export function countrySide(code: string): 'christian' | 'not_christian' | null {
-  const row = byCode.get(code);
-  return row ? (row.largest2010 === 'christian' ? 'christian' : 'not_christian') : null;
+  const largest = countryRow(code)?.largest2010 ?? supplementRow(code)?.largest ?? null;
+  return largest === null ? null : largest === 'christian' ? 'christian' : 'not_christian';
 }

@@ -1717,7 +1717,17 @@ Decided November 22, 2026, before the hypotheses.
     December 7, 2026, before the freeze: `tables/countries.json`, by
     `tools/build-country-table.ts`, readable in [tables/COUNTRIES.md](tables/COUNTRIES.md). Its
     tests confirm that no country changes side between 2010 and 2020, and that every country
-    NDERF's tags and quick facts can name is in it.
+    NDERF's tags and quick facts can name is in it. A place the appendix doesn't list, which a
+    person might name, takes its side from Pew's December 2012 report, The Global Religious
+    Landscape (its 2010 figures), where that report lists it; otherwise from the latest census;
+    otherwise from the country it belongs to (decided December 7, 2026, before any coding). The
+    CIA World Factbook, the fallback first planned, had been retired by then. That settles
+    forty-one places: thirty-two from Pew's 2012 report (Bonaire and Sint Maarten through the
+    Netherlands Antilles, which they belonged to until October 2010), three from Australia's 2021
+    census (Christmas Island and the Cocos Islands, mostly Muslim, the only two on the
+    non-Christian side; Norfolk Island), and six from the country they belong to or, for the
+    Holy See, as the Catholic Church's seat. Seven places with no permanent population have no
+    side.
   - The fifty practice pages are left out of the primary and secondary tests, since they shaped
     the prompts and some expectations, and kept in descriptive totals. Area 4 keeps its own rule.
   - What a person reports only in a questionnaire answer counts like the narrative: an answer's
