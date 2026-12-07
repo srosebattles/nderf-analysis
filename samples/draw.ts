@@ -1,15 +1,17 @@
-// Draws the practice and holdout samples of account IDs. IDs only: nothing here reads or
-// writes account text.
+// Draws the practice, reserve, and holdout samples of account IDs. IDs only: nothing here reads
+// or writes account text.
 //
 //   node samples/draw.ts <path to the nderf-raw-data repository>
 //
 // Every account is ranked by the SHA-256 hash (hex) of `${SEED}:${id}`, lowest first. The
 // ranking doesn't depend on file order or a seedable random generator, so it can be reproduced
 // in any language. Practice rounds take IDs from the top of the ranking and grow downward;
-// the holdout is reserved from the bottom, so the two can never overlap.
+// the holdout is reserved from the bottom, and the reserve for a failed holdout check sits just
+// above it (DECISIONS.md, "A reserve for a failed holdout check"), so none can overlap.
 //
 // The ranking is saved, not just the seed: if a later crawl adds accounts, the saved ranking
-// stays the frame for these samples.
+// stays the frame for these samples. To reproduce the saved files exactly, run this against the
+// data commit ranking.json records (frame.dataCommit), since that commit is written into it.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -21,6 +23,8 @@ const SEED = '20261101';
 const PRACTICE_ROUNDS = [50];
 /** Reserved from the bottom of the ranking. Never read before the codebook is frozen. */
 const HOLDOUT_SIZE = 200;
+/** Just above the holdout. Read only if the holdout check fails (December 6, 2026). */
+const RESERVE_SIZE = 100;
 
 /** Pages that aren't accounts. The one "page has moved" notice points to an account that is
  *  crawled under its own URL, so including it could count that account twice. */
@@ -52,7 +56,7 @@ keyed.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 const ranking = keyed.map((k) => k.id);
 
 const practiceTotal = PRACTICE_ROUNDS.at(-1) ?? 0;
-if (practiceTotal + HOLDOUT_SIZE > ranking.length) throw new Error('samples would overlap');
+if (practiceTotal + RESERVE_SIZE + HOLDOUT_SIZE > ranking.length) throw new Error('samples would overlap');
 
 const dataCommit = execFileSync('git', ['-C', dataDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const frame = { dataRepository: 'nderf-raw-data', dataCommit, accounts: ranking.length, excluded };
@@ -70,6 +74,11 @@ write('practice.json', {
     ids: ranking.slice(i === 0 ? 0 : PRACTICE_ROUNDS[i - 1], size),
   })),
 });
+write('reserve.json', {
+  seed: SEED,
+  note: 'Taken from ranking.json just above the holdout. Not to be read unless the holdout check fails.',
+  ids: ranking.slice(ranking.length - HOLDOUT_SIZE - RESERVE_SIZE, ranking.length - HOLDOUT_SIZE),
+});
 write('holdout.json', {
   seed: SEED,
   note: 'Taken from the bottom of ranking.json. Not to be read before the codebook is frozen.',
@@ -77,4 +86,4 @@ write('holdout.json', {
 });
 
 console.log(`frame: ${ranking.length} accounts (${excluded.length} excluded) at data commit ${dataCommit.slice(0, 7)}`);
-console.log(`practice: ${practiceTotal} in ${PRACTICE_ROUNDS.length} round(s); holdout: ${HOLDOUT_SIZE}`);
+console.log(`practice: ${practiceTotal} in ${PRACTICE_ROUNDS.length} round(s); reserve: ${RESERVE_SIZE}; holdout: ${HOLDOUT_SIZE}`);

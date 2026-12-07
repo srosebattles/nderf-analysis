@@ -13,7 +13,9 @@
     "check:derive": "node tools/check-derive.ts",
     "derive": "node tools/derive.ts",
     "pass": "node tools/run-pass.ts",
-    "join": "node tools/join.ts"
+    "join": "node tools/join.ts",
+    "build:countries": "node tools/build-country-table.ts",
+    "power": "node tools/power-estimate.ts"
   },
   "dependencies": {
     "zod": "4.6.7"

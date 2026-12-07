@@ -8,7 +8,7 @@ import { BIBLE_READERS, CHRISTIAN, HomeTradition, MUSLIM, ORTHODOX, PROTESTANT }
 
 export const NAMED_FIGURES_TABLE_VERSION = '0.1-draft';
 /** Living status is as of this date; checked again at the freeze. */
-export const LIVING_AS_OF = '2026-11';
+export const LIVING_AS_OF = '2026-12-07';
 
 type H = HomeTradition;
 type Sub = z.infer<typeof NamedFigureSubcategory>;
