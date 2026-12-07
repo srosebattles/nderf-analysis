@@ -1531,6 +1531,16 @@ Decided November 22, 2026, before the hypotheses.
   coded and analyzed with every other page. Since the holdout will hold only a few dozen
   pages with a Jesus claim, every agreement figure is reported with its 95 percent Wilson
   interval; the bar applies to the figure itself.
+- **The coding models** (December 6, 2026). The main coder is the larger of the two models
+  piloted, at high effort; the second coder, which codes the random tenth, is the smaller one,
+  also at high effort. If a newer model is released before the holdout check, the author may
+  switch to it, recorded as a dated amendment before the check, and the check then runs on the
+  new model; any prompt change that the switch needs goes through a practice round first. After
+  the holdout check, the models don't change, since the check measures these models with these
+  prompts. If a model is retired before the run finishes, its replacement codes the holdout with
+  the same prompts and is checked against the author's hand codes there, and the switch is
+  reported as a departure from the registration. Each run's private manifest records the exact
+  model and usage.
 - **The two models' disagreements are measured, not settled.** The main coder's codes are the
   data. The second model's random tenth gives agreement on the main fields, reported field by
   field; nothing is adjudicated or recoded from it, nor from the holdout comparison. Settling the
