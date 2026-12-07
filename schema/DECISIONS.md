@@ -1720,8 +1720,12 @@ Decided November 22, 2026, before the hypotheses.
     reported alongside, not used as the bar.
   - Every rate gets a 95 percent Wilson interval.
   - The tested comparisons are logistic regressions of whether each person reports the
-    encounter on their group, adjusted for account length, posting era, questionnaire form, and
-    translation, with the raw rates shown beside them. Rare categories are reported as case
+    encounter on their group, adjusted for account length (the logarithm of one plus the number
+    of words in the narrative, since six accounts have none), the year the account was first
+    posted (as a number), questionnaire form, and translation (flagged or not). Year and form
+    overlap, since the forms followed one another in time; that makes their own coefficients
+    imprecise but doesn't affect the comparison between groups, and their coefficients aren't
+    interpreted. The raw rates are shown beside them. Rare categories are reported as case
     listings, and rates of stigmatized content, such as hostile beings, as floors.
   - No length cutoff: the main results use every account. A second run of the same tests leaves
     out accounts with under 100 words of narrative and is reported beside them.
