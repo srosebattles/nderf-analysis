@@ -5,7 +5,7 @@ Analysis of near-death experience accounts from [NDERF](https://www.nderf.org), 
 
 ## Steps so far
 
-1. [Literature search](LITERATURE_SEARCH.md): the prompt I gave an AI model and the bibliography it
+1. [Literature search](prereg/literature-search.md): the prompt I gave an AI model and the bibliography it
    returned, recorded before I've read any of the sources. I'll use them to help form the
    hypotheses and methods before pre-registering.
 2. [Codebook schema](schema/codebook-schema.ts) (draft, in zod) and the
