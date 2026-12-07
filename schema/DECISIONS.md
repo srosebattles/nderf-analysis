@@ -1566,14 +1566,27 @@ Decided November 22, 2026, before the hypotheses.
     reported alone, and people's own views before or after are reported with no threshold: the
     practice set showed them on several pages of fifty, all as views held afterward, and none
     from an experience.
-  - The dead against the living (revised December 6, 2026): among people known in life who are
-    met as part of the experience (those physically present excluded), the dead are expected to
-    be far more than half, as in earlier work, which the author recalls as over 90 percent among
-    people interviewed in hospital (source still to be identified; Kelly 2001, Death Studies 25,
-    229 to 249, is the closest found so far). A share that high is what a spiritual reality would
-    lead one to expect, but it could also come from people leaving out living people they met,
-    knowing such encounters would be taken for hallucination; the registration names both. High
-    rates of living people would weigh toward hallucination and against realist readings.
+  - The dead against the living (revised December 6, 2026), counted by experiencer, as Kelly
+    (2001, Death Studies 25, 229 to 249) counts cases. Among people with a qualifying
+    experience: those who met at least one dead person they knew in life, against those who met
+    at least one living person they knew in life, met as part of the experience (physically
+    present and unclear presence left out). Someone who met both counts on each side, and how
+    many met both is reported. The share is the first count over the sum of the two. Only
+    people known personally (prior familiarity "knew personally") with vital status dead or
+    alive count; ancestors never met, children who died before birth or weren't yet born, and
+    people whose vital status isn't stated are left out of both counts and reported separately.
+    Expected: three-quarters. Kelly's counts put it at about 74 to 87 percent (74 of 553 cases
+    with deceased people; 11 of the 274 in her study sample with living people, a sample built
+    from all 74 plus 200 others, so the living count can't be scaled exactly). The prediction
+    holds if the 95 percent interval's lower end is above two-thirds. Between one-half and
+    two-thirds, the dead predominate but less than expected. Below one-half, with living people
+    as common as the dead, weighs toward hallucination and against realist readings. The
+    author's earlier recollection of over 90 percent from hospital interviews (probably Osis and
+    Haraldsson's surveys of doctors and nurses) isn't used: secondary summaries of that work
+    give lower figures, and it measures deathbed visions as clinicians reported them. Two
+    explanations besides realism are named: people leaving out living people they met, knowing
+    such encounters would be taken for hallucination; and the questionnaire, whose items ask
+    about deceased beings.
   - Animals: dead against living animals the person knew; every case where the person didn't
     know the animal had died, listed and read; and the ratio of dead pets to dead people, set
     beside a UK figure as context only: in Hyland (2026), *PLoS One* 21(1): e0339213, a quota
