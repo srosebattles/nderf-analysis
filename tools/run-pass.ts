@@ -1,8 +1,8 @@
 // Runs a coding pass in-session, through Claude Code's non-interactive mode on its logged-in
 // subscription (pipeline/run-pass.ts), and prints what it cost in time and tokens:
 //
-//   npm run pass -- <path to nderf-raw-data> --pass probe-religion --model claude-sonnet-5-5 \
-//     --effort low --practice [--limit 5] [--run-id <id>] [--concurrency 1] [--dry-run]
+//   npm run pass -- <path to nderf-raw-data> --pass pass-a --model <full model ID> \
+//     --effort high --practice [--limit 5] [--run-id <id>] [--concurrency 1] [--dry-run]
 //
 // Pass B also takes --episodes-from <pass A run ID>: the run whose episodes it codes encounters in.
 // Pass C takes --episodes-from and --encounters-from <pass B run ID>: the runs whose episodes and

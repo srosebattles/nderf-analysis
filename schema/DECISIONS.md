@@ -2018,7 +2018,8 @@ Not built yet:
 
 To settle before the freeze:
 
-- Which models code: see "The coding models," in the pre-registration section above.
+- Which models code: settled December 6, 2026 (see "The coding models," in the
+  pre-registration section above).
 - Living status in the named-figures table was rechecked December 7, 2026: the six living
   figures (the Dalai Lama, Mata Amritanandamayi, Leo XIV, Bartholomew I, Kirill, and Tawadros
   II) are all alive. It's checked once more when the codebook is frozen, and names added after it

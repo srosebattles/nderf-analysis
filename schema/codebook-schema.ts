@@ -5,11 +5,15 @@
 // were revised after trial-coding the first fifty practice accounts. Area 4 has its own module,
 // area4-schema.ts. Decisions, their reasons, and open questions: DECISIONS.md.
 //
-// Files, joined on accountId:
-//   derived/accounts.jsonl                  rules only; regenerated whenever the parser changes
-//   coded/<codebookVersion>/<runId>.jsonl   LLM output, quotes stripped; one folder per codebook version
-//   (private) nderf-raw-data/llm-raw/<runId>/   raw LLM responses, which contain quotes
-// The Resolved* views at the bottom are computed from both by pre-registered rules, not stored.
+// Files, joined on accountId, all written first to the private data repository (nderf-raw-data):
+//   derived/accounts.jsonl     rules only (derive/); generated at the freeze and published here
+//   llm-raw/<runId>/           raw coder output, which contains quotes; stays private
+//   first-run/<name>.jsonl     passes A to C joined (first-run.ts); stays private, since it holds
+//                              labels describing accounts
+// Published coded data will be a later export of the first-run records that drops the labels
+// (DECISIONS.md, "How the coding runs"); it isn't built yet.
+// The Resolved* views at the bottom are computed from both by pre-registered rules (resolve/), not
+// stored.
 //
 // This is everything the project wants to know, not what one run codes. The first run codes
 // whatever needs every account; passes.ts lists the detail that waits for a later pass, which
@@ -441,7 +445,7 @@ export const DerivedRecord = obj({
 });
 export type DerivedRecord = z.infer<typeof DerivedRecord>;
 
-// ─── File 2: coded/<codebookVersion>/<runId>.jsonl (LLM) ────────────────────────────────
+// ─── File 2: the coded record (LLM; first-run.ts has the first run's form of it) ────────
 // The LLM sees only what the experiencer wrote (narrative and questionnaire), never NDERF's
 // classification, tags, or summary, so its coding is independent of NDERF's.
 

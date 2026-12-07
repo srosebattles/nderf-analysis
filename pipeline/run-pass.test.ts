@@ -11,7 +11,7 @@ import { CopiedText } from '../schema/codebook-schema.ts';
 import { cutCopies, type LogLine, type PassDefinition, RunStopped, runPass } from './run-pass.ts';
 
 const FAKE = new URL('./fixtures/fake-claude.mjs', import.meta.url).pathname;
-const MODEL = 'claude-sonnet-5-5';
+const MODEL = 'model-main'; // invented: any string the runner pins
 // Invented accounts.
 const ACCOUNT: ScrapedAccount = {
   id: '1example_x_probable_nde', sha256: null, page_classification: 'Probable NDE',
@@ -63,7 +63,7 @@ test('a result is rejected when another model served it, the call failed, or not
   const result = (over: object) => JSON.stringify({ subtype: 'success', is_error: false, structured_output: { a: 1 }, modelUsage: { [MODEL]: { costUSD: 0.02 } }, ...over });
   assert.equal(readResult(result({}), MODEL, 5).ok, true);
   assert.equal(readResult(result({}), MODEL, 5).listCostUsd, 0.02);
-  assert.match(readResult(result({ modelUsage: { [MODEL]: {}, 'claude-opus-5-5': {} } }), MODEL, 5).problem ?? '', /served by/);
+  assert.match(readResult(result({ modelUsage: { [MODEL]: {}, 'model-other': {} } }), MODEL, 5).problem ?? '', /served by/);
   assert.match(readResult(result({ is_error: true, subtype: 'error_during_execution' }), MODEL, 5).problem ?? '', /call failed/);
   assert.match(readResult(result({ stop_reason: 'refusal' }), MODEL, 5).problem ?? '', /declined/);
   assert.match(readResult(result({ structured_output: undefined }), MODEL, 5).problem ?? '', /no structured output/);
@@ -144,10 +144,10 @@ test('a call that fails outright stops the run, and resuming codes that account'
 });
 
 test('a call another model served is not accepted', async () => {
-  const { run } = runIn([{ model: 'claude-opus-5-5', output: { episodeId: 'A0001#1', count: 1 } }]);
+  const { run } = runIn([{ model: 'model-other', output: { episodeId: 'A0001#1', count: 1 } }]);
   const [line] = await run();
   assert.equal(line.ok, false);
-  assert.match(line.problem ?? '', /served by claude-opus-5-5/);
+  assert.match(line.problem ?? '', /served by model-other/);
 });
 
 test('a rerun of some pages codes only those, each under its own neutral key', async () => {

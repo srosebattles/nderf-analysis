@@ -19,7 +19,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 export interface ClaudeCodeCall {
-  model: string; // a full model ID, e.g. 'claude-sonnet-5-5'
+  model: string; // a full model ID, as Claude Code's --model option takes it
   effort: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
   systemPrompt: string;
   jsonSchema: object;
