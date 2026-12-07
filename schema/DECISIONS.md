@@ -86,7 +86,8 @@ outside the practice set has been read.
   | irregular | a questionnaire that fits none of these | 113 | |
 
   The counts are the parser's (`derive/questionnaire.ts`; `npm run check:derive` prints them);
-  the posting years are from the earlier hand count and shift little.
+  the posting years are from the earlier hand count and shift little. Seventy-three parts look
+  like form E but have no named-figures item; they stay irregular (decided December 6, 2026).
 
   The checklist prints only the boxes a person ticked, so a submission with nothing ticked
   shows no checklist at all. Two rules follow (November 2026):
@@ -1521,6 +1522,26 @@ Decided November 22, 2026, before the hypotheses.
   change is recorded as a dated amendment before any analysis is run, and a fresh practice round
   checks the fix. The holdout pages are then coded and analyzed with every other page. The bar,
   and how many of the two hundred pages are hand-coded, are set with the analysis plan.
+- **A reserve for a failed holdout check** (December 6, 2026). The 100 pages just above the
+  holdout in ranking.json are set aside now, unread. They are used only if the holdout
+  check fails: after the prompt is fixed and a practice round checks the fix, the author
+  hand-codes the reserve's main outcomes without seeing any model's codes, and the fixed
+  prompt must clear the same bar there. If it does, the full run goes ahead. If it doesn't,
+  the run still goes ahead with the fixed prompt, and the accuracy reported is the
+  reserve's, stated as falling short of the bar. If the reserve isn't needed, its pages are
+  coded and analyzed with every other page. Since the holdout will hold only a few dozen
+  pages with a Jesus claim, every agreement figure is reported with its 95 percent Wilson
+  interval; the bar applies to the figure itself.
+- **The coding models** (December 6, 2026). The main coder is the larger of the two models
+  piloted, at high effort; the second coder, which codes the random tenth, is the smaller one,
+  also at high effort. If a newer model is released before the holdout check, the author may
+  switch to it, recorded as a dated amendment before the check, and the check then runs on the
+  new model; any prompt change that the switch needs goes through a practice round first. After
+  the holdout check, the models don't change, since the check measures these models with these
+  prompts. If a model is retired before the run finishes, its replacement codes the holdout with
+  the same prompts and is checked against the author's hand codes there, and the switch is
+  reported as a departure from the registration. Each run's private manifest records the exact
+  model and usage.
 - **The two models' disagreements are measured, not settled.** The main coder's codes are the
   data. The second model's random tenth gives agreement on the main fields, reported field by
   field; nothing is adjudicated or recoded from it, nor from the holdout comparison. Settling the
@@ -1548,8 +1569,8 @@ Decided November 22, 2026, before the hypotheses.
   often. Telling the two apart needs Mary's first level, so the Marian pass is piloted and run on
   its flagged accounts before the analysis.
 - **The primary questions:** the rate of Jesus encounters across the dataset against Miller's 18
-  percent; Jesus claims among people with no Christian background against other religions'
-  figures among Christians, within a table crossing prior affiliation with the largest religion
+  percent; Jesus claims among people who weren't Christian before the experience, the
+  unaffiliated included, against other religions' figures among Christians, within a table crossing prior affiliation with the largest religion
   of the person's country, the unaffiliated set aside (the non-Christian person in a
   non-Christian country cell declared descriptive and underpowered in advance, with
   "insufficient data" a possible result); and Mary (question 3, below). Both are tested in both
@@ -1558,7 +1579,7 @@ Decided November 22, 2026, before the hypotheses.
   the pre-registered table gives no Christian home, so Old Testament figures such as Moses never
   count. Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New Age stay
   non-Christian everywhere, but in the comparison of Jesus claims they are reported as a group of
-  their own rather than among people with no Christian background: they follow Jesus, or speak of
+  their own rather than among the non-Christians: they follow Jesus, or speak of
   Christ, so counting them would treat Jesus appearing to his own followers as an appearance
   outside his tradition.
 - **What each primary question tests, and how its result is read** (December 6, 2026). Each
@@ -1572,9 +1593,14 @@ Decided November 22, 2026, before the hypotheses.
   - Question 2 (figures crossing traditions): among people whose country's largest religion
     is Christianity (country from the person, NDERF's tags, or the search app's quick
     facts), the share of non-Christians with a Jesus claim, against the share of Christians
-    with a claim naming a figure the named-figures table gives no Christian home. Latter-day
-    Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New Age are reported
-    separately and are in neither share. Miller's premise, that Jesus crosses traditions more
+    with a claim naming a figure the named-figures table gives no Christian home.
+    Non-Christians are people who weren't Christian before the experience: other religions and
+    the unaffiliated together, since many unaffiliated people were raised Christian and "no
+    Christian background" would be the wrong phrase for them. Other religions alone and the
+    unaffiliated alone are each reported beside it as robustness checks (decided December 7,
+    2026, after the power estimate showed that other religions alone would leave the comparison
+    little power). Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New
+    Age are reported separately and are in neither share. Miller's premise, that Jesus crosses traditions more
     readily than other traditions' figures do, is supported if the odds ratio's 95 percent
     interval lies above 1, and counts against it if the interval lies below 1; an interval
     that includes 1 shows no difference either way. In countries where Christianity is the
@@ -1684,9 +1710,24 @@ Decided November 22, 2026, before the hypotheses.
     Christian only for a few countries NDERF rarely tags (Hong Kong, Christian; Nigeria and
     Lebanon, not).
   - Regions: Pew's six, or the UN's standard regions if the frozen Pew file doesn't list
-    membership, for description only.
-  - The country table is built at the freeze from Pew Research Center, How the Global Religious
-    Landscape Changed From 2010 to 2020 (June 2025), Appendix B, a public file anyone can check.
+    membership, for description only. It doesn't (Appendix B gives only regional totals), so
+    the table carries the UN's M49 regions and sub-regions (December 7, 2026).
+  - The country table is built from Pew Research Center, How the Global Religious Landscape
+    Changed From 2010 to 2020 (June 2025), Appendix B, a public file anyone can check. Built
+    December 7, 2026, before the freeze: `tables/countries.json`, by
+    `tools/build-country-table.ts`, readable in [tables/COUNTRIES.md](tables/COUNTRIES.md). Its
+    tests confirm that no country changes side between 2010 and 2020, and that every country
+    NDERF's tags and quick facts can name is in it. A place the appendix doesn't list, which a
+    person might name, takes its side from Pew's December 2012 report, The Global Religious
+    Landscape (its 2010 figures), where that report lists it; otherwise from the latest census;
+    otherwise from the country it belongs to (decided December 7, 2026, before any coding). The
+    CIA World Factbook, the fallback first planned, had been retired by then. That settles
+    forty-one places: thirty-two from Pew's 2012 report (Bonaire and Sint Maarten through the
+    Netherlands Antilles, which they belonged to until October 2010), three from Australia's 2021
+    census (Christmas Island and the Cocos Islands, mostly Muslim, the only two on the
+    non-Christian side; Norfolk Island), and six from the country they belong to or, for the
+    Holy See, as the Catholic Church's seat. Seven places with no permanent population have no
+    side.
   - The fifty practice pages are left out of the primary and secondary tests, since they shaped
     the prompts and some expectations, and kept in descriptive totals. Area 4 keeps its own rule.
   - What a person reports only in a questionnaire answer counts like the narrative: an answer's
@@ -1700,14 +1741,19 @@ Decided November 22, 2026, before the hypotheses.
     reported alongside, not used as the bar.
   - Every rate gets a 95 percent Wilson interval.
   - The tested comparisons are logistic regressions of whether each person reports the
-    encounter on their group, adjusted for account length, posting era, questionnaire form, and
-    translation, with the raw rates shown beside them. Rare categories are reported as case
+    encounter on their group, adjusted for account length (the logarithm of one plus the number
+    of words in the narrative, since six accounts have none), the year the account was first
+    posted (as a number), questionnaire form, and translation (flagged or not). Year and form
+    overlap, since the forms followed one another in time; that makes their own coefficients
+    imprecise but doesn't affect the comparison between groups, and their coefficients aren't
+    interpreted. The raw rates are shown beside them. Rare categories are reported as case
     listings, and rates of stigmatized content, such as hostile beings, as floors.
   - No length cutoff: the main results use every account. A second run of the same tests leaves
     out accounts with under 100 words of narrative and is reported beside them.
   - A power estimate is drafted for the author to check, from the religion menu's counts and
     published base rates, never from our own codes. It changes no test; it shows which
-    comparisons can show little, backing the cells declared descriptive.
+    comparisons can show little, backing the cells declared descriptive. Drafted December 7,
+    2026: [prereg/power-estimate.md](../prereg/power-estimate.md), by `tools/power-estimate.ts`.
 - **The exploratory tier** describes, with no prediction, and uses only the first run and the
   Marian and people passes, which both run before the analysis: the rates of each kind of
   relationship (parents, grandparents, siblings, children, spouses and partners, other
@@ -1943,48 +1989,37 @@ pre-registered tables (Marian, named figures, visual features, and area 4's sour
 details). Built since: the prompts for passes A to C (pass A 0.5-draft, pass B 0.3-draft, pass C
 0.2-draft), piloted with both coding models on the fifty practice pages and given a final
 practice run; the first-run record that joins them; and the resolvers for areas 1 and 2 (which
-episodes qualify, country, language, and religion; `resolve-area1.ts`, `resolve-area2.ts`).
+episodes qualify, country, language, and religion; `resolve-area1.ts`, `resolve-area2.ts`);
+and, on December 7, 2026, the country table and the power estimate's draft (both above).
 Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as full JSON
 records in the private repository) and the snags settled.
 
 Not built yet:
 
-- The rules-only derived file's keyword counts. Everything else is built and tested
-  (`derive/`): one record per account, validated against the schema, with the questionnaire
+- The full rules-only derived file, which is generated at the freeze. Its code is built and
+  tested (`derive/`): one record per account, validated against the schema, with the questionnaire
   (form, items asked, menu answers, the religion field, the life-threat item, and lengths;
   the life-threat item's severity is also read where a page prints a bare "Clinical death,"
   which the pass A pilot turned up and which adds a severity to 470 parts),
   dates, NDERF's editorial layer and search-site fields, and the country and language claims in
   NDERF's tags. `npm run check:derive` builds every record and reports how well the rules read
-  the pages, without showing which options were picked. The Jesus keyword counts (null in the
-  record until then) and area 4's word-rule counts run only after the freeze. Decided
+  the pages, without showing which options were picked. The Jesus keyword counts
+  (`derive/keywords.ts`, December 7, 2026) are null in the record until the full run
+  (`npm run derive -- <data> --all`), which refuses while the schema version is a draft; area
+  4's word-rule counts also run only after the freeze, into a file of their own. Decided
   (November 2026): before the freeze, records are written only for the practice pages, to the
   private repository (`npm run derive -- <data> --practice` writes `derived/practice.jsonl`
   there), since the records hold per-account answers to the items about beings, which are
-  close to outcomes. The full file is generated at the freeze, with the pipeline.
+  close to outcomes. The full file is generated at the freeze, with the pipeline, and published
+  in this repository (decided December 6, 2026).
 - The pre-registration of areas 1 to 3.
 - After areas 1 to 3 are analyzed: area 4's pre-registration, pass D's pilot and full run, and
   area 4's resolver (area 4, above). Its table is frozen with areas 1 to 3.
 
 To settle before the freeze:
 
-- Whether the full derived file is published in this repository. It holds short strings
-  copied from the page (a date as written) and NDERF's tags.
-- Seventy-three parts look like form E but have no named-figures item (now irregular).
-- Which model codes, and whether a second model codes all accounts or a reliability subsample;
-  how disagreements are handled outside area 4. Settled from the pilot's results. Decided so
-  far (November 2026): the main coder is the larger of the two models piloted, at high effort.
-  On fifty practice pages it fixed nearly every difference from the hand coding that the
-  smaller model at low effort left, recorded about twice as many provenance entries, and used
-  about as much of the plan's limits per page (the exact model and the usage are in each run's
-  private manifest and notes). The second model is the smaller one, at high effort: on the
-  same fifty pages it agreed with the main coder on nearly every eligibility field, recorded
-  about two-thirds as much provenance, and used about sixty percent as much of the plan per
-  page. For passes A to C it codes a random tenth of the accounts, to measure agreement; for
-  area 4's pass it codes every account, since a hit counts only when both models find it.
-  Disagreements are measured, not settled (above).
-- The hypotheses, the country groups for the culture analysis, the holdout check's bar, and how
-  many holdout pages are hand-coded. Where to pre-register and what the holdout is for are
-  decided (above).
-- Living status in the named-figures table is rechecked at the freeze, and names added after it
+- Which models code: see "The coding models," in the pre-registration section above.
+- Living status in the named-figures table was rechecked December 7, 2026: the six living
+  figures (the Dalai Lama, Mata Amritanandamayi, Leo XIV, Bartholomew I, Kirill, and Tawadros
+  II) are all alive. It's checked once more when the codebook is frozen, and names added after it
   are logged in an addendum.
