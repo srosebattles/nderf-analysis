@@ -1,0 +1,20 @@
+# Typecheck and tests on every push and pull request. The overlap check can't run here: it needs
+# the private data repository, so it runs locally before each commit (README, "What is public, and why").
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22.x'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
