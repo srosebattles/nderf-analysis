@@ -1561,9 +1561,34 @@ Decided November 22, 2026, before the hypotheses.
   their own rather than among people with no Christian background: they follow Jesus, or speak of
   Christ, so counting them would treat Jesus appearing to his own followers as an appearance
   outside his tradition.
+- **What each primary question tests, and how its result is read** (December 6, 2026). Each
+  primary question has one confirmatory measure; every other version (other rungs of the
+  Jesus ladder; hedged and resemblance-only Mary claims) is reported beside it as a
+  robustness check. The three questions test separate claims, so no correction is made
+  across them. Ratios are odds ratios from the registered logistic regressions.
+  - Question 1 (Miller's 18 percent): the share of people with a qualifying experience who
+    report an encounter with a Jesus claim of any certainty. How it is read is set out under
+    "Miller's figures, matched," below.
+  - Question 2 (figures crossing traditions): among people whose country's largest religion
+    is Christianity (country from the person, NDERF's tags, or the search app's quick
+    facts), the share of non-Christians with a Jesus claim, against the share of Christians
+    with a claim naming a figure the named-figures table gives no Christian home. Latter-day
+    Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New Age are reported
+    separately and are in neither share. Miller's premise, that Jesus crosses traditions more
+    readily than other traditions' figures do, is supported if the odds ratio's 95 percent
+    interval lies above 1, and counts against it if the interval lies below 1; an interval
+    that includes 1 shows no difference either way. In countries where Christianity is the
+    largest religion, non-Christians see images of Jesus everywhere and Christians rarely see
+    other traditions' figures, so conditioning predicts the same imbalance: a result above 1
+    supports Miller's premise but doesn't separate realism from conditioning. Only
+    non-Christians in countries where Christianity isn't the largest religion could, and that
+    group is reported descriptively.
   - Question 3 (Mary): the share of people with an explicit, asserted Mary claim, Catholics
     against Protestants, with the Orthodox, the unaffiliated, and Christians who name no
-    church reported beside them. The Orthodox are left out of the test whatever their
+    church reported beside them. As a robustness check rather than a test, the same shares
+    and the same Catholic-against-Protestant odds ratio are also reported counting hedged
+    identifications and resemblances, beside the asserted-only result; conclusions rest on
+    the asserted-only measure. The Orthodox are left out of the test whatever their
     number: NDERF's religion menu has no Orthodox option (they would answer "Other
     Christian"), so they can be identified only when they name their church in a comment or
     in the account, their number can't be known before coding, and it is expected to be
