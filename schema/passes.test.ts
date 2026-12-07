@@ -70,7 +70,7 @@ test('the Marian pass supplies everything Mary\'s levels read beyond the first r
   const marian = LATER_PASSES.find((p) => p.id === 'marian');
   assert.ok(marian);
   const supplied = [...marian.fields, ...marian.alsoCodes];
-  // resolveEncounter reads these (resolve-area3.ts).
+  // resolveEncounter reads these (resolve/area3.ts).
   for (const key of ['confessionalContent', 'maternalLanguage', 'visualDetails', 'actions', 'communication']) {
     assert.ok(supplied.includes(`encounters[].${key}`), `the Marian pass doesn't code ${key}`);
   }

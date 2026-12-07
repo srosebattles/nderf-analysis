@@ -192,7 +192,7 @@ outside the practice set has been read.
   with nothing to tell the experiences apart ("twice more since") is one episode, recurrent
   (pass A pilot, November 2026).
 - **Which episodes qualify, as resolved** (November 22, 2026, after the final practice runs;
-  `resolve-area1.ts`). Each episode falls in one of three sets:
+  `resolve/area1.ts`). Each episode falls in one of three sets:
   - primary (the qualifying experiences): firsthand (the experiencer, alone or with help); an
     illness or injury, or a threat to life with no injury; no inducer; timing during, in
     recovery afterward, or unclear (only "unrelated" excludes); and the experience described,
@@ -272,7 +272,7 @@ outside the practice set has been read.
   will be small, since Americans rarely say they're American. Culture is analyzed through
   country-level groupings defined in the pre-registration.
 - **Country and language, as resolved** (November 22, 2026, after the final practice runs;
-  `resolve-area1.ts`). Three refinements of the rule above:
+  `resolve/area1.ts`). Three refinements of the rule above:
   - NDERF's AI-inferred country is the last resort overall, used only when neither the person,
     a tag, nor the quick facts names a country in any role. Read literally, role came first, and
     the AI country carries no role of its own, so an AI guess would have outranked the person's
@@ -348,7 +348,7 @@ outside the practice set has been read.
   Flagging is by context, not by questionnaire item: the "consistent with your earthly
   beliefs" item is where people most naturally describe what they believed before. This
   matters most for forms A–C, where text is the only source of affiliation.
-- **Resolving religion** (November 22, 2026, after the final practice runs; `resolve-area2.ts`).
+- **Resolving religion** (November 22, 2026, after the final practice runs; `resolve/area2.ts`).
   Prior religion is read as of the first qualifying episode, from the menu of the part that holds
   it; on a page with none, as of the earliest comparison episode, else the first episode, so
   comparison-group pages get a prior religion too.
@@ -990,7 +990,7 @@ has an item on the age of the deceased, so all of this comes from the text.
   his first 141 cases, can probably be identified from NDERF's running numbers in the index
   metadata, and is read only after the codebook is frozen.
 
-### Computed views (resolve-area3.ts)
+### Computed views (resolve/area3.ts)
 
 Computed by pre-registered rules from the coded and derived records, never coded; defined in
 code and tested, as the other areas' resolved views are.
@@ -1098,7 +1098,7 @@ were reviewed and approved in November 2026, after trial coding.
   person wrote: the shared-with-others item's Yes or No is recorded by rule and never becomes a
   telling on its own. When the person's words contradict that box, the words win at
   resolution, since the person may have misread the question (pass A pilot, November 2026).
-  As resolved (November 22, 2026; `resolve-area1.ts`): any coded telling other than "this is the
+  As resolved (November 22, 2026; `resolve/area1.ts`): any coded telling other than "this is the
   first" means the experience was shared before; a coded first telling alone means it wasn't;
   with no telling coded, the box of the part holding the first qualifying episode stands.
 - **Reception:** others' reactions (dismissed as a hallucination, a dream, imagination, drugs
@@ -1989,7 +1989,7 @@ pre-registered tables (Marian, named figures, visual features, and area 4's sour
 details). Built since: the prompts for passes A to C (pass A 0.5-draft, pass B 0.3-draft, pass C
 0.2-draft), piloted with both coding models on the fifty practice pages and given a final
 practice run; the first-run record that joins them; and the resolvers for areas 1 and 2 (which
-episodes qualify, country, language, and religion; `resolve-area1.ts`, `resolve-area2.ts`);
+episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);
 and, on December 7, 2026, the country table and the power estimate's draft (both above).
 Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as full JSON
 records in the private repository) and the snags settled.

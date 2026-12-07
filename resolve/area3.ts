@@ -4,7 +4,7 @@
 import {
   type Certainty, type CodedRecord, type DerivedRecord, type Encounter, type Evidence, JESUS_KEYWORDS_BROAD,
   JESUS_KEYWORDS_NARROW, type JesusKeyword, ResolvedEncounter, ResolvedJesus, UNIDENTIFIED_CATEGORIES,
-} from './codebook-schema.ts';
+} from '../schema/codebook-schema.ts';
 
 export const AREA3_RULE_VERSION = '0.2';
 

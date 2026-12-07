@@ -1,9 +1,9 @@
 // Fixtures are invented: '1example_x_nde' is not a real account, and no text here comes from one.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { ReligionFieldValue, ReligionStatement, Tradition } from './codebook-schema.ts';
-import { resolveEpisodes } from './resolve-area1.ts';
-import { conflicts, type DerivedReligionInput, type ReligionRuleInput, resolveReligion } from './resolve-area2.ts';
+import type { ReligionFieldValue, ReligionStatement, Tradition } from '../schema/codebook-schema.ts';
+import { resolveEpisodes } from './area1.ts';
+import { conflicts, type DerivedReligionInput, type ReligionRuleInput, resolveReligion } from './area2.ts';
 
 const ID = '1example_x_nde';
 const evidence = [{ source: { kind: 'narrative' as const, part: 0 }, span: [0, 10] as [number, number], basis: 'explicit' as const }];

@@ -31,7 +31,7 @@ export const LATER_PASSES: readonly LaterPass[] = [
     label: 'Mary in detail',
     runsOn: 'An encounter with a Mary claim, or an unidentified female being who is part of the experience.',
     fields: ['encounters[].confessionalContent', 'encounters[].maternalLanguage'],
-    // Mary's levels (resolve-area3.ts) also read whether she interacts and whether a rosary or scapular is seen.
+    // Mary's levels (resolve/area3.ts) also read whether she interacts and whether a rosary or scapular is seen.
     alsoCodes: ['encounters[].actions', 'encounters[].communication', 'encounters[].visualDetails'],
   },
   {

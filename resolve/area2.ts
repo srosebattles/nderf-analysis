@@ -5,8 +5,8 @@
 import {
   type CodedPart, type DerivedPart, type Episode, type ReligionFieldValue, type ReligionStatement, ResolvedReligion,
   type Tradition,
-} from './codebook-schema.ts';
-import { anchorEpisodeId, anchorPartIndex, type DerivedEpisodeInput, type EpisodeRuleInput, type ResolvedEpisodes } from './resolve-area1.ts';
+} from '../schema/codebook-schema.ts';
+import { anchorEpisodeId, anchorPartIndex, type DerivedEpisodeInput, type EpisodeRuleInput, type ResolvedEpisodes } from './area1.ts';
 
 export const AREA2_RULE_VERSION = '0.1';
 

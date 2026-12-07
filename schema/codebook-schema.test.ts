@@ -7,7 +7,7 @@ import {
   type CodedRecord as CodedRecordType, type DerivedRecord as DerivedRecordType, type Evidence,
 } from './codebook-schema.ts';
 import { Encounter, ResolvedJesus as ResolvedJesusSchema } from './codebook-schema.ts';
-import { resolveEncounter, resolveJesus } from './resolve-area3.ts';
+import { resolveEncounter, resolveJesus } from '../resolve/area3.ts';
 
 const SHA = 'a'.repeat(64);
 const narrative = (start: number, end: number): Evidence => ({

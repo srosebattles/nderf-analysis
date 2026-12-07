@@ -1661,7 +1661,7 @@ export const ResolvedAccount = obj({
    *  country, in any role. A claim naming no particular country is skipped; deciding claims that
    *  disagree leave it unknown, flagged. With no country from any of these: presumed US, unless
    *  the account was translated or its original language isn't English (unknown). Computed in
-   *  resolve-area1.ts. */
+   *  resolve/area1.ts. */
   country: obj({
     code: CountryCode.nullable(),
     role: z.enum(['origin', 'residence', 'unspecified']).nullable(),
@@ -1747,7 +1747,7 @@ export type ResolvedAffiliation = z.infer<typeof ResolvedAffiliation>;
  *    Baptist), or conflicts with it: no religion against a religion, two different churches,
  *    or two different kinds of no religion. A conflict is flagged and the menu wins.
  *  Now: menu > 'now' statements > statements about after the experience, same rules.
- *  Computed in resolve-area2.ts (DECISIONS.md, area 2, "Resolving religion"). */
+ *  Computed in resolve/area2.ts (DECISIONS.md, area 2, "Resolving religion"). */
 export const ResolvedReligion = obj({
   accountId: z.string().min(1),
   ruleVersion: z.string(),
@@ -1762,7 +1762,7 @@ export type ResolvedReligion = z.infer<typeof ResolvedReligion>;
  *  and described, with a known inducer, whatever the context or timing (meditation and dreams
  *  have no threat). excluded: everything else, with every reason that applies; an unclear
  *  context or inducer, or an unknown reporter, is 'unclear' and enters neither set.
- *  Computed in resolve-area1.ts (DECISIONS.md, area 1). */
+ *  Computed in resolve/area1.ts (DECISIONS.md, area 1). */
 export const ResolvedEpisode = obj({
   episodeId: z.string(),
   ruleVersion: z.string(),
@@ -1785,7 +1785,7 @@ export const ResolvedEpisode = obj({
 });
 export type ResolvedEpisode = z.infer<typeof ResolvedEpisode>;
 
-// ─── Area 3 analysis-time views (computed in resolve-area3.ts; never coded) ─────────────
+// ─── Area 3 analysis-time views (computed in resolve/area3.ts; never coded) ─────────────
 
 /** One per encounter. */
 export const ResolvedEncounter = obj({
