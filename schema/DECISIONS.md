@@ -1666,7 +1666,10 @@ Decided November 22, 2026, before the hypotheses.
     (December 6, 2026).
   - Non-religious historical figures in fewer than 1 percent of accounts, mostly hedged or as
     resemblances; extraterrestrials, folkloric beings, and mechanical beings as negative
-    controls, rare and no different across affiliations.
+    controls, no different across affiliations, with folkloric and mechanical beings each in
+    under 1 percent of people with a qualifying experience (the upper end of the 95 percent
+    interval). How often extraterrestrials appear isn't predicted: NDERF sends UFO reports to
+    its sister site OBERF, so their frequency here partly reflects that routing.
   - Miller's two further claims (above).
 - **Decided before writing the registration** (December 6, 2026):
   - Country, for the cross table only: a country's figure comes from the person, NDERF's tags,
