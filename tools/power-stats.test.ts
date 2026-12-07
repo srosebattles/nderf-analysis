@@ -4,7 +4,7 @@ import { binomialPmf, drawBinomial, exactAbove, exactBelow, probWilson, rng, tai
 
 const close = (a: number, b: number, tol = 1e-4) => assert.ok(Math.abs(a - b) < tol, `${a} vs ${b}`);
 
-test("Wilson interval matches Miller's 18 of 100 (11.7 to 26.7 percent)", () => {
+test("Wilson interval matches Miller's 18 of 100 (11.7% to 26.7%)", () => {
   const [lo, hi] = wilson(18, 100);
   close(lo, 0.1166, 1e-3);
   close(hi, 0.2668, 1e-3);

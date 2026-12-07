@@ -131,7 +131,7 @@ const q1Rates = [
 ] as const;
 const q1N = [qual(N), qual(N + unread.length)];
 say(
-  '## Question 1: the Jesus rate against Miller\'s 18 percent',
+  '## Question 1: the Jesus rate against Miller\'s 18%',
   `About ${int(q1N[0])} people qualify (${int(q1N[1])} with the holdout and reserve). The rates are published NDERF figures. None defines an encounter as this study does.`,
   table(
     ['True rate (source)', 'Interval width (±)', 'Chance the interval is entirely below 18%', 'Chance it is entirely below 11.7%'],
@@ -140,7 +140,7 @@ say(
       return [`${pct(p, 1)} (${src})`, `${((hi - lo) * 50).toFixed(1)} points`, chance(probWilson(q1N[0], p, (_, h) => h < 0.18)), chance(probWilson(q1N[0], p, (_, h) => h < 0.117))];
     }),
   ),
-  'Question 1 is well powered at any plausible rate. Whether the stronger reading (below 11.7 percent) holds depends on the true rate, not on the sample size.',
+  'Question 1 is well powered at any plausible rate. Whether the stronger reading (below 11.7%) holds depends on the true rate, not on the sample size.',
 );
 
 // Question 2
@@ -177,9 +177,9 @@ const descN = qual(sum(['other_religion'], ['not_christian']));
 const descNU = qual(sum(['other_religion', 'unaffiliated'], ['not_christian']));
 say(
   '## Question 2: figures crossing traditions',
-  'No rate is published for Jesus among non-Christians, or for Christians meeting another tradition\'s figure, so both are assumed: 2, 5, or 10 percent for the first, and 0.2, 0.5, or 1 percent for the second. The test supports Miller\'s premise when the odds ratio\'s 95 percent interval lies above 1. Two things change the group sizes a great deal. One is whether "non-Christians" includes the unaffiliated. After this estimate was first drafted, the author decided it does (December 7, 2026), with other religions alone and the unaffiliated alone each reported beside it. The other is that the cross table leaves out pages where the US is presumed. The middle scenario (5 percent against 0.5 percent):',
+  'No rate is published for Jesus among non-Christians, or for Christians meeting another tradition\'s figure, so both are assumed: 2%, 5%, or 10% for the first, and 0.2%, 0.5%, or 1% for the second. The test supports Miller\'s premise when the odds ratio\'s 95% interval lies above 1. Two things change the group sizes a great deal. One is whether "non-Christians" includes the unaffiliated. After this estimate was first drafted, the author decided it does (December 7, 2026), with other religions alone and the unaffiliated alone each reported beside it. The other is that the cross table leaves out pages where the US is presumed. The middle scenario (5% against 0.5%):',
   table(['Non-Christians', 'Pages', 'Non-Christians', 'Christians', 'Expected Jesus claims', 'Expected other-tradition claims', 'Chance the interval lies above 1'], q2Rows),
-  `The cell declared descriptive, non-Christians living where Christianity isn't the largest religion, holds about ${int(descN)} qualifying people from other religions, or ${int(descNU)} with the unaffiliated. At 2 to 10 percent, that's about ${(descN * 0.02).toFixed(0)} to ${(descN * 0.1).toFixed(0)} Jesus claims${(descN * 0.1).toFixed(0) === (descNU * 0.1).toFixed(0) && (descN * 0.02).toFixed(0) === (descNU * 0.02).toFixed(0) ? ' either way' : `, or ${(descNU * 0.02).toFixed(0)} to ${(descNU * 0.1).toFixed(0)} with the unaffiliated`}.`,
+  `The cell declared descriptive, non-Christians living where Christianity isn't the largest religion, holds about ${int(descN)} qualifying people from other religions, or ${int(descNU)} with the unaffiliated. At 2% to 10%, that's about ${(descN * 0.02).toFixed(0)} to ${(descN * 0.1).toFixed(0)} Jesus claims${(descN * 0.1).toFixed(0) === (descNU * 0.1).toFixed(0) && (descN * 0.02).toFixed(0) === (descNU * 0.02).toFixed(0) ? ' either way' : `, or ${(descNU * 0.02).toFixed(0)} to ${(descNU * 0.1).toFixed(0)} with the unaffiliated`}.`,
   '### Every scenario',
   ...q2Grids,
 );
@@ -204,11 +204,11 @@ const womenRows = [0.01, 0.03, 0.05].flatMap((base) =>
 );
 say(
   '## Question 3: Mary',
-  `About ${int(cath[0])} qualifying Catholics and ${int(prot[0])} Protestants answer the menu (${int(cath[1])} and ${int(prot[1])} projected). No Mary rate is published for NDERF, so Protestants' rate is assumed at 0.2, 0.5, or 1 percent, with the true odds ratio 1, 2, or 4.`,
-  `**Is Mary rare?** Among all ${int(q1N[0])} qualifying people, the chance the interval's upper end is below 1 percent: ${[0.003, 0.006, 0.008].map((p) => `${chance(probWilson(q1N[0], p, (_, h) => h < 0.01))} if the true rate is ${pct(p, 1)}`).join('; ')}.`,
+  `About ${int(cath[0])} qualifying Catholics and ${int(prot[0])} Protestants answer the menu (${int(cath[1])} and ${int(prot[1])} projected). No Mary rate is published for NDERF, so Protestants' rate is assumed at 0.2%, 0.5%, or 1%, with the true odds ratio 1, 2, or 4.`,
+  `**Do fewer than 1% report meeting the Virgin Mary?** Among all ${int(q1N[0])} qualifying people, the chance the interval's upper end is below 1%: ${[0.003, 0.006, 0.008].map((p) => `${chance(probWilson(q1N[0], p, (_, h) => h < 0.01))} if the true rate is ${pct(p, 1)}`).join('; ')}.`,
   '**Catholics against Protestants** (the test: the interval entirely above 2, or entirely below 2):',
   table(['Pages', 'Protestants\' rate', 'True odds ratio', 'Expected Catholic claims', 'Expected Protestant claims', 'Entirely above 2', 'Entirely below 2', 'Inconclusive'], maryRows),
-  '**Unidentified women who interact with the experiencer, Catholics against Protestants** (the equivalence test: the 90 percent interval within 0.5 to 2, when the true odds ratio is 1; base rates assumed):',
+  '**Unidentified women who interact with the experiencer, Catholics against Protestants** (the equivalence test: the 90% interval within 0.5 to 2, when the true odds ratio is 1; base rates assumed):',
   table(['Pages', 'Rate in both groups', 'Chance of showing similarity'], womenRows),
 );
 
@@ -220,8 +220,8 @@ const deadRows = [0.13, 0.25].flatMap((share) => [0.74, 0.8].map((d) => {
 }));
 say(
   '## Secondary questions with a threshold',
-  `**Fewer than 1 percent** (each creedal doctrine, affirmed and denied; the folkloric and mechanical negative controls; non-religious historical figures). The chance the upper end is below 1 percent among ${int(q1N[0])} people: ${under1}.`,
-  '**The dead against the living.** Kelly (2001) found deceased people in 74 of 553 cases (13 percent). NDERF\'s questionnaire asks about the dead directly, so 25 percent is also shown. Kelly\'s counts put the share of the dead at 74 to 87 percent. The prediction holds if the interval\'s lower end is above two-thirds.',
+  `**Fewer than 1%** (each creedal doctrine, affirmed and denied; the folkloric and mechanical negative controls; non-religious historical figures). The chance the upper end is below 1% among ${int(q1N[0])} people: ${under1}.`,
+  '**The dead against the living.** Kelly (2001) found deceased people in 74 of 553 cases (13%). NDERF\'s questionnaire asks about the dead directly, so 25% is also shown. Kelly\'s counts put the share of the dead at 74% to 87%. The prediction holds if the interval\'s lower end is above two-thirds.',
   table(['People meeting someone they knew', 'Number', 'True share of the dead', 'Chance the lower end is above two-thirds', 'Chance the upper end is below two-thirds'], deadRows),
 );
 
@@ -235,7 +235,7 @@ say(
 
 say(
   '## Method',
-  '- Single rates: the exact chance, over the binomial distribution, that the 95 percent Wilson interval meets the threshold.',
+  '- Single rates: the exact chance, over the binomial distribution, that the 95% Wilson interval meets the threshold.',
   `- Odds ratios: ${int(REPLICATES)} simulated samples per scenario (seeded, so the figures repeat), each judged by the exact conditional interval for the odds ratio (the one Fisher's exact test gives), which stays honest when a group has no claims or only one or two. This is unadjusted, a stand-in for the registered regressions, which adjust for length, posting year, form, and translation. When a group has no claims, the registration reports a case listing, not a regression.`,
   '- Group sizes are accounts times the qualifying share, rounded.',
 );

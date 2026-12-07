@@ -36,7 +36,7 @@ outside the practice set has been read.
   application uses AI-assisted tools to present accounts. The original submissions were not
   requested, so every code describes what the person wrote as NDERF edited and posted it.
   Editing can change wording, capitalization (which the rule that a capitalized "Savior" means
-  Jesus relies on), and translations, which make up about 14 percent of the archive; how much it
+  Jesus relies on), and translations, which make up about 14% of the archive; how much it
   changed can't be measured from the public pages. The 18 accounts whose text comes from the
   search application are marked (the derived file's `textSource`), and a sensitivity analysis
   leaves them out. The only other
@@ -56,8 +56,8 @@ outside the practice set has been read.
   label couldn't be split from the comment after it, and listing them would also show how
   often each option was picked.
 - **The cap was raised from four words to six** (November 2026). Four-word sequences are
-  already mostly unique to one account (sixty-nine percent in the practice pages, against
-  ninety-five percent for six), and the account ID is published with the coded data, so the
+  already mostly unique to one account (69% in the practice pages, against
+  95% for six), and the account ID is published with the coded data, so the
   cap was never what made the data hard to trace; what it guarantees is that we publish
   labels, not passages. Exact wording stays recoverable privately from evidence positions.
   Six words fits multi-word titles, chains of relatives, and church names that four cut off.
@@ -222,7 +222,7 @@ outside the practice set has been read.
   with more than one), twelve comparison, thirty-one excluded.
 - **The experience date is parsed by rule** from the Background field, which is free text in
   many formats (`derive/dates.ts`), to a year, month, and day with a precision and flags.
-  Nothing is guessed: a date with no readable year stays unparsed (about two percent of the
+  Nothing is guessed: a date with no readable year stays unparsed (about 2% of the
   parts that have the field: "unknown," an age, "twenty years ago," a year in another
   calendar). The conventions, each recorded by a flag:
   - "3/4/1990" is read month first, since NDERF's forms are American, and flagged as
@@ -266,7 +266,7 @@ outside the practice set has been read.
   the experiencer's own statement > NDERF's tag > search-app quick facts > the search site's
   AI-inferred country. In the text, "I lived in" is residence and "grew up in" or "raised in"
   is origin (pass A pilot, November 2026). With no country from any of these, the person is "presumed US" (where
-  tags and the AI country overlap, eighty-eight percent of untagged accounts are US), unless
+  tags and the AI country overlap, 88% of untagged accounts are US), unless
   the account was translated from another language, in which case it's unknown. The resolved
   country keeps its source, so stated, AI-inferred, and presumed US stay separate; stated US
   will be small, since Americans rarely say they're American. Culture is analyzed through
@@ -1362,7 +1362,7 @@ project wants to know; it is not all coded at once. The field list is in
 
 - **Why.** Every pass in the first run needs a prompt, a pilot, and a check against hand coding
   before the freeze, so each field kept out of it is less to get right before anything can
-  run. On the five full trial records, the fields that wait came to about thirty percent of
+  run. On the five full trial records, the fields that wait came to about 30% of
   the output, and they carry most of the encounter's cross-field rules. Token cost is the
   smaller saving.
 - **The designs are frozen now; the prompts come later.** The later passes' fields, lists, and
@@ -1423,7 +1423,7 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   else's death, contact from the dead). Induced experiences are the comparison group;
   which experiences qualify is a pre-registered rule applied at analysis to pass A's codes, so
   the coding doesn't decide it; and the pages that could be skipped are few (going by NDERF's
-  own labels, under two percent), so a second rule for which pages get the later passes isn't
+  own labels, under 2%), so a second rule for which pages get the later passes isn't
   worth it.
 - **Pass B is given the main coder's episodes** (November 2026). Both coding models code
   encounters in the episodes the main coder's pass A found, so encounter agreement isn't
@@ -1530,7 +1530,7 @@ Decided November 22, 2026, before the hypotheses.
   the run still goes ahead with the fixed prompt, and the accuracy reported is the
   reserve's, stated as falling short of the bar. If the reserve isn't needed, its pages are
   coded and analyzed with every other page. Since the holdout will hold only a few dozen
-  pages with a Jesus claim, every agreement figure is reported with its 95 percent Wilson
+  pages with a Jesus claim, every agreement figure is reported with its 95% Wilson
   interval; the bar applies to the figure itself.
 - **The coding models** (December 6, 2026). The main coder is the larger of the two models
   piloted, at high effort; the second coder, which codes the random tenth, is the smaller one,
@@ -1568,8 +1568,8 @@ Decided November 22, 2026, before the hypotheses.
   experiencer at similar rates in every group, with Catholics and Orthodox naming them Mary more
   often. Telling the two apart needs Mary's first level, so the Marian pass is piloted and run on
   its flagged accounts before the analysis.
-- **The primary questions:** the rate of Jesus encounters across the dataset against Miller's 18
-  percent; Jesus claims among people who weren't Christian before the experience, the
+- **The primary questions:** the rate of Jesus encounters across the dataset against Miller's 18%;
+  Jesus claims among people who weren't Christian before the experience, the
   unaffiliated included, against other religions' figures among Christians, within a table crossing prior affiliation with the largest religion
   of the person's country, the unaffiliated set aside (the non-Christian person in a
   non-Christian country cell declared descriptive and underpowered in advance, with
@@ -1587,7 +1587,7 @@ Decided November 22, 2026, before the hypotheses.
   Jesus ladder; hedged and resemblance-only Mary claims) is reported beside it as a
   robustness check. The three questions test separate claims, so no correction is made
   across them. Ratios are odds ratios from the registered logistic regressions.
-  - Question 1 (Miller's 18 percent): the share of people with a qualifying experience who
+  - Question 1 (Miller's 18%): the share of people with a qualifying experience who
     report an encounter with a Jesus claim of any certainty. How it is read is set out under
     "Miller's figures, matched," below.
   - Question 2 (figures crossing traditions): among people whose country's largest religion
@@ -1601,7 +1601,7 @@ Decided November 22, 2026, before the hypotheses.
     2026, after the power estimate showed that other religions alone would leave the comparison
     little power). Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New
     Age are reported separately and are in neither share. Miller's premise, that Jesus crosses traditions more
-    readily than other traditions' figures do, is supported if the odds ratio's 95 percent
+    readily than other traditions' figures do, is supported if the odds ratio's 95%
     interval lies above 1, and counts against it if the interval lies below 1; an interval
     that includes 1 shows no difference either way. In countries where Christianity is the
     largest religion, non-Christians see images of Jesus everywhere and Christians rarely see
@@ -1620,14 +1620,14 @@ Decided November 22, 2026, before the hypotheses.
     in the account, their number can't be known before coding, and it is expected to be
     small. Since their devotion to Mary is as strong as Catholics', each Orthodox Mary claim
     is listed individually. Mary is relatively rare if the share among everyone with a
-    qualifying experience has a 95 percent interval whose upper end is below 1 percent.
-    Catholics report her markedly more often if the odds ratio's 95 percent interval
+    qualifying experience has a 95% interval whose upper end is below 1%.
+    Catholics report her markedly more often if the odds ratio's 95% interval
     (Catholics against Protestants) lies entirely above 2, and not markedly more often if it
     lies entirely below 2; otherwise the result is inconclusive. The framework version of
     conditioning predicts that unidentified women who interact with the experiencer (Mary's
     first level, broad definition) appear at similar rates among Catholics and Protestants.
-    Similar means the 90 percent interval of that odds ratio lies within 0.5 to 2 (an
-    equivalence test at the 5 percent level). The priming prediction assumes Catholics are
+    Similar means the 90% interval of that odds ratio lies within 0.5 to 2 (an
+    equivalence test at the 5% level). The priming prediction assumes Catholics are
     primed to expect Mary at death; the secondary comparison of Catholics who state a prior
     devotion to her with other Catholics is the only check of that assumption.
 - **The author's stated expectations** (November 30, 2026), registered so that no reading of
@@ -1643,11 +1643,11 @@ Decided November 22, 2026, before the hypotheses.
   relatively rare; if conditioning were the whole story, Catholics should report her
   markedly more often, so her relative absence would point away from it.
 - **The secondary questions** (November 30, 2026), each reported whatever the result:
-  - Creedal doctrine: fewer than 1 percent of people with a qualifying experience report the
+  - Creedal doctrine: fewer than 1% of people with a qualifying experience report the
     experience itself conveying, showing, or teaching any of six creedal doctrines (the virgin
     birth, the resurrection of Jesus, a general resurrection, a final judgment, the Trinity, the
     divinity of Jesus), checked separately for affirming and for denying or reinterpreting, and
-    holding if the upper end of the 95 percent interval is below 1 percent. Each doctrine is also
+    holding if the upper end of the 95% interval is below 1%. Each doctrine is also
     reported alone, and people's own views before or after are reported with no threshold: the
     practice set showed them on several pages of fifty, all as views held afterward, and none
     from an experience.
@@ -1660,13 +1660,13 @@ Decided November 22, 2026, before the hypotheses.
     people known personally (prior familiarity "knew personally") with vital status dead or
     alive count; ancestors never met, children who died before birth or weren't yet born, and
     people whose vital status isn't stated are left out of both counts and reported separately.
-    Expected: three-quarters. Kelly's counts put it at about 74 to 87 percent (74 of 553 cases
+    Expected: three-quarters. Kelly's counts put it at about 74% to 87% (74 of 553 cases
     with deceased people; 11 of the 274 in her study sample with living people, a sample built
     from all 74 plus 200 others, so the living count can't be scaled exactly). The prediction
-    holds if the 95 percent interval's lower end is above two-thirds. Between one-half and
+    holds if the 95% interval's lower end is above two-thirds. Between one-half and
     two-thirds, the dead predominate but less than expected. Below one-half, with living people
     as common as the dead, weighs toward hallucination and against realist readings. The
-    author's earlier recollection of over 90 percent from hospital interviews (probably Osis and
+    author's earlier recollection of over 90% from hospital interviews (probably Osis and
     Haraldsson's surveys of doctors and nurses) isn't used: secondary summaries of that work
     give lower figures, and it measures deathbed visions as clinicians reported them. Two
     explanations besides realism are named: people leaving out living people they met, knowing
@@ -1680,8 +1680,8 @@ Decided November 22, 2026, before the hypotheses.
   - Animals: dead against living animals the person knew; every case where the person didn't
     know the animal had died, listed and read; and the ratio of dead pets to dead people, set
     beside a UK figure as context only: in Hyland (2026), *PLoS One* 21(1): e0339213, a quota
-    sample of 975 UK adults from online panels (March 2024), 32.6 percent had lost a pet and 81.9
-    percent a person, about two-fifths as many. It counts people bereaved, not deaths, and a UK
+    sample of 975 UK adults from online panels (March 2024), 32.6% had lost a pet and 81.9%
+    a person, about two-fifths as many. It counts people bereaved, not deaths, and a UK
     panel is a loose benchmark for a mostly American corpus.
   - How and when Jesus is identified, by prior affiliation, expecting non-Christians to skew
     toward identifying him afterward; people whose religion changed after the experience are
@@ -1690,10 +1690,10 @@ Decided November 22, 2026, before the hypotheses.
     flagged as weak since it's coded only when stated. No country-level Marian group: devotion
     varies more within countries than between them, so the person's own affiliation carries it
     (December 6, 2026).
-  - Non-religious historical figures in fewer than 1 percent of accounts, mostly hedged or as
+  - Non-religious historical figures in fewer than 1% of accounts, mostly hedged or as
     resemblances; extraterrestrials, folkloric beings, and mechanical beings as negative
     controls, no different across affiliations, with folkloric and mechanical beings each in
-    under 1 percent of people with a qualifying experience (the upper end of the 95 percent
+    under 1% of people with a qualifying experience (the upper end of the 95%
     interval). How often extraterrestrials appear isn't predicted: NDERF sends UFO reports to
     its sister site OBERF, so their frequency here partly reflects that routing.
   - Miller's two further claims (above).
@@ -1737,9 +1737,9 @@ Decided November 22, 2026, before the hypotheses.
   - The holdout check: the author hand-codes all 200 holdout pages' main outcomes. The full run
     goes ahead if, for Jesus claims, the main coder finds at least 9 in 10 of the author's and at
     least 9 in 10 of its own are ones the author accepts; and if it agrees with the author on at
-    least 90 percent of pages for which episodes qualify and for prior religion. Cohen's kappa is
+    least 90% of pages for which episodes qualify and for prior religion. Cohen's kappa is
     reported alongside, not used as the bar.
-  - Every rate gets a 95 percent Wilson interval.
+  - Every rate gets a 95% Wilson interval.
   - The tested comparisons are logistic regressions of whether each person reports the
     encounter on their group, adjusted for account length (the logarithm of one plus the number
     of words in the narrative, since six accounts have none), the year the account was first
@@ -1769,30 +1769,30 @@ Decided November 22, 2026, before the hypotheses.
   attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
   self-contradiction, authors selling books), 18 of the remaining 100 claimed to see Jesus,
   meaning a distinct being recognized by appearance or by knowing, not a light taken for him.
-  - His 18 percent is matched by the share of people with a qualifying experience who report an
+  - His 18% is matched by the share of people with a qualifying experience who report an
     encounter with a Jesus claim of any certainty. His warning signs aren't exclusions here, so a
     sensitivity analysis approximates them by dropping pages with a hallucination-linked
     condition or a public telling in a book. His fifth of all 141 is matched by the same rung over
     every page, and by the rung for any affirmative mention of Jesus, since "brought up" may be
     broader than "saw."
-  - The registered prediction is that his figure doesn't replicate: the whole dataset's 95
-    percent interval lies entirely below 18 percent. His own 18 of 100 has a 95 percent Wilson
-    interval of 11.7 to 26.7 percent, so an interval below 11.7 percent is also reported as the
+  - The registered prediction is that his figure doesn't replicate: the whole dataset's 95%
+    interval lies entirely below 18%. His own 18 of 100 has a 95% Wilson
+    interval of 11.7% to 26.7%, so an interval below 11.7% is also reported as the
     stronger reading, a gap his sample size can't explain.
-  - How each result is read. An interval that includes 18 percent or lies above it supports
-    Miller's figure. An interval entirely below 18 percent but reaching above 11.7 percent
+  - How each result is read. An interval that includes 18% or lies above it supports
+    Miller's figure. An interval entirely below 18% but reaching above 11.7%
     means the rate across the archive is lower than Miller reported, by a gap that chance
     alone in a sample of 100 could produce, so it doesn't show that his reading or his culling
-    inflated the figure. An interval entirely below 11.7 percent means a gap his sample size
+    inflated the figure. An interval entirely below 11.7% means a gap his sample size
     can't explain, pointing to differences in definitions, in his culling, or in the years his
     141 cases come from (1999 to 2002), which the comparison within his 141 cases then examines.
   - Other published NDERF figures, given as context and used in the power estimate, not as
-    tests. Jeffrey Long has said in an interview that about 7 percent of experiencers
+    tests. Jeffrey Long has said in an interview that about 7% of experiencers
     interact with Jesus, with no method given (Guideposts,
     https://guideposts.org/articles/?p=13851). Hiller (2020), a pilot posted on NDERF's
-    research pages, found Jesus in 13 percent of the 62 most recently archived accounts
+    research pages, found Jesus in 13% of the 62 most recently archived accounts
     (https://nderf.org/NDERF/Research/relbeings.htm). Tressoldi and Long (2023) found Jesus in
-    14.8 percent of 303 accounts describing God, a sample found by keyword search and so not
+    14.8% of 303 accounts describing God, a sample found by keyword search and so not
     the whole archive. None defines a Jesus encounter as this study does.
   - His cases (decided November 30, 2026). The book gives no date or list, but it quotes eight of
     them as Jesus encounters, by number: 37, 40, 41, 53, 61, 67, 92, and 122. The registration
@@ -1805,10 +1805,10 @@ Decided November 22, 2026, before the hypotheses.
     dataset-wide test stands. Pages withdrawn or reformatted since shrink the 141, and how many
     is reported. Our codes are then set beside his as two coders with different definitions,
     never as a check of either: our rate over the 141 against his fifth, our rate among the
-    qualifying ones against his 18 percent, and, case by case, whether each of his eight carries
+    qualifying ones against his 18%, and, case by case, whether each of his eight carries
     a Jesus claim in our codes. The earliest pages mostly predate the named-figures item, so the
     narrative-only rung is reported too.
-  - Stated as support for his argument: an interval that includes 18 percent or lies above it.
+  - Stated as support for his argument: an interval that includes 18% or lies above it.
     Two secondary questions test his other claims. Against Kenneth Ring's expectation, as Miller reports
     it, that a light is simply read as Jesus, Jesus encounters are mostly a distinct being identified
     during the experience, by recognition, appearance, or knowing, rather than a being of light
