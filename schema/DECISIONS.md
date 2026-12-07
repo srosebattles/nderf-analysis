@@ -1521,6 +1521,16 @@ Decided November 22, 2026, before the hypotheses.
   change is recorded as a dated amendment before any analysis is run, and a fresh practice round
   checks the fix. The holdout pages are then coded and analyzed with every other page. The bar,
   and how many of the two hundred pages are hand-coded, are set with the analysis plan.
+- **A reserve for a failed holdout check** (December 6, 2026). The 100 pages just above the
+  holdout in ranking.json are set aside now, unread. They are used only if the holdout
+  check fails: after the prompt is fixed and a practice round checks the fix, the author
+  hand-codes the reserve's main outcomes without seeing any model's codes, and the fixed
+  prompt must clear the same bar there. If it does, the full run goes ahead. If it doesn't,
+  the run still goes ahead with the fixed prompt, and the accuracy reported is the
+  reserve's, stated as falling short of the bar. If the reserve isn't needed, its pages are
+  coded and analyzed with every other page. Since the holdout will hold only a few dozen
+  pages with a Jesus claim, every agreement figure is reported with its 95 percent Wilson
+  interval; the bar applies to the figure itself.
 - **The two models' disagreements are measured, not settled.** The main coder's codes are the
   data. The second model's random tenth gives agreement on the main fields, reported field by
   field; nothing is adjudicated or recoded from it, nor from the holdout comparison. Settling the
