@@ -1688,6 +1688,21 @@ Decided November 22, 2026, before the hypotheses.
     percent interval lies entirely below 18 percent. His own 18 of 100 has a 95 percent Wilson
     interval of 11.7 to 26.7 percent, so an interval below 11.7 percent is also reported as the
     stronger reading, a gap his sample size can't explain.
+  - How each result is read. An interval that includes 18 percent or lies above it supports
+    Miller's figure. An interval entirely below 18 percent but reaching above 11.7 percent
+    means the rate across the archive is lower than Miller reported, by a gap that chance
+    alone in a sample of 100 could produce, so it doesn't show that his reading or his culling
+    inflated the figure. An interval entirely below 11.7 percent means a gap his sample size
+    can't explain, pointing to differences in definitions, in his culling, or in the years his
+    141 cases come from (1999 to 2002), which the comparison within his 141 cases then examines.
+  - Other published NDERF figures, given as context and used in the power estimate, not as
+    tests. Jeffrey Long has said in an interview that about 7 percent of experiencers
+    interact with Jesus, with no method given (Guideposts,
+    https://guideposts.org/articles/?p=13851). Hiller (2020), a pilot posted on NDERF's
+    research pages, found Jesus in 13 percent of the 62 most recently archived accounts
+    (https://nderf.org/NDERF/Research/relbeings.htm). Tressoldi and Long (2023) found Jesus in
+    14.8 percent of 303 accounts describing God, a sample found by keyword search and so not
+    the whole archive. None defines a Jesus encounter as this study does.
   - His cases (decided November 30, 2026). The book gives no date or list, but it quotes eight of
     them as Jesus encounters, by number: 37, 40, 41, 53, 61, 67, 92, and 122. The registration
     assumes his 141 are NDERF's first 141 cases, and keeps two readings of his numbers: his own
