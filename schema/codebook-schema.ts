@@ -426,6 +426,11 @@ export const DerivedRecord = obj({
   accountId: z.string().min(1),
   sourceSha256: z.string().regex(/^[0-9a-f]{64}$/), // of the raw page; a change means offsets may no longer line up
   deriveVersion: z.string(),
+  /** Where the account's text was scraped from: NDERF's static archive (www.nderf.org), or its
+   *  search application (search.nderf.org), used where the archive links there, doesn't list
+   *  the account, or links to a dead page. A sensitivity analysis leaves out the search
+   *  application's accounts (DECISIONS.md, Conventions). 'unknown' for any other address. */
+  textSource: z.enum(['archive', 'search_app', 'unknown']),
   nderf: NderfEditorial,
   posting: Posting,
   parts: z.array(DerivedPart),

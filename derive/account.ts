@@ -13,6 +13,12 @@ import { searchSiteCountryClaims } from './search-site.ts';
 /** Bumped whenever a rule here changes what a record holds. */
 export const DERIVE_VERSION = '0.1';
 
+/** Where the account's text came from, read from its page address. */
+export function textSourceOf(url: string | undefined): DerivedRecord['textSource'] {
+  const host = (url ?? '').replace(/^https?:\/\//, '').split('/')[0].toLowerCase();
+  return host === 'www.nderf.org' || host === 'nderf.org' ? 'archive' : host === 'search.nderf.org' ? 'search_app' : 'unknown';
+}
+
 const sum = (lengths: Lengths[]): Lengths => ({
   narrativeWords: lengths.reduce((n, l) => n + l.narrativeWords, 0),
   questionnaireFreeTextWords: lengths.reduce((n, l) => n + l.questionnaireFreeTextWords, 0),
@@ -35,6 +41,7 @@ export function deriveAccount(account: ScrapedAccount, entry: SearchEntry | null
     accountId: account.id,
     sourceSha256: account.sha256,
     deriveVersion,
+    textSource: textSourceOf(account.url),
     nderf: deriveEditorial(account, entry),
     posting,
     parts,

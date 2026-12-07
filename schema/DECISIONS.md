@@ -27,6 +27,23 @@ outside the practice set has been read.
   aren't stored.
 - **The LLM sees only what the experiencer wrote,** not NDERF's classification, tags, or
   summary, so agreement with NDERF's labels can be measured.
+- **The text is NDERF's public version, not what people submitted.** Most account text comes
+  from the account pages on [www.nderf.org](https://www.nderf.org). Some recent accounts come
+  instead from pages on NDERF's search application (search.nderf.org), because the static
+  archive links there, doesn't list them, or links to a dead page; the scraper's SCHEMA.md and
+  CHALLENGES.md describe how. NDERF states on its site that these public versions are lightly
+  edited for clarity, that the original submissions are kept for research, and that the search
+  application uses AI-assisted tools to present accounts. The original submissions were not
+  requested, so every code describes what the person wrote as NDERF edited and posted it.
+  Editing can change wording, capitalization (which the rule that a capitalized "Savior" means
+  Jesus relies on), and translations, which make up about 14 percent of the archive; how much it
+  changed can't be measured from the public pages. The 18 accounts whose text comes from the
+  search application are marked (the derived file's `textSource`), and a sensitivity analysis
+  leaves them out. The only other
+  values taken from the search application are the search site's fields listed in Area 1, and
+  NDERF's AI-inferred country and age band among them are kept separate and marked as NDERF's.
+  NDERF's terms allow the accounts to be used for research but not redistributed, so no account
+  text is published in full; very short quotations of six words or fewer are permitted.
 - **No account text in this repository.** The LLM's quotes are converted to offsets and dropped;
   raw responses stay in the private data repository. Strings copied from accounts are capped
   at six words. The cap is a limit, not a target: copy the term, name, or title as written,
@@ -1532,11 +1549,10 @@ Decided November 22, 2026, before the hypotheses.
   its flagged accounts before the analysis.
 - **The primary questions:** the rate of Jesus encounters across the dataset against Miller's 18
   percent; Jesus claims among people with no Christian background against other religions'
-  figures among Christians, within a table crossing prior affiliation with the majority religion
-  of the person's country (the non-Christian, non-Christian-majority cell declared descriptive
-  and underpowered in advance, with "insufficient data" a possible result); and Mary across
-  Catholics and Orthodox, Protestants, and the unaffiliated, counted from explicit
-  identifications alone and again with hedged ones and resemblances. Both are tested in both
+  figures among Christians, within a table crossing prior affiliation with the largest religion
+  of the person's country, the unaffiliated set aside (the non-Christian person in a
+  non-Christian country cell declared descriptive and underpowered in advance, with
+  "insufficient data" a possible result); and Mary (question 3, below). Both are tested in both
   directions, with the author's expectations stated in the prose (below). In the
   cross-tradition comparison (December 6, 2026), "another religion's figure" is a named figure
   the pre-registered table gives no Christian home, so Old Testament figures such as Moses never
@@ -1545,6 +1561,49 @@ Decided November 22, 2026, before the hypotheses.
   their own rather than among people with no Christian background: they follow Jesus, or speak of
   Christ, so counting them would treat Jesus appearing to his own followers as an appearance
   outside his tradition.
+- **What each primary question tests, and how its result is read** (December 6, 2026). Each
+  primary question has one confirmatory measure; every other version (other rungs of the
+  Jesus ladder; hedged and resemblance-only Mary claims) is reported beside it as a
+  robustness check. The three questions test separate claims, so no correction is made
+  across them. Ratios are odds ratios from the registered logistic regressions.
+  - Question 1 (Miller's 18 percent): the share of people with a qualifying experience who
+    report an encounter with a Jesus claim of any certainty. How it is read is set out under
+    "Miller's figures, matched," below.
+  - Question 2 (figures crossing traditions): among people whose country's largest religion
+    is Christianity (country from the person, NDERF's tags, or the search app's quick
+    facts), the share of non-Christians with a Jesus claim, against the share of Christians
+    with a claim naming a figure the named-figures table gives no Christian home. Latter-day
+    Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New Age are reported
+    separately and are in neither share. Miller's premise, that Jesus crosses traditions more
+    readily than other traditions' figures do, is supported if the odds ratio's 95 percent
+    interval lies above 1, and counts against it if the interval lies below 1; an interval
+    that includes 1 shows no difference either way. In countries where Christianity is the
+    largest religion, non-Christians see images of Jesus everywhere and Christians rarely see
+    other traditions' figures, so conditioning predicts the same imbalance: a result above 1
+    supports Miller's premise but doesn't separate realism from conditioning. Only
+    non-Christians in countries where Christianity isn't the largest religion could, and that
+    group is reported descriptively.
+  - Question 3 (Mary): the share of people with an explicit, asserted Mary claim, Catholics
+    against Protestants, with the Orthodox, the unaffiliated, and Christians who name no
+    church reported beside them. As a robustness check rather than a test, the same shares
+    and the same Catholic-against-Protestant odds ratio are also reported counting hedged
+    identifications and resemblances, beside the asserted-only result; conclusions rest on
+    the asserted-only measure. The Orthodox are left out of the test whatever their
+    number: NDERF's religion menu has no Orthodox option (they would answer "Other
+    Christian"), so they can be identified only when they name their church in a comment or
+    in the account, their number can't be known before coding, and it is expected to be
+    small. Since their devotion to Mary is as strong as Catholics', each Orthodox Mary claim
+    is listed individually. Mary is relatively rare if the share among everyone with a
+    qualifying experience has a 95 percent interval whose upper end is below 1 percent.
+    Catholics report her markedly more often if the odds ratio's 95 percent interval
+    (Catholics against Protestants) lies entirely above 2, and not markedly more often if it
+    lies entirely below 2; otherwise the result is inconclusive. The framework version of
+    conditioning predicts that unidentified women who interact with the experiencer (Mary's
+    first level, broad definition) appear at similar rates among Catholics and Protestants.
+    Similar means the 90 percent interval of that odds ratio lies within 0.5 to 2 (an
+    equivalence test at the 5 percent level). The priming prediction assumes Catholics are
+    primed to expect Mary at death; the secondary comparison of Catholics who state a prior
+    devotion to her with other Catholics is the only check of that assumption.
 - **The author's stated expectations** (November 30, 2026), registered so that no reading of
   the results can be called an afterthought. Jesus encounters probably track prior religion. If
   they don't, that would be very significant, since neither version of conditioning explains it
@@ -1566,14 +1625,32 @@ Decided November 22, 2026, before the hypotheses.
     reported alone, and people's own views before or after are reported with no threshold: the
     practice set showed them on several pages of fifty, all as views held afterward, and none
     from an experience.
-  - The dead against the living (revised December 6, 2026): among people known in life who are
-    met as part of the experience (those physically present excluded), the dead are expected to
-    be far more than half, as in earlier work, which the author recalls as over 90 percent among
-    people interviewed in hospital (source still to be identified; Kelly 2001, Death Studies 25,
-    229 to 249, is the closest found so far). A share that high is what a spiritual reality would
-    lead one to expect, but it could also come from people leaving out living people they met,
-    knowing such encounters would be taken for hallucination; the registration names both. High
-    rates of living people would weigh toward hallucination and against realist readings.
+  - The dead against the living (revised December 6, 2026), counted by experiencer, as Kelly
+    (2001, Death Studies 25, 229 to 249) counts cases. Among people with a qualifying
+    experience: those who met at least one dead person they knew in life, against those who met
+    at least one living person they knew in life, met as part of the experience (physically
+    present and unclear presence left out). Someone who met both counts on each side, and how
+    many met both is reported. The share is the first count over the sum of the two. Only
+    people known personally (prior familiarity "knew personally") with vital status dead or
+    alive count; ancestors never met, children who died before birth or weren't yet born, and
+    people whose vital status isn't stated are left out of both counts and reported separately.
+    Expected: three-quarters. Kelly's counts put it at about 74 to 87 percent (74 of 553 cases
+    with deceased people; 11 of the 274 in her study sample with living people, a sample built
+    from all 74 plus 200 others, so the living count can't be scaled exactly). The prediction
+    holds if the 95 percent interval's lower end is above two-thirds. Between one-half and
+    two-thirds, the dead predominate but less than expected. Below one-half, with living people
+    as common as the dead, weighs toward hallucination and against realist readings. The
+    author's earlier recollection of over 90 percent from hospital interviews (probably Osis and
+    Haraldsson's surveys of doctors and nurses) isn't used: secondary summaries of that work
+    give lower figures, and it measures deathbed visions as clinicians reported them. Two
+    explanations besides realism are named: people leaving out living people they met, knowing
+    such encounters would be taken for hallucination; and the questionnaire, whose items ask
+    about deceased beings. The dead-versus-living share is also computed from the narrative
+    alone: an encounter counts only if the person describes it in their free-text account, not
+    only in their answers to the questionnaire. The two shares are reported side by side, as the
+    Jesus results are, because several questionnaire forms ask directly about the dead ("Did you
+    see deceased or religious spirits?" and the item on deceased or living beings), which may
+    raise the share of the dead.
   - Animals: dead against living animals the person knew; every case where the person didn't
     know the animal had died, listed and read; and the ratio of dead pets to dead people, set
     beside a UK figure as context only: in Hyland (2026), *PLoS One* 21(1): e0339213, a quota
@@ -1589,7 +1666,10 @@ Decided November 22, 2026, before the hypotheses.
     (December 6, 2026).
   - Non-religious historical figures in fewer than 1 percent of accounts, mostly hedged or as
     resemblances; extraterrestrials, folkloric beings, and mechanical beings as negative
-    controls, rare and no different across affiliations.
+    controls, no different across affiliations, with folkloric and mechanical beings each in
+    under 1 percent of people with a qualifying experience (the upper end of the 95 percent
+    interval). How often extraterrestrials appear isn't predicted: NDERF sends UFO reports to
+    its sister site OBERF, so their frequency here partly reflects that routing.
   - Miller's two further claims (above).
 - **Decided before writing the registration** (December 6, 2026):
   - Country, for the cross table only: a country's figure comes from the person, NDERF's tags,
@@ -1653,6 +1733,21 @@ Decided November 22, 2026, before the hypotheses.
     percent interval lies entirely below 18 percent. His own 18 of 100 has a 95 percent Wilson
     interval of 11.7 to 26.7 percent, so an interval below 11.7 percent is also reported as the
     stronger reading, a gap his sample size can't explain.
+  - How each result is read. An interval that includes 18 percent or lies above it supports
+    Miller's figure. An interval entirely below 18 percent but reaching above 11.7 percent
+    means the rate across the archive is lower than Miller reported, by a gap that chance
+    alone in a sample of 100 could produce, so it doesn't show that his reading or his culling
+    inflated the figure. An interval entirely below 11.7 percent means a gap his sample size
+    can't explain, pointing to differences in definitions, in his culling, or in the years his
+    141 cases come from (1999 to 2002), which the comparison within his 141 cases then examines.
+  - Other published NDERF figures, given as context and used in the power estimate, not as
+    tests. Jeffrey Long has said in an interview that about 7 percent of experiencers
+    interact with Jesus, with no method given (Guideposts,
+    https://guideposts.org/articles/?p=13851). Hiller (2020), a pilot posted on NDERF's
+    research pages, found Jesus in 13 percent of the 62 most recently archived accounts
+    (https://nderf.org/NDERF/Research/relbeings.htm). Tressoldi and Long (2023) found Jesus in
+    14.8 percent of 303 accounts describing God, a sample found by keyword search and so not
+    the whole archive. None defines a Jesus encounter as this study does.
   - His cases (decided November 30, 2026). The book gives no date or list, but it quotes eight of
     them as Jesus encounters, by number: 37, 40, 41, 53, 61, 67, 92, and 122. The registration
     assumes his 141 are NDERF's first 141 cases, and keeps two readings of his numbers: his own
@@ -1674,7 +1769,12 @@ Decided November 22, 2026, before the hypotheses.
     named afterward (from each claim's timing and means, and whether the same encounter carries a
     being-of-light claim). And within NDERF, the Jesus rate is set beside the rates of meeting
     deceased people and of a life review, the latter read by rule from the questionnaire's item
-    on scenes from the past (the derived file's `contentItems.pastScenes`, added December 6, 2026), which also gives a check against published life-review rates.
+    on scenes from the past (the derived file's `contentItems.pastScenes`, added December 6,
+    2026), which also gives a check against published life-review rates. Miller doesn't say how
+    he counted life reviews. The questionnaire item likely overstates them: King (2022) found
+    that about a third of NDERF submitters who chose its strongest option described no life
+    review in their narrative. Since the Jesus rate comes from coded text, the comparison tilts
+    against Miller's claim, and the registration says so.
   - His five explanations join the framing: his first is realism; his second and third are the
     two versions of conditioning; his fourth is accommodation; his fifth, deceptive spirits, is
     named, with the note that it predicts what realism does.

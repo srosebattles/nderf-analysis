@@ -554,3 +554,10 @@ I could confirm two things from primary sources: an NDERF-partnered pilot that u
 - **Q10:** No published topic-model, classifier, or LLM analysis of the NDERF archive.
 - **Q11:** No primary documentation of NDERF questionnaire versions; only a secondhand note of a 2011 God item.
 - **Q12:** No documentation of AI-generated tags on search.nderf.org, AI-assisted editing, or chat tools; only the Future of Inquiry pilot and the 2025 vNDE paper.
+
+## Added after the search
+
+- **Hiller, J. H. (2020).** God, Jesus and other religious beings. NDERF research pages.
+  https://nderf.org/NDERF/Research/relbeings.htm. A pilot frequency count of the 62 most
+  recently archived NDERF accounts; Jesus in 13 percent. Found December 6, 2026, while
+  checking the pre-registration; not returned by the original search.
