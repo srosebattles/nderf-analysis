@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DerivedRecord } from '../schema/codebook-schema.ts';
-import { DERIVE_VERSION, deriveAccount } from './account.ts';
+import { DERIVE_VERSION, deriveAccount, textSourceOf } from './account.ts';
 import type { ScrapedAccount } from './input.ts';
 
 // An invented account in the scraper's format: NDERF's form text, invented answers.
@@ -43,6 +43,7 @@ test('one record per account, valid against the schema', () => {
   assert.equal(r.accountId, '1example_x_nde');
   assert.equal(r.sourceSha256, SHA);
   assert.equal(r.deriveVersion, DERIVE_VERSION);
+  assert.equal(r.textSource, 'archive');
   assert.deepEqual(r.posting, { firstPosted: '2012-04-02', allPosted: ['2012-04-02'], submitted: null, flags: [] });
   assert.deepEqual(r.nderf.classificationTokens, ['probable_nde']);
   assert.deepEqual([r.nderf.ageBand, r.nderf.countryAi, r.nderf.greysonScore], ['Adult', 'Norway', 12]);
@@ -58,6 +59,13 @@ test('one record per account, valid against the schema', () => {
   assert.equal(second.questionnaire.form, 'none');
   assert.equal(second.backgroundDate.precision, 'none');
   assert.deepEqual(r.lengths, { narrativeWords: 11, questionnaireFreeTextWords: 0, totalWords: 11 });
+});
+
+test("the text's source is read from the page address", () => {
+  assert.equal(textSourceOf('https://www.nderf.org/Experiences/1example_x_nde.htm'), 'archive');
+  assert.equal(textSourceOf('https://search.nderf.org/experiences/12345'), 'search_app');
+  assert.equal(textSourceOf(undefined), 'unknown');
+  assert.equal(deriveAccount({ ...ACCOUNT, url: 'https://search.nderf.org/experiences/12345' }).textSource, 'search_app');
 });
 
 test('with no search-site entry, its fields are empty', () => {

@@ -27,6 +27,7 @@ const derived: DerivedRecordType = {
   accountId: '1example_x_nde',
   sourceSha256: SHA,
   deriveVersion: '0.1.0',
+  textSource: 'archive',
   nderf: {
     classificationRaw: { page: 'NDE', listings: ['NDE'], searchSite: [] },
     classificationTokens: ['nde'],
