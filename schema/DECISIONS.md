@@ -27,6 +27,22 @@ outside the practice set has been read.
   aren't stored.
 - **The LLM sees only what the experiencer wrote,** not NDERF's classification, tags, or
   summary, so agreement with NDERF's labels can be measured.
+- **The text is NDERF's public version, not what people submitted.** Most account text comes
+  from the account pages on [www.nderf.org](https://www.nderf.org). Some recent accounts come
+  instead from pages on NDERF's search application (search.nderf.org), because the static
+  archive links there, doesn't list them, or links to a dead page; the scraper's SCHEMA.md and
+  CHALLENGES.md describe how. NDERF states on its site that these public versions are lightly
+  edited for clarity, that the original submissions are kept for research, and that the search
+  application uses AI-assisted tools to present accounts. The original submissions were not
+  requested, so every code describes what the person wrote as NDERF edited and posted it.
+  Editing can change wording, capitalization (which the rule that a capitalized "Savior" means
+  Jesus relies on), and translations, which make up about 14 percent of the archive; how much it
+  changed can't be measured from the public pages. The 18 accounts whose text comes from the
+  search application are marked, and a sensitivity analysis leaves them out. The only other
+  values taken from the search application are the search site's fields listed in Area 1, and
+  NDERF's AI-inferred country and age band among them are kept separate and marked as NDERF's.
+  NDERF's terms allow the accounts to be used for research but not redistributed, so no account
+  text is published in full; very short quotations of six words or fewer are permitted.
 - **No account text in this repository.** The LLM's quotes are converted to offsets and dropped;
   raw responses stay in the private data repository. Strings copied from accounts are capped
   at six words. The cap is a limit, not a target: copy the term, name, or title as written,
