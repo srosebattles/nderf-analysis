@@ -1586,7 +1586,12 @@ Decided November 22, 2026, before the hypotheses.
     give lower figures, and it measures deathbed visions as clinicians reported them. Two
     explanations besides realism are named: people leaving out living people they met, knowing
     such encounters would be taken for hallucination; and the questionnaire, whose items ask
-    about deceased beings.
+    about deceased beings. The dead-versus-living share is also computed from the narrative
+    alone: an encounter counts only if the person describes it in their free-text account, not
+    only in their answers to the questionnaire. The two shares are reported side by side, as the
+    Jesus results are, because several questionnaire forms ask directly about the dead ("Did you
+    see deceased or religious spirits?" and the item on deceased or living beings), which may
+    raise the share of the dead.
   - Animals: dead against living animals the person knew; every case where the person didn't
     know the animal had died, listed and read; and the ratio of dead pets to dead people, set
     beside a UK figure as context only: in Hyland (2026), *PLoS One* 21(1): e0339213, a quota
