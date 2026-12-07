@@ -210,7 +210,7 @@ argument. Without access to it, `typecheck` and `test` still work.
 | `npm run check:overlap -- <data>` | Lists word sequences any tracked file shares with an account. Run before every commit. |
 | `npm run check:derive -- <data>` | Builds every derived record and reports how well the rules read the pages, without showing which options were picked. |
 | `npm run derive -- <data> --practice` | Writes the practice pages' derived records into the data repository. `--all` refuses until the freeze. |
-| `npm run pass -- <data> --pass <pass-a\|pass-b\|pass-c> --model <model ID> --practice` | Runs one coding pass; passes B and C also name the runs they build on ([pipeline/README.md](pipeline/README.md)). Uses the author's Claude plan. |
+| `npm run pass -- <data> --pass <pass-a\|pass-b\|pass-c> --model <model ID> --practice --run-id <name>` | Runs one coding pass, under a run ID named by role (`pass-a-main-1`); passes B and C also name the runs they build on ([pipeline/README.md](pipeline/README.md)). Uses the author's Claude plan. |
 | `npm run join -- <data> --pass-a <run> --pass-b <run> --pass-c <run> --out <name>` | Joins three passes into first-run records. |
 | `npm run render:tables` | Rewrites the tables' readable Markdown views from their source. |
 | `npm run build:countries -- <three source files>` | Rebuilds the country table from Pew's and the UN's published files. |

@@ -85,8 +85,8 @@ npm run pass -- <path to nderf-raw-data> --pass pass-a --model <model ID> --effo
   newest first: `--episodes-from pass-a-main-2,pass-a-main-1`. Each page comes from the first
   run in the list that attempted it, never from an older run when the rerun failed
   ([`runs.ts`](runs.ts)).
-- **Name runs by role** with `--run-id`: `pass-a-main-1` for the main coder, `pass-a-second-1`
-  for the second. Without it, the run ID includes the model's ID. (The practice runs, from
+- `--run-id` is required (except with `--dry-run`). **Name runs by role**: `pass-a-main-1` for the
+  main coder, `pass-a-second-1` for the second, never after the model. (The practice runs, from
   before this convention, are named after the model family.)
 - A run is resumable: the same command picks up where it stopped. A call that fails outright
   (a usage limit, a network error) stops the run without logging that account, so resuming
