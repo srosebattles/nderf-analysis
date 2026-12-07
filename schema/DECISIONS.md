@@ -86,7 +86,8 @@ outside the practice set has been read.
   | irregular | a questionnaire that fits none of these | 113 | |
 
   The counts are the parser's (`derive/questionnaire.ts`; `npm run check:derive` prints them);
-  the posting years are from the earlier hand count and shift little.
+  the posting years are from the earlier hand count and shift little. Seventy-three parts look
+  like form E but have no named-figures item; they stay irregular (decided December 6, 2026).
 
   The checklist prints only the boxes a person ticked, so a submission with nothing ticked
   shows no checklist at all. Two rules follow (November 2026):
@@ -1985,30 +1986,14 @@ Not built yet:
   (November 2026): before the freeze, records are written only for the practice pages, to the
   private repository (`npm run derive -- <data> --practice` writes `derived/practice.jsonl`
   there), since the records hold per-account answers to the items about beings, which are
-  close to outcomes. The full file is generated at the freeze, with the pipeline.
+  close to outcomes. The full file is generated at the freeze, with the pipeline, and published
+  in this repository (decided December 6, 2026).
 - The pre-registration of areas 1 to 3.
 - After areas 1 to 3 are analyzed: area 4's pre-registration, pass D's pilot and full run, and
   area 4's resolver (area 4, above). Its table is frozen with areas 1 to 3.
 
 To settle before the freeze:
 
-- Whether the full derived file is published in this repository. It holds short strings
-  copied from the page (a date as written) and NDERF's tags.
-- Seventy-three parts look like form E but have no named-figures item (now irregular).
-- Which model codes, and whether a second model codes all accounts or a reliability subsample;
-  how disagreements are handled outside area 4. Settled from the pilot's results. Decided so
-  far (November 2026): the main coder is the larger of the two models piloted, at high effort.
-  On fifty practice pages it fixed nearly every difference from the hand coding that the
-  smaller model at low effort left, recorded about twice as many provenance entries, and used
-  about as much of the plan's limits per page (the exact model and the usage are in each run's
-  private manifest and notes). The second model is the smaller one, at high effort: on the
-  same fifty pages it agreed with the main coder on nearly every eligibility field, recorded
-  about two-thirds as much provenance, and used about sixty percent as much of the plan per
-  page. For passes A to C it codes a random tenth of the accounts, to measure agreement; for
-  area 4's pass it codes every account, since a hit counts only when both models find it.
-  Disagreements are measured, not settled (above).
-- The hypotheses, the country groups for the culture analysis, the holdout check's bar, and how
-  many holdout pages are hand-coded. Where to pre-register and what the holdout is for are
-  decided (above).
+- Which models code: see "The coding models," in the pre-registration section above.
 - Living status in the named-figures table is rechecked at the freeze, and names added after it
   are logged in an addendum.
