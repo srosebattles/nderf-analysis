@@ -25,10 +25,10 @@ export function deriveAccount(account: ScrapedAccount, entry: SearchEntry | null
   const quickFacts = account.quick_facts ?? null;
   const posting = derivePosting(account.posted_dates ?? [], account.fetched_at ?? null, quickFacts);
   const parts = account.parts.map((part, index) => {
-    const { questionnaire, lifeThreat, beingItems, provenanceItems, religionField, lengths } = deriveQuestionnaire(part, index, posting.firstPosted);
+    const { questionnaire, lifeThreat, beingItems, provenanceItems, contentItems, religionField, lengths } = deriveQuestionnaire(part, index, posting.firstPosted);
     // Quick facts are the search-app page's own, so they stand in only for its first part.
     const { backgroundDate, gender } = deriveBackground(part, posting.firstPosted, index === 0 ? quickFacts : null);
-    return { index, questionnaire, lifeThreat, beingItems, provenanceItems, jesusKeywordHits: null, backgroundDate, gender, religionField, lengths };
+    return { index, questionnaire, lifeThreat, beingItems, provenanceItems, contentItems, jesusKeywordHits: null, backgroundDate, gender, religionField, lengths };
   });
   const tags = deriveTagClaims(account);
   return DerivedRecord.parse({

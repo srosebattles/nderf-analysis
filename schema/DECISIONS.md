@@ -173,6 +173,35 @@ outside the practice set has been read.
   the text only says happened is still an episode, marked as not describing it; a bare count
   with nothing to tell the experiences apart ("twice more since") is one episode, recurrent
   (pass A pilot, November 2026).
+- **Which episodes qualify, as resolved** (November 22, 2026, after the final practice runs;
+  `resolve-area1.ts`). Each episode falls in one of three sets:
+  - primary (the qualifying experiences): firsthand (the experiencer, alone or with help); an
+    illness or injury, or a threat to life with no injury; no inducer; timing during, in
+    recovery afterward, or unclear (only "unrelated" excludes); and the experience described,
+    fully or partly;
+  - comparison: firsthand and described, with a known inducer (recreational drugs, meditation or
+    practice, sleep or a dream, anesthesia with no complication), whatever the context or
+    timing, since meditation and dreams come with no threat;
+  - excluded, with every reason that applies: not firsthand (a relative, a clinician, someone
+    else), no experience described, someone else's death, no threat, unrelated in time, or
+    unclear. An unclear context or inducer, or an unknown reporter, is unclear and enters
+    neither set: primary takes only experiences with no inducer, comparison only those with a
+    known one.
+
+  Flags, which never exclude: overdose, from the coded flag or from the life-threat item's
+  "Drug or medication overdose" cause, set on the episodes of that part the questionnaire
+  answers describe (none when that's unclear); a hallucination-linked condition, from a flagged
+  type whose stated timing is earlier, concurrent, concurrent but recognized later, or missing
+  (erring toward dropping more in the sensitivity analysis), on the episodes the
+  statement names; a suicide attempt, as coded or from the same item's "Suicide attempt" cause,
+  set like the overdose flag; a psychoactive medication at onset, and recurrence, as coded; and
+  translation, from the language rules. The first qualifying episode, as of which
+  prior religion, the experience date, and area 4's timing are resolved, is the earliest the text
+  places in time: two episodes compare by year when both have one (the episode's own text date,
+  or the background date of a part that holds only it), else by age when both have one; when the
+  order can't be told, the one the page mentions first. Its gap is the first posting year minus
+  its year. On the practice record: fifty-four primary episodes on forty-six of fifty pages (six
+  with more than one), twelve comparison, thirty-one excluded.
 - **The experience date is parsed by rule** from the Background field, which is free text in
   many formats (`derive/dates.ts`), to a year, month, and day with a precision and flags.
   Nothing is guessed: a date with no readable year stays unparsed (about two percent of the
@@ -224,6 +253,24 @@ outside the practice set has been read.
   country keeps its source, so stated, AI-inferred, and presumed US stay separate; stated US
   will be small, since Americans rarely say they're American. Culture is analyzed through
   country-level groupings defined in the pre-registration.
+- **Country and language, as resolved** (November 22, 2026, after the final practice runs;
+  `resolve-area1.ts`). Three refinements of the rule above:
+  - NDERF's AI-inferred country is the last resort overall, used only when neither the person,
+    a tag, nor the quick facts names a country in any role. Read literally, role came first, and
+    the AI country carries no role of its own, so an AI guess would have outranked the person's
+    own stated residence.
+  - A claim that names no particular country (an unnamed regime, a town that can't be mapped) is
+    skipped, and the next claim decides.
+  - When the deciding claims (one role, one best source) name different countries, none is
+    picked: the country is unknown, flagged, and the person isn't presumed American.
+
+  The original language comes from the person's own words, else NDERF's tag, else it is
+  presumed English; a page is translated when either says so, and every episode on it gets the
+  translated flag. When a translation is stated but no language is named, the original language
+  is left empty. A page that was translated, or whose original language isn't English, is never
+  presumed US. On the practice record: five countries from the person's own words, eighteen
+  from tags, seven from the AI country, eighteen presumed US, and two unknown (one conflict, one
+  translated page naming no country).
 - **Ethnicity** isn't asked anywhere by NDERF. Explicit heritage statements are coded in
   area 2; they are selective and can be prompted by the experience itself, so they supplement
   country and language rather than define groups.
@@ -283,6 +330,38 @@ outside the practice set has been read.
   Flagging is by context, not by questionnaire item: the "consistent with your earthly
   beliefs" item is where people most naturally describe what they believed before. This
   matters most for forms A–C, where text is the only source of affiliation.
+- **Resolving religion** (November 22, 2026, after the final practice runs; `resolve-area2.ts`).
+  Prior religion is read as of the first qualifying episode, from the menu of the part that holds
+  it; on a page with none, as of the earliest comparison episode, else the first episode, so
+  comparison-group pages get a prior religion too.
+  - Which statements speak for that time: those timed before or at the experience. Childhood
+    statements count too when that experience happened in childhood; otherwise they, with any
+    upbringing, are the fallback. A statement with no time given decides nothing. Religion now
+    reads statements timed now, and those about the years after the experience only when none
+    is timed now; it has no fallback.
+  - Attendance sets an affiliation only when it names a church or group, so a bare "church"
+    attended a few times leaves religion unknown.
+  - A statement timed like an informative menu answer does one of three things. It
+    adds its tradition, when one person can hold both (Catholic, plus a study circle on an
+    esoteric author: Catholic and New Age). It narrows the menu's answer, when it names a
+    specific version (Protestant made Baptist; Other Christian made a named church); a bare
+    "Christian" never overrides a named church. Or it conflicts, when both can't be true of one
+    person at one time: no religion against a religion; two different churches, Christian or
+    non-Trinitarian (Catholic and Lutheran; Protestant and Jehovah's Witness); or two different
+    kinds of no religion (agnostic and atheist). A conflict is flagged and the menu's answer is
+    used. With no informative menu answer, the same test runs between the statements
+    themselves, and statements in conflict leave religion unknown, flagged.
+  - "Other or several" with no text naming a tradition leaves religion unknown, as "Do not
+    know," "No comment," an untouched "Select," and an unrecognized answer do (the first two
+    keep their own status).
+  - The practice level comes only from the statements about that time that give the resolved
+    tradition, a comment qualifying the menu included, and stays empty when they disagree. The
+    importance item stays its own variable.
+  - A resolution is flagged when a statement offered to explain the experience decided it, and
+    the resolver can run without such statements for the sensitivity analysis.
+
+  On the practice record, prior religion matches the hand resolution on all forty-eight pages
+  where the hand coding settled one, with one conflict flagged.
 
 ## Area 3: encounters
 
@@ -1001,6 +1080,9 @@ were reviewed and approved in November 2026, after trial coding.
   person wrote: the shared-with-others item's Yes or No is recorded by rule and never becomes a
   telling on its own. When the person's words contradict that box, the words win at
   resolution, since the person may have misread the question (pass A pilot, November 2026).
+  As resolved (November 22, 2026; `resolve-area1.ts`): any coded telling other than "this is the
+  first" means the experience was shared before; a coded first telling alone means it wasn't;
+  with no telling coded, the box of the part holding the first qualifying episode stands.
 - **Reception:** others' reactions (dismissed as a hallucination, a dream, imagination, drugs
   or medication, demonic, or other; ridiculed; believed or supported; kept quiet for fear of a
   reaction; shock or disbelief; or other), each with who (a clinician, family, a friend,
@@ -1402,6 +1484,201 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   stores character offsets, and drops it (Conventions, above). Text that isn't the
   experiencer's is given by its opening and closing words.
 
+## Pre-registration, the holdout, and the two models' disagreements
+
+Decided November 22, 2026, before the hypotheses.
+
+- **Where:** OSF Registries, with its template for analyses of existing data, whose section on
+  what the authors already know of the data holds the disclosures (the practice set, the
+  overlap check's matches, and anything else logged as seen before the freeze). The
+  registration is the frozen, dated plan. The write-up, in the project author's voice, is
+  published separately on this repository's GitHub Pages: free to differ in form and to add
+  exploratory work, it links to the registration and says plainly where the analysis departed
+  from the plan, and why. It quotes no account.
+- **The holdout is the coding's accuracy check on pages nobody tuned the prompts on,** run
+  before the full run as a go/no-go check. After the freeze, both models code the holdout, and
+  the project's author hand-codes its main outcomes without seeing any model's codes for those
+  pages: which episodes qualify, prior religion, who was met with any Jesus claims, and the Jesus
+  mentions. Agreement with the main coder is reported as the coding's accuracy. If the main coder
+  falls short of a bar stated in the registration on a main outcome, the prompt is fixed, the
+  change is recorded as a dated amendment before any analysis is run, and a fresh practice round
+  checks the fix. The holdout pages are then coded and analyzed with every other page. The bar,
+  and how many of the two hundred pages are hand-coded, are set with the analysis plan.
+- **The two models' disagreements are measured, not settled.** The main coder's codes are the
+  data. The second model's random tenth gives agreement on the main fields, reported field by
+  field; nothing is adjudicated or recoded from it, nor from the holdout comparison. Settling the
+  tenth by hand would leave it unlike the other nine tenths, would miss errors both models share,
+  and would happen after coded results exist. Area 4 is unchanged: a hit counts only when both
+  models find it.
+- **Three tiers of questions** (November 29, 2026). Primary questions are few and fixed exactly
+  in the registration, at the freeze. Secondary questions are stated predictions, reported whatever the
+  result. Exploratory questions are described with no prediction. Each is labelled in the
+  registration.
+- **The framing.** The study asks whether apologetic arguments built on NDE content, such as
+  Miller's, hold up against base rates in what submitters wrote. It doesn't take up the opposite
+  claim, that findings fitting conditioning show there is no afterlife (revised December 6, 2026,
+  to the author's own caveat). The competing explanations are named before any
+  result is seen (cultural conditioning; Catholic or Orthodox-style realism; Protestant-style
+  realism; divine accommodation; God starting people on a search; non-Christians reluctant to
+  report), with what each predicts, and with what the data can't separate: accommodation
+  predicts the same frequencies as conditioning, and reluctance to report can be named but not
+  measured.
+- **Both versions of conditioning are registered, each with its own prediction for Mary.**
+  Priming (people meet whom they were primed to meet) predicts more Marian figures, named or not,
+  among Catholics and Orthodox than among Protestants and the unaffiliated. Reading a shared core
+  through one's own framework predicts unidentified radiant women who interact with the
+  experiencer at similar rates in every group, with Catholics and Orthodox naming them Mary more
+  often. Telling the two apart needs Mary's first level, so the Marian pass is piloted and run on
+  its flagged accounts before the analysis.
+- **The primary questions:** the rate of Jesus encounters across the dataset against Miller's 18
+  percent; Jesus claims among people with no Christian background against other religions'
+  figures among Christians, within a table crossing prior affiliation with the majority religion
+  of the person's country (the non-Christian, non-Christian-majority cell declared descriptive
+  and underpowered in advance, with "insufficient data" a possible result); and Mary across
+  Catholics and Orthodox, Protestants, and the unaffiliated, counted from explicit
+  identifications alone and again with hedged ones and resemblances. Both are tested in both
+  directions, with the author's expectations stated in the prose (below). In the
+  cross-tradition comparison (December 6, 2026), "another religion's figure" is a named figure
+  the pre-registered table gives no Christian home, so Old Testament figures such as Moses never
+  count. Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New Age stay
+  non-Christian everywhere, but in the comparison of Jesus claims they are reported as a group of
+  their own rather than among people with no Christian background: they follow Jesus, or speak of
+  Christ, so counting them would treat Jesus appearing to his own followers as an appearance
+  outside his tradition.
+- **The author's stated expectations** (November 30, 2026), registered so that no reading of
+  the results can be called an afterthought. Jesus encounters probably track prior religion. If
+  they don't, that would be very significant, since neither version of conditioning explains it
+  easily. If they do, that isn't necessarily a problem for realism: Jesus might make himself
+  known more readily to people who already follow him, or be recognized more readily by them.
+  This reading joins the named explanations. The registration also says plainly that tracking
+  can't decide among conditioning, accommodation, and this reading, since all three predict it,
+  and that "recognized more readily" predicts the same pattern as the framework version of
+  conditioning (beings left unidentified by non-Christians, the same kind named Jesus by
+  Christians), so the data can't separate those two either. Mary encounters are expected to be
+  relatively rare; if conditioning were the whole story, Catholics should report her
+  markedly more often, so her relative absence would point away from it.
+- **The secondary questions** (November 30, 2026), each reported whatever the result:
+  - Creedal doctrine: fewer than 1 percent of people with a qualifying experience report the
+    experience itself conveying, showing, or teaching any of six creedal doctrines (the virgin
+    birth, the resurrection of Jesus, a general resurrection, a final judgment, the Trinity, the
+    divinity of Jesus), checked separately for affirming and for denying or reinterpreting, and
+    holding if the upper end of the 95 percent interval is below 1 percent. Each doctrine is also
+    reported alone, and people's own views before or after are reported with no threshold: the
+    practice set showed them on several pages of fifty, all as views held afterward, and none
+    from an experience.
+  - The dead against the living (revised December 6, 2026): among people known in life who are
+    met as part of the experience (those physically present excluded), the dead are expected to
+    be far more than half, as in earlier work, which the author recalls as over 90 percent among
+    people interviewed in hospital (source still to be identified; Kelly 2001, Death Studies 25,
+    229 to 249, is the closest found so far). A share that high is what a spiritual reality would
+    lead one to expect, but it could also come from people leaving out living people they met,
+    knowing such encounters would be taken for hallucination; the registration names both. High
+    rates of living people would weigh toward hallucination and against realist readings.
+  - Animals: dead against living animals the person knew; every case where the person didn't
+    know the animal had died, listed and read; and the ratio of dead pets to dead people, set
+    beside a UK figure as context only: in Hyland (2026), *PLoS One* 21(1): e0339213, a quota
+    sample of 975 UK adults from online panels (March 2024), 32.6 percent had lost a pet and 81.9
+    percent a person, about two-fifths as many. It counts people bereaved, not deaths, and a UK
+    panel is a loose benchmark for a mostly American corpus.
+  - How and when Jesus is identified, by prior affiliation, expecting non-Christians to skew
+    toward identifying him afterward; people whose religion changed after the experience are
+    flagged.
+  - Mary among Catholics who state a prior devotion to her, against other Catholics, a measure
+    flagged as weak since it's coded only when stated. No country-level Marian group: devotion
+    varies more within countries than between them, so the person's own affiliation carries it
+    (December 6, 2026).
+  - Non-religious historical figures in fewer than 1 percent of accounts, mostly hedged or as
+    resemblances; extraterrestrials, folkloric beings, and mechanical beings as negative
+    controls, rare and no different across affiliations.
+  - Miller's two further claims (above).
+- **Decided before writing the registration** (December 6, 2026):
+  - Country, for the cross table only: a country's figure comes from the person, NDERF's tags,
+    or the search app's quick facts. Pages whose country is presumed US or guessed by NDERF's AI
+    are left out of this table, counted, and added back in a sensitivity analysis: presuming US
+    is weakest for exactly the non-Christians the table is about, and an AI guess made from the
+    account could carry its religion into the country. Every other use of country keeps every
+    page. Countries are sorted by their largest religion, the unaffiliated set aside: Christian
+    or not. On Pew's figures this puts every Western country, the most secular included, on the
+    Christian side and India, China, and Iran on the other, and no country changes side between
+    2010 and 2020; the 2010 figures are used. It differs from a cut at a fifth of the population
+    Christian only for a few countries NDERF rarely tags (Hong Kong, Christian; Nigeria and
+    Lebanon, not).
+  - Regions: Pew's six, or the UN's standard regions if the frozen Pew file doesn't list
+    membership, for description only.
+  - The country table is built at the freeze from Pew Research Center, How the Global Religious
+    Landscape Changed From 2010 to 2020 (June 2025), Appendix B, a public file anyone can check.
+  - The fifty practice pages are left out of the primary and secondary tests, since they shaped
+    the prompts and some expectations, and kept in descriptive totals. Area 4 keeps its own rule.
+  - What a person reports only in a questionnaire answer counts like the narrative: an answer's
+    comment is their own words. The narrative-only figure is shown beside every Jesus result, and
+    questionnaire form is adjusted for, since the named-figures item that arrived in 2011 names
+    Jesus.
+  - The holdout check: the author hand-codes all 200 holdout pages' main outcomes. The full run
+    goes ahead if, for Jesus claims, the main coder finds at least 9 in 10 of the author's and at
+    least 9 in 10 of its own are ones the author accepts; and if it agrees with the author on at
+    least 90 percent of pages for which episodes qualify and for prior religion. Cohen's kappa is
+    reported alongside, not used as the bar.
+  - Every rate gets a 95 percent Wilson interval.
+  - The tested comparisons are logistic regressions of whether each person reports the
+    encounter on their group, adjusted for account length, posting era, questionnaire form, and
+    translation, with the raw rates shown beside them. Rare categories are reported as case
+    listings, and rates of stigmatized content, such as hostile beings, as floors.
+  - No length cutoff: the main results use every account. A second run of the same tests leaves
+    out accounts with under 100 words of narrative and is reported beside them.
+  - A power estimate is drafted for the author to check, from the religion menu's counts and
+    published base rates, never from our own codes. It changes no test; it shows which
+    comparisons can show little, backing the cells declared descriptive.
+- **The exploratory tier** describes, with no prediction, and uses only the first run and the
+  Marian and people passes, which both run before the analysis: the rates of each kind of
+  relationship (parents, grandparents, siblings, children, spouses and partners, other
+  relatives, ancestors never met, children who died before birth or weren't yet born, the dead
+  not known to be dead, friends by type, patients and military comrades among them); which
+  species appear; pets met alongside their owners; animals in children's experiences; tone and
+  the person's own labels; the comparison group of drug, dream, and meditation experiences; and
+  Jesus rates by posting year. Anything needing the appearance, conduct, or hostile-and-distress
+  passes (how beings look, what they do, the kinds of distressing content) goes to a second
+  write-up.
+- **Miller's figures, matched** (November 30, 2026). Miller read 141 consecutive NDERF cases, a
+  fifth of which brought up Jesus; after setting aside drug experiences, dreams and visions,
+  attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
+  self-contradiction, authors selling books), 18 of the remaining 100 claimed to see Jesus,
+  meaning a distinct being recognized by appearance or by knowing, not a light taken for him.
+  - His 18 percent is matched by the share of people with a qualifying experience who report an
+    encounter with a Jesus claim of any certainty. His warning signs aren't exclusions here, so a
+    sensitivity analysis approximates them by dropping pages with a hallucination-linked
+    condition or a public telling in a book. His fifth of all 141 is matched by the same rung over
+    every page, and by the rung for any affirmative mention of Jesus, since "brought up" may be
+    broader than "saw."
+  - The registered prediction is that his figure doesn't replicate: the whole dataset's 95
+    percent interval lies entirely below 18 percent. His own 18 of 100 has a 95 percent Wilson
+    interval of 11.7 to 26.7 percent, so an interval below 11.7 percent is also reported as the
+    stronger reading, a gap his sample size can't explain.
+  - His cases (decided November 30, 2026). The book gives no date or list, but it quotes eight of
+    them as Jesus encounters, by number: 37, 40, 41, 53, 61, 67, 92, and 122. The registration
+    assumes his 141 are NDERF's first 141 cases, and keeps two readings of his numbers: his own
+    count through the cases in posting order, or NDERF's running numbers (four of his eight
+    aren't running numbers in today's index, which may mean his own count or pages withdrawn
+    since). Today's index keeps only about half of the running numbers 1 to 141, and by
+    posting the first 141 run from January 1999 to June 2002. After the freeze, the passages he
+    quotes are looked for in the accounts at those eight positions under each reading; if they're there, the frame is confirmed, and if not, it's dropped and only the
+    dataset-wide test stands. Pages withdrawn or reformatted since shrink the 141, and how many
+    is reported. Our codes are then set beside his as two coders with different definitions,
+    never as a check of either: our rate over the 141 against his fifth, our rate among the
+    qualifying ones against his 18 percent, and, case by case, whether each of his eight carries
+    a Jesus claim in our codes. The earliest pages mostly predate the named-figures item, so the
+    narrative-only rung is reported too.
+  - Stated as support for his argument: an interval that includes 18 percent or lies above it.
+    Two secondary questions test his other claims. Against Kenneth Ring's expectation, as Miller reports
+    it, that a light is simply read as Jesus, Jesus encounters are mostly a distinct being identified
+    during the experience, by recognition, appearance, or knowing, rather than a being of light
+    named afterward (from each claim's timing and means, and whether the same encounter carries a
+    being-of-light claim). And within NDERF, the Jesus rate is set beside the rates of meeting
+    deceased people and of a life review, the latter read by rule from the questionnaire's item
+    on scenes from the past (the derived file's `contentItems.pastScenes`, added December 6, 2026), which also gives a check against published life-review rates.
+  - His five explanations join the framing: his first is realism; his second and third are the
+    two versions of conditioning; his fourth is accommodation; his fifth, deceptive spirits, is
+    named, with the note that it predicts what realism does.
+
 ## Pre-registered tables
 
 Built before the holdout is read and frozen with the codebook. The coder never classifies;
@@ -1563,8 +1840,12 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as
-full JSON records in the private repository) and the snags settled.
+details). Built since: the prompts for passes A to C (pass A 0.5-draft, pass B 0.3-draft, pass C
+0.2-draft), piloted with both coding models on the fifty practice pages and given a final
+practice run; the first-run record that joins them; and the resolvers for areas 1 and 2 (which
+episodes qualify, country, language, and religion; `resolve-area1.ts`, `resolve-area2.ts`).
+Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as full JSON
+records in the private repository) and the snags settled.
 
 Not built yet:
 
@@ -1581,10 +1862,6 @@ Not built yet:
   private repository (`npm run derive -- <data> --practice` writes `derived/practice.jsonl`
   there), since the records hold per-account answers to the items about beings, which are
   close to outcomes. The full file is generated at the freeze, with the pipeline.
-- The passes' prompts, and the pieces that come with them: first-run versions of the
-  schemas, locating quotes, and joining the passes into one record (How the coding runs,
-  above). Pass A first.
-- The resolvers for areas 1 and 2 (country, religion, which episodes qualify).
 - The pre-registration of areas 1 to 3.
 - After areas 1 to 3 are analyzed: area 4's pre-registration, pass D's pilot and full run, and
   area 4's resolver (area 4, above). Its table is frozen with areas 1 to 3.
@@ -1605,7 +1882,9 @@ To settle before the freeze:
   about two-thirds as much provenance, and used about sixty percent as much of the plan per
   page. For passes A to C it codes a random tenth of the accounts, to measure agreement; for
   area 4's pass it codes every account, since a hit counts only when both models find it.
-- What the holdout is used for.
-- The hypotheses, the country groups for the culture analysis, and where to pre-register.
+  Disagreements are measured, not settled (above).
+- The hypotheses, the country groups for the culture analysis, the holdout check's bar, and how
+  many holdout pages are hand-coded. Where to pre-register and what the holdout is for are
+  decided (above).
 - Living status in the named-figures table is rechecked at the freeze, and names added after it
   are logged in an addendum.

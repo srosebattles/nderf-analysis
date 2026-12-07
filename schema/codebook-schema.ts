@@ -353,6 +353,16 @@ export const ProvenanceItemAnswers = obj({
 });
 export type ProvenanceItemAnswers = z.infer<typeof ProvenanceItemAnswers>;
 
+/** Items about what the experience contained, parsed by rule like the others. "Did scenes from
+ *  your past come back to you?" is the Greyson scale's life-review item; it gives NDERF's own
+ *  life-review rate, set beside the Jesus rate and checked against published rates (DECISIONS.md,
+ *  Miller's figures). 'flashed' is "My past flashed before me, out of my control"; 'neither' is
+ *  an older form's option. */
+export const ContentItemAnswers = obj({
+  pastScenes: finding(z.enum(['flashed', 'remembered_many', 'neither', 'no', 'unrecognized'])),
+});
+export type ContentItemAnswers = z.infer<typeof ContentItemAnswers>;
+
 /** Pre-registered keywords for a naive search, the loosest rungs of the Jesus ladder. Narrow:
  *  what King (2024) searched. Broad: adds spellings and titles. Kept separate, never merged,
  *  so analysis can combine them as it likes. */
@@ -398,6 +408,7 @@ export const DerivedPart = obj({
   lifeThreat: finding(LifeThreatAnswer),
   beingItems: BeingItemAnswers,
   provenanceItems: ProvenanceItemAnswers,
+  contentItems: ContentItemAnswers,
   /** One entry per keyword in JESUS_KEYWORDS_BROAD, zeros included. Null until counted: the
    *  counts run only after the codebook is frozen. */
   jesusKeywordHits: z.array(KeywordHits).refine(
@@ -1641,25 +1652,47 @@ export const ResolvedAccount = obj({
   ruleVersion: z.string(),
   /** Role precedence: origin > unspecified > residence. Experience location is recorded but
    *  never used as the person's country. Within a role, the experiencer's own statement > NDERF
-   *  tag > search-app quick facts > NDERF's AI-inferred country. With no country from any of
-   *  these: presumed US, unless the account was translated from another language (unknown). */
+   *  tag > search-app quick facts. NDERF's AI-inferred country only when none of those names a
+   *  country, in any role. A claim naming no particular country is skipped; deciding claims that
+   *  disagree leave it unknown, flagged. With no country from any of these: presumed US, unless
+   *  the account was translated or its original language isn't English (unknown). Computed in
+   *  resolve-area1.ts. */
   country: obj({
     code: CountryCode.nullable(),
     role: z.enum(['origin', 'residence', 'unspecified']).nullable(),
     /** Keeps a US the person or NDERF's tag states apart from an AI-inferred or presumed one. */
     source: z.enum(['self_report', 'nderf_tag', 'nderf_quick_facts', 'nderf_country_ai', 'presumed_us', 'unknown']),
+    /** The deciding claims (one role, one best source) named different countries, so none is
+     *  picked: the country is unknown (DECISIONS.md, area 1). */
+    conflict: z.boolean(),
   })
     .refine((c) => (c.source === 'unknown') === (c.code === null), {
       message: "country code is null exactly when source is 'unknown'",
     })
     .refine((c) => c.source !== 'presumed_us' || (c.code === 'US' && c.role === null), {
       message: "presumed_us means code 'US' and no role",
+    })
+    .refine((c) => !c.conflict || (c.source === 'unknown' && c.role !== null), {
+      message: 'a conflict leaves the country unknown, at the role whose claims disagreed',
     }),
   countryGroups: z.array(z.string()), // ids of CountryGroup definitions it falls in
   language: obj({
-    original: LanguageCode,
+    /** Null when a translation is stated but no original language is named. */
+    original: LanguageCode.nullable(),
     basis: z.enum(['stated', 'presumed_english']),
     translated: z.boolean().nullable(),
+  }).refine((l) => l.basis === 'stated' || (l.original === 'en' && l.translated === false), {
+    message: "presumed_english means original 'en', not translated",
+  }),
+  /** Whether the person had told the experience before this telling. The person's own words
+   *  decide whenever a telling is coded (a first telling alone is no; any other kind is yes);
+   *  otherwise the questionnaire's box, from the part holding the first qualifying episode
+   *  (DECISIONS.md, area 3, Provenance). */
+  sharedBeforeTelling: obj({
+    value: z.enum(['yes', 'no', 'uncertain', 'unrecognized', 'not_stated', 'not_asked']),
+    source: z.enum(['words', 'box']).nullable(),
+  }).refine((v) => (v.source === 'words' ? v.value === 'yes' || v.value === 'no' : v.source === 'box' ? ['yes', 'no', 'uncertain', 'unrecognized'].includes(v.value) : ['not_stated', 'not_asked'].includes(v.value)), {
+    message: "the person's words give yes or no; the box gives its answer; with neither, not stated or not asked",
   }),
   /** Person level: a being counts if it appears in ANY qualifying episode. Experiences that
    *  don't qualify are recorded but never counted. */
@@ -1704,9 +1737,12 @@ export type ResolvedAffiliation = z.infer<typeof ResolvedAffiliation>;
  *    and upbringing fill in (basis says so). Status do_not_know / no_comment only when nothing does.
  *  - "Other Christian" is informative (christian_unspecified) and outranks upbringing; free
  *    text about the same time can make it more specific.
- *  - An affiliation or attendance stated for the same time as the menu answer is added to it,
- *    not a conflict (Catholic + attending Edgar Cayce meetings).
- *  Now: menu > 'now' statements, same rules. */
+ *  - A statement for the same time as the menu answer adds a tradition one person can hold
+ *    alongside it (Catholic + attending Edgar Cayce meetings), narrows it (Protestant made
+ *    Baptist), or conflicts with it: no religion against a religion, two different churches,
+ *    or two different kinds of no religion. A conflict is flagged and the menu wins.
+ *  Now: menu > 'now' statements > statements about after the experience, same rules.
+ *  Computed in resolve-area2.ts (DECISIONS.md, area 2, "Resolving religion"). */
 export const ResolvedReligion = obj({
   accountId: z.string().min(1),
   ruleVersion: z.string(),
@@ -1717,8 +1753,11 @@ export const ResolvedReligion = obj({
 export type ResolvedReligion = z.infer<typeof ResolvedReligion>;
 
 /** primary: firsthand, context illness_or_injury or threat_without_injury, inducer 'none',
- *  not unrelated in time, and an experience described. comparison: the same, but with a known
- *  inducer. excluded: everything else (no threat, someone else's death, not firsthand, …). */
+ *  not unrelated in time, and an experience described (fully or partly). comparison: firsthand
+ *  and described, with a known inducer, whatever the context or timing (meditation and dreams
+ *  have no threat). excluded: everything else, with every reason that applies; an unclear
+ *  context or inducer, or an unknown reporter, is 'unclear' and enters neither set.
+ *  Computed in resolve-area1.ts (DECISIONS.md, area 1). */
 export const ResolvedEpisode = obj({
   episodeId: z.string(),
   ruleVersion: z.string(),

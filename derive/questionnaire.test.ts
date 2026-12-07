@@ -23,13 +23,14 @@ const Q = {
   religionPrior: 'What was your religion prior to your experience?',
   religionNow: 'What is your religion now?',
   practices: 'Have your religious practices changed since your experience?',
+  pastScenes: 'Did scenes from your past come back to you?',
   importance: 'What importance did you place on your religious/spiritual life prior to your experience?',
   god: 'Did you believe in the existence of God prior to your experience?',
   afterlife: 'Did you believe in an afterlife prior to your experience?',
 };
 const qa = (question: string, response: string): ScrapedQA => ({ section: null, question, response, answer: null, comment: null });
 const part = (items: ScrapedQA[], narrative = 'Seven invented words make up this narrative.'): ScrapedPart => ({ heading: null, narrative, background: {}, qa: items });
-const Shape = DerivedPart.pick({ questionnaire: true, lifeThreat: true, beingItems: true, provenanceItems: true, religionField: true, lengths: true });
+const Shape = DerivedPart.pick({ questionnaire: true, lifeThreat: true, beingItems: true, provenanceItems: true, contentItems: true, religionField: true, lengths: true });
 const derive = (items: ScrapedQA[]) => {
   const d = deriveQuestionnaire(part(items), 0);
   const parsed = Shape.safeParse(d);
@@ -248,4 +249,13 @@ test('lengths count the narrative and the free text the scraper split off', () =
     'Four words of narrative.',
   );
   assert.deepEqual(lengthsOf(p), { narrativeWords: 4, questionnaireFreeTextWords: 5, totalWords: 9 });
+});
+
+test("the life-review item: its options, the older wording, and a form that lacks it", () => {
+  assert.equal(valueOf(derive([qa(Q.pastScenes, 'My past flashed before me, out of my control Lanterns everywhere, mostly.')]).contentItems.pastScenes), 'flashed');
+  assert.equal(valueOf(derive([qa(Q.pastScenes, 'Past flashed before me, out of my control')]).contentItems.pastScenes), 'flashed');
+  assert.equal(valueOf(derive([qa('Did scenes from your past come back?', 'I remembered many past events')]).contentItems.pastScenes), 'remembered_many');
+  assert.equal(valueOf(derive([qa(Q.pastScenes, 'No')]).contentItems.pastScenes), 'no');
+  assert.equal(valueOf(derive([qa(Q.pastScenes, 'Sort of, a lantern flickered')]).contentItems.pastScenes), 'unrecognized');
+  assert.equal(valueOf(derive(FORM_B).contentItems.pastScenes), 'not_asked');
 });
