@@ -157,7 +157,7 @@ The cell declared descriptive, non-Christians living where Christianity isn't th
 
 About 463 qualifying Catholics and 324 Protestants answer the menu (1,120 and 804 projected). No Mary rate is published for NDERF, so Protestants' rate is assumed at 0.2, 0.5, or 1 percent, with the true odds ratio 1, 2, or 4.
 
-**Is Mary rare?** Among all 4,028 qualifying people, the chance the interval's upper end is below 1 percent: over 99% if the true rate is 0.3%; 76% if the true rate is 0.6%; 20% if the true rate is 0.8%.
+**Do fewer than 1 percent report meeting the Virgin Mary?** Among all 4,028 qualifying people, the chance the interval's upper end is below 1 percent: over 99% if the true rate is 0.3%; 76% if the true rate is 0.6%; 20% if the true rate is 0.8%.
 
 **Catholics against Protestants** (the test: the interval entirely above 2, or entirely below 2):
 

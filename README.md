@@ -1,10 +1,14 @@
 # nderf-analysis
 
-A pre-registered content analysis of roughly 5,900 near-death-experience (NDE) reports archived
-by [NDERF](https://www.nderf.org) between 1998 and 2026. Each account becomes data in three
-layers: rules that read what can be read mechanically, a large language model (LLM) that codes
-what needs judgment against a fixed codebook, and pre-registered rules that combine the two into
-the variables the analysis uses.
+A pre-registered content analysis of who people say they met in roughly 5,900
+near-death-experience (NDE) reports archived by [NDERF](https://www.nderf.org) between 1998 and
+2026. It has two aims: to test a few stated questions about Jesus, and about the Virgin Mary, and
+to describe, with no predictions, everyone else people report meeting, sorted into categories such
+as family, friends, angels, figures from other religions, beings of light, and animals.
+
+Each account becomes data in three layers: rules that read what can be read mechanically, a large
+language model (LLM) that codes what needs judgment against a fixed codebook, and pre-registered
+rules that combine the two into the variables the analysis uses.
 
 This repository holds the codebook, the rules, the coding pipeline, the pre-registered tables,
 the samples, and the pre-registration materials. It holds no account text: the accounts are
@@ -50,11 +54,19 @@ traditions. The three primary questions:
 1. Does the 18 percent hold across the whole archive?
 2. In countries whose largest religion is Christianity, do people who weren't Christian before
    the experience report Jesus more readily than Christians report other traditions' figures?
-3. Is Mary rare, and do Catholics report her more often than Protestants?
+3. Do fewer than 1 percent of people report meeting the Virgin Mary, and do Catholics report her
+   more often than Protestants?
 
 Each has one confirmatory measure and a stated threshold for how its result is read. Secondary
-questions are stated predictions; exploratory ones are described with no prediction. Area 4,
-whether distinctive details from widely read NDE books turn up in later accounts, is a
+questions are stated predictions.
+
+The other aim is descriptive. Every being a person reports meeting, identified or not, is filed
+under one or more of 28 categories, and the exploratory questions describe what turns up, with no
+prediction: which relatives people meet (parents, grandparents, children who died before birth,
+ancestors they never met), which kinds of friends, which animals, and pets met alongside their
+owners.
+
+Area 4, whether distinctive details from widely read NDE books turn up in later accounts, is a
 follow-on study with its own pre-registration. All of it is defined in
 [DECISIONS.md, "Pre-registration, the holdout, and the two models' disagreements"](schema/DECISIONS.md#pre-registration-the-holdout-and-the-two-models-disagreements).
 
