@@ -1687,7 +1687,12 @@ Decided November 22, 2026, before the hypotheses.
     named afterward (from each claim's timing and means, and whether the same encounter carries a
     being-of-light claim). And within NDERF, the Jesus rate is set beside the rates of meeting
     deceased people and of a life review, the latter read by rule from the questionnaire's item
-    on scenes from the past (the derived file's `contentItems.pastScenes`, added December 6, 2026), which also gives a check against published life-review rates.
+    on scenes from the past (the derived file's `contentItems.pastScenes`, added December 6,
+    2026), which also gives a check against published life-review rates. Miller doesn't say how
+    he counted life reviews. The questionnaire item likely overstates them: King (2022) found
+    that about a third of NDERF submitters who chose its strongest option described no life
+    review in their narrative. Since the Jesus rate comes from coded text, the comparison tilts
+    against Miller's claim, and the registration says so.
   - His five explanations join the framing: his first is realism; his second and third are the
     two versions of conditioning; his fourth is accommodation; his fifth, deceptive spirits, is
     named, with the note that it predicts what realism does.
