@@ -57,8 +57,26 @@ traditions. The three primary questions:
 3. Do fewer than 1% of people report meeting the Virgin Mary, and do Catholics report her
    more often than Protestants?
 
-Each has one confirmatory measure and a stated threshold for how its result is read. Secondary
-questions are stated predictions.
+Each has one confirmatory measure and a stated threshold for how its result is read. The
+secondary questions are stated predictions, each reported whatever the result:
+
+- **Doctrine taught in the experience.** Fewer than 1% of people say the experience itself
+  conveyed, showed, or taught any of six creedal doctrines (the virgin birth, the resurrection of
+  Jesus, a general resurrection, a final judgment, the Trinity, the divinity of Jesus), counted
+  once for affirming them and once for denying or reinterpreting them. People's own views,
+  before or after, are reported with no threshold.
+- **The dead against the living.** People who meet someone they knew in life meet the dead about
+  three times as often as the living, as in Kelly's (2001) counts.
+- **Animals.** Dead against living animals the person knew, and dead pets against dead people.
+- **How Jesus is identified.** Non-Christians identify him afterward more often than Christians do.
+- **Mary and prior devotion.** Catholics who say they were devoted to Mary before the experience,
+  against other Catholics.
+- **Rare beings.** Non-religious historical figures, folkloric beings, and mechanical beings are
+  each rare (under 1%); the last two, with extraterrestrials, are controls that shouldn't differ
+  by religion.
+- **Miller's two other claims.** Jesus is mostly met as a distinct being identified during the
+  experience, not a light given his name afterward; and the Jesus rate is set beside the rates of
+  meeting the dead and of a life review.
 
 The other aim is descriptive. Every being a person reports meeting, identified or not, is filed
 under one or more of 28 categories, and the exploratory questions describe what turns up, with no
