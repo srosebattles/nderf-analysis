@@ -1549,11 +1549,10 @@ Decided November 22, 2026, before the hypotheses.
   its flagged accounts before the analysis.
 - **The primary questions:** the rate of Jesus encounters across the dataset against Miller's 18
   percent; Jesus claims among people with no Christian background against other religions'
-  figures among Christians, within a table crossing prior affiliation with the majority religion
-  of the person's country (the non-Christian, non-Christian-majority cell declared descriptive
-  and underpowered in advance, with "insufficient data" a possible result); and Mary across
-  Catholics and Orthodox, Protestants, and the unaffiliated, counted from explicit
-  identifications alone and again with hedged ones and resemblances. Both are tested in both
+  figures among Christians, within a table crossing prior affiliation with the largest religion
+  of the person's country, the unaffiliated set aside (the non-Christian person in a
+  non-Christian country cell declared descriptive and underpowered in advance, with
+  "insufficient data" a possible result); and Mary (question 3, below). Both are tested in both
   directions, with the author's expectations stated in the prose (below). In the
   cross-tradition comparison (December 6, 2026), "another religion's figure" is a named figure
   the pre-registered table gives no Christian home, so Old Testament figures such as Moses never
@@ -1562,6 +1561,24 @@ Decided November 22, 2026, before the hypotheses.
   their own rather than among people with no Christian background: they follow Jesus, or speak of
   Christ, so counting them would treat Jesus appearing to his own followers as an appearance
   outside his tradition.
+  - Question 3 (Mary): the share of people with an explicit, asserted Mary claim, Catholics
+    against Protestants, with the Orthodox, the unaffiliated, and Christians who name no
+    church reported beside them. The Orthodox are left out of the test whatever their
+    number: NDERF's religion menu has no Orthodox option (they would answer "Other
+    Christian"), so they can be identified only when they name their church in a comment or
+    in the account, their number can't be known before coding, and it is expected to be
+    small. Since their devotion to Mary is as strong as Catholics', each Orthodox Mary claim
+    is listed individually. Mary is relatively rare if the share among everyone with a
+    qualifying experience has a 95 percent interval whose upper end is below 1 percent.
+    Catholics report her markedly more often if the odds ratio's 95 percent interval
+    (Catholics against Protestants) lies entirely above 2, and not markedly more often if it
+    lies entirely below 2; otherwise the result is inconclusive. The framework version of
+    conditioning predicts that unidentified women who interact with the experiencer (Mary's
+    first level, broad definition) appear at similar rates among Catholics and Protestants.
+    Similar means the 90 percent interval of that odds ratio lies within 0.5 to 2 (an
+    equivalence test at the 5 percent level). The priming prediction assumes Catholics are
+    primed to expect Mary at death; the secondary comparison of Catholics who state a prior
+    devotion to her with other Catholics is the only check of that assumption.
 - **The author's stated expectations** (November 30, 2026), registered so that no reading of
   the results can be called an afterthought. Jesus encounters probably track prior religion. If
   they don't, that would be very significant, since neither version of conditioning explains it
