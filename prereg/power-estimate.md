@@ -40,7 +40,7 @@ Question 1 is well powered at any plausible rate. Whether the stronger reading (
 
 ## Question 2: figures crossing traditions
 
-No rate is published for Jesus among non-Christians, or for Christians meeting another tradition's figure, so both are assumed: 2, 5, or 10 percent for the first, and 0.2, 0.5, or 1 percent for the second. The test supports Miller's premise when the odds ratio's 95 percent interval lies above 1. Two things change the group sizes a great deal. One is whether "non-Christians" includes the unaffiliated; the registration doesn't yet say. The other is that the cross table leaves out pages where the US is presumed. The middle scenario (5 percent against 0.5 percent):
+No rate is published for Jesus among non-Christians, or for Christians meeting another tradition's figure, so both are assumed: 2, 5, or 10 percent for the first, and 0.2, 0.5, or 1 percent for the second. The test supports Miller's premise when the odds ratio's 95 percent interval lies above 1. Two things change the group sizes a great deal. One is whether "non-Christians" includes the unaffiliated. After this estimate was first drafted, the author decided it does (December 7, 2026), with other religions alone and the unaffiliated alone each reported beside it. The other is that the cross table leaves out pages where the US is presumed. The middle scenario (5 percent against 0.5 percent):
 
 | Non-Christians | Pages | Non-Christians | Christians | Expected Jesus claims | Expected other-tradition claims | Chance the interval lies above 1 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -210,7 +210,7 @@ About 463 qualifying Catholics and 324 Protestants answer the menu (1,120 and 80
 
 - Question 1, the creedal doctrines, the negative controls, and the dead against the living are well powered at any plausible rate.
 
-- Question 2 depends on two choices more than on the rates: whether the unaffiliated count as non-Christians, and whether pages where the US is presumed are in the cross table. With other religions only and tagged countries only, the comparison has almost no power.
+- Question 2 depends on two choices more than on the rates: whether the unaffiliated count as non-Christians, and whether pages where the US is presumed are in the cross table. With other religions only and tagged countries only, the comparison has almost no power; with the unaffiliated included, as decided, it has reasonable power even before the coded religion fills in the older forms.
 
 - In question 3, Mary's rarity can be shown, but the Catholic-against-Protestant test is likely to be inconclusive unless Mary is far more common than expected, since the expected number of claims is in single digits. The equivalence test for unidentified women needs that rate to be several percent.
 

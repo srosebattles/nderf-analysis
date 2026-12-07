@@ -1569,8 +1569,8 @@ Decided November 22, 2026, before the hypotheses.
   often. Telling the two apart needs Mary's first level, so the Marian pass is piloted and run on
   its flagged accounts before the analysis.
 - **The primary questions:** the rate of Jesus encounters across the dataset against Miller's 18
-  percent; Jesus claims among people with no Christian background against other religions'
-  figures among Christians, within a table crossing prior affiliation with the largest religion
+  percent; Jesus claims among people who weren't Christian before the experience, the
+  unaffiliated included, against other religions' figures among Christians, within a table crossing prior affiliation with the largest religion
   of the person's country, the unaffiliated set aside (the non-Christian person in a
   non-Christian country cell declared descriptive and underpowered in advance, with
   "insufficient data" a possible result); and Mary (question 3, below). Both are tested in both
@@ -1579,7 +1579,7 @@ Decided November 22, 2026, before the hypotheses.
   the pre-registered table gives no Christian home, so Old Testament figures such as Moses never
   count. Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New Age stay
   non-Christian everywhere, but in the comparison of Jesus claims they are reported as a group of
-  their own rather than among people with no Christian background: they follow Jesus, or speak of
+  their own rather than among the non-Christians: they follow Jesus, or speak of
   Christ, so counting them would treat Jesus appearing to his own followers as an appearance
   outside his tradition.
 - **What each primary question tests, and how its result is read** (December 6, 2026). Each
@@ -1593,9 +1593,14 @@ Decided November 22, 2026, before the hypotheses.
   - Question 2 (figures crossing traditions): among people whose country's largest religion
     is Christianity (country from the person, NDERF's tags, or the search app's quick
     facts), the share of non-Christians with a Jesus claim, against the share of Christians
-    with a claim naming a figure the named-figures table gives no Christian home. Latter-day
-    Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New Age are reported
-    separately and are in neither share. Miller's premise, that Jesus crosses traditions more
+    with a claim naming a figure the named-figures table gives no Christian home.
+    Non-Christians are people who weren't Christian before the experience: other religions and
+    the unaffiliated together, since many unaffiliated people were raised Christian and "no
+    Christian background" would be the wrong phrase for them. Other religions alone and the
+    unaffiliated alone are each reported beside it as robustness checks (decided December 7,
+    2026, after the power estimate showed that other religions alone would leave the comparison
+    little power). Latter-day Saints, Jehovah's Witnesses, other non-Trinitarian groups, and New
+    Age are reported separately and are in neither share. Miller's premise, that Jesus crosses traditions more
     readily than other traditions' figures do, is supported if the odds ratio's 95 percent
     interval lies above 1, and counts against it if the interval lies below 1; an interval
     that includes 1 shows no difference either way. In countries where Christianity is the
