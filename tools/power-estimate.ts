@@ -205,7 +205,7 @@ const womenRows = [0.01, 0.03, 0.05].flatMap((base) =>
 say(
   '## Question 3: Mary',
   `About ${int(cath[0])} qualifying Catholics and ${int(prot[0])} Protestants answer the menu (${int(cath[1])} and ${int(prot[1])} projected). No Mary rate is published for NDERF, so Protestants' rate is assumed at 0.2, 0.5, or 1 percent, with the true odds ratio 1, 2, or 4.`,
-  `**Is Mary rare?** Among all ${int(q1N[0])} qualifying people, the chance the interval's upper end is below 1 percent: ${[0.003, 0.006, 0.008].map((p) => `${chance(probWilson(q1N[0], p, (_, h) => h < 0.01))} if the true rate is ${pct(p, 1)}`).join('; ')}.`,
+  `**Do fewer than 1% report meeting the Virgin Mary?** Among all ${int(q1N[0])} qualifying people, the chance the interval's upper end is below 1 percent: ${[0.003, 0.006, 0.008].map((p) => `${chance(probWilson(q1N[0], p, (_, h) => h < 0.01))} if the true rate is ${pct(p, 1)}`).join('; ')}.`,
   '**Catholics against Protestants** (the test: the interval entirely above 2, or entirely below 2):',
   table(['Pages', 'Protestants\' rate', 'True odds ratio', 'Expected Catholic claims', 'Expected Protestant claims', 'Entirely above 2', 'Entirely below 2', 'Inconclusive'], maryRows),
   '**Unidentified women who interact with the experiencer, Catholics against Protestants** (the equivalence test: the 90 percent interval within 0.5 to 2, when the true odds ratio is 1; base rates assumed):',

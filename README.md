@@ -47,14 +47,14 @@ Terms used throughout are defined in the [glossary](#glossary).
 
 ## The questions
 
-The project began with J. Steve Miller's book (2023), which reports that about 18 percent of the
-NDERF experiencers he read saw Jesus, and argues that Jesus appears to people across religious
+The project began with J. Steve Miller's book (2023), which reports that about 18% of the NDERF
+experiencers he read saw Jesus, and argues that Jesus appears to people across religious
 traditions. The three primary questions:
 
-1. Does the 18 percent hold across the whole archive?
+1. Does the 18% hold across the whole archive?
 2. In countries whose largest religion is Christianity, do people who weren't Christian before
    the experience report Jesus more readily than Christians report other traditions' figures?
-3. Do fewer than 1 percent of people report meeting the Virgin Mary, and do Catholics report her
+3. Do fewer than 1% of people report meeting the Virgin Mary, and do Catholics report her
    more often than Protestants?
 
 Each has one confirmatory measure and a stated threshold for how its result is read. Secondary
