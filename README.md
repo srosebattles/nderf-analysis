@@ -1,12 +1,12 @@
 # Who do people report encountering in near-death experiences?
 
-This study examines accounts in the English-language archive of the Near Death Experience Research
-Foundation (NDERF). It asks who people say they met, what relationship they had to them, and how
-they came to identify them. A grandparent recognized on sight, a stranger later understood to be a
+This study examines accounts in the English-language archive of the
+[Near Death Experience Research Foundation (NDERF)](https://www.nderf.org). It asks who people say
+they met, what relationship they had to them, and how they came to identify them. A grandparent recognized on sight, a stranger later understood to be a
 religious figure, and a voice whose speaker remains unknown all belong in that inquiry.
 
-**Status.** The study is in the pilot stage. The sampling frame covers 5,902 account pages. The
-first three coding passes are implemented. The next steps are to freeze the codebook, register the
+**Status.** The study is in the pilot stage. There are no archive-wide results yet.
+The sampling frame covers 5,902 account pages. The first three coding passes are implemented. The next steps are to freeze the codebook, register the
 plan on the Open Science Framework, and check the coding on a blind sample before the full run.
 [Draft study plan](schema/DECISIONS.md#pre-registration-the-holdout-and-the-two-models-disagreements)
 · [Draft power estimate](prereg/power-estimate.md)
@@ -22,16 +22,17 @@ alongside their owners.
 Two of the study’s questions grew out of J. Steve Miller’s *Is Christianity Compatible with
 Deathbed and Near-Death Experiences?* (2023). Miller, a philosopher who has taught at Kennesaw
 State University, argues that the frequency with which people report meeting Jesus, including
-people from other religious backgrounds, matters for Christian apologetics. The study plan traces
-its 18% benchmark to a smaller NDERF sample. In the plan’s reconstruction, Miller reviewed 141
-consecutive accounts, retained 100 after exclusions, and counted 18 people who reported seeing Jesus.
+people from other religious backgrounds, matters for Christian apologetics. Miller reviewed 141 consecutive
+NDERF accounts. Of the 100 he retained after exclusions, 18 people reported seeing Jesus. The
+study plan describes how to check which archive pages correspond to his original sample.
 [Miller’s account of his argument](https://www.epsociety.org/wp-content/uploads/2024/11/Miller_Near-Death-Experiences-for-Philosophers-and-Apologists-2024-EPS-Paper-101624.pdf#page=10)
 · [How the study matches Miller’s figures](schema/DECISIONS.md#pre-registration-the-holdout-and-the-two-models-disagreements)
 
 The draft plan specifies three primary tests.
 
-- Under this study’s eligibility rules, what share of people report encountering someone they
-  identify as Jesus, and how does that share compare with Miller’s 18%?
+- How does the share of people who report a Jesus encounter compare with Miller’s 18%? Among people
+  with a qualifying experience, the primary measure counts anyone who identifies a being as Jesus,
+  tentatively suggests it was Jesus, or describes the being as resembling Jesus.
 - In countries where Christianity is the largest religion, how often do people who were
   non-Christian before the experience report meeting Jesus, and how often do Christians report
   meeting a named figure from outside their tradition? The study accounts for figures shared across
@@ -90,7 +91,7 @@ analysis code and the definitions it applies to those records.
 ## Design decisions and tradeoffs
 
 Sarah Rose Battles designed the study and used Claude Code to develop the codebook and implement
-the pipeline. Three choices shape what can be learned from a coding run.
+the pipeline. Three choices shape what a coding run can show.
 
 **How much to ask in the first reading.** Recording who was present requires reading every account.
 Recording a pet’s relationship to its owner requires a closer reading of accounts involving animals.
@@ -118,13 +119,29 @@ change during a long run, so the log records which version handled each account.
 
 ## Checking the coding
 
-The study sets aside 50 practice pages for developing the codebook and prompts. The plan excludes
+The study sets aside fifty practice pages for developing the codebook and prompts. The plan excludes
 those pages from primary and secondary tests and retains them in descriptive totals. To check
 whether the model interprets the accounts as intended, Sarah Rose Battles will independently code
 the main outcomes on 200 reserved pages before seeing the models’ answers. Another 100 pages are
 reserved for a fresh check if the first one falls short. A second model will code a random tenth of
-the corpus to measure agreement. [Sample design](samples/README.md) ·
+the corpus to measure agreement between models. The blind comparison with the author’s judgments
+provides the check on coding accuracy. Two models can agree even when both misread a passage.
+[Sample design](samples/README.md) ·
 [Validation plan](schema/DECISIONS.md#pre-registration-the-holdout-and-the-two-models-disagreements)
+
+## Limits of the evidence
+
+The rates describe what contributors report in NDERF’s English-language archive. People choose
+whether to submit an account. The study codes the version NDERF publishes, including editorial
+changes and, for translated accounts, the translator’s choice of words. A phrase that signals
+uncertainty about a figure’s identity may have read differently in the original submission.
+
+Comparisons by religious background and country depend on which information the page supplies.
+Older forms ask about religion in different ways, and some omit the question. Many accounts give
+no country. For the primary cross-tradition comparison, the plan uses country information from
+the contributor, NDERF’s tags, or the search site’s structured fields. It examines the effect of
+including presumed or AI-inferred countries in a separate analysis.
+[Study decisions](schema/DECISIONS.md#pre-registration-the-holdout-and-the-two-models-disagreements)
 
 ## Run the checks
 
@@ -145,10 +162,13 @@ private data. The coder-input function and its test show exactly which fields a 
 
 ## What is public, and why
 
-The codebook, coding prompts, reference tables, and sample IDs are public. The archive pages and
-raw model responses stay private because they contain the authors’ account text. The publication
-plan calls for releasing derived and coded records. Evidence locations let someone with access to
-the source trace a code back to the passage behind it. The project uses `npm run check:overlap` to
+The codebook, coding prompts, reference tables, and sample IDs are public. The private repository
+(`nderf-raw-data`) holds the archive pages and raw model responses, which contain the experiencers’
+own words. The first-run records also stay private because they include descriptive labels for
+individual accounts. The planned public release includes derived records and coded data with those
+labels removed. Each coded field may copy at most six words from an account. The coding rules omit
+the personal names of people the experiencer knew in ordinary life. Evidence locations let someone
+with source access trace a code to its supporting passage. The project uses `npm run check:overlap` to
 look for phrases shared with the private accounts before committing public material.
 [Project tools](tools/README.md)
 
@@ -157,6 +177,7 @@ look for phrases shared with the private accounts before committing public mater
 Please cite Sarah Rose Battles when using the study materials. Software, tests, fixtures, and build
 configuration use the MIT license. Project-authored documentation, prompts, reference tables
 (including tables written in TypeScript), sample ID lists, and future data releases and results use
-CC BY 4.0. NDERF’s accounts, identifiers and editorial material, and the underlying Pew and UN data
-retain their own terms. [Citation details](CITATION.cff) · [MIT](LICENSE) ·
+CC BY 4.0. NDERF’s accounts (including short quotations in the coded data), identifiers and
+editorial material, and the underlying Pew and UN data retain their own terms.
+[Citation details](CITATION.cff) · [MIT](LICENSE) ·
 [CC BY 4.0](LICENSE-DATA)
