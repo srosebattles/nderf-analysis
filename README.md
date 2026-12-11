@@ -19,11 +19,19 @@ encounters with ancestors the experiencer never knew and children who died befor
 which animals people report meeting, whether they knew the animal, and whether pets appear
 alongside their owners.
 
+Two of the study’s questions grew out of J. Steve Miller’s *Is Christianity Compatible with
+Deathbed and Near-Death Experiences?* (2023). Miller, a philosopher who has taught at Kennesaw
+State University, argues that the frequency with which people report meeting Jesus, including
+people from other religious backgrounds, matters for Christian apologetics. The study plan traces
+its 18% benchmark to a smaller NDERF sample. In the plan’s reconstruction, Miller reviewed 141
+consecutive accounts, retained 100 after exclusions, and counted 18 people who reported seeing Jesus.
+[Miller’s account of his argument](https://www.epsociety.org/wp-content/uploads/2024/11/Miller_Near-Death-Experiences-for-Philosophers-and-Apologists-2024-EPS-Paper-101624.pdf#page=10)
+· [How the study matches Miller’s figures](schema/DECISIONS.md#pre-registration-the-holdout-and-the-two-models-disagreements)
+
 The draft plan specifies three primary tests.
 
-- Among people with a qualifying experience, how often does someone identify a being they
-  encountered as Jesus? The draft plan uses 18% as its benchmark in testing J. Steve Miller’s
-  estimate.
+- Under this study’s eligibility rules, what share of people report encountering someone they
+  identify as Jesus, and how does that share compare with Miller’s 18%?
 - In countries where Christianity is the largest religion, how often do people who were
   non-Christian before the experience report meeting Jesus, and how often do Christians report
   meeting a named figure from outside their tradition? The study accounts for figures shared across
@@ -79,10 +87,36 @@ analysis code and the definitions it applies to those records.
    definition. Keeping the source of a claim makes it possible to compare identifications in the
    free narrative with those elicited by a questionnaire item. [Analysis rules](resolve/README.md)
 
-A coding run records the model, the prompt and schema fingerprints, and the earlier runs it draws
-on. If a run stops partway through, the runner checks those settings before resuming. That keeps a
-prompt change halfway through a batch from silently producing two sets of answers under the same
-run ID. [Run implementation](pipeline/run-pass.ts)
+## Design decisions and tradeoffs
+
+Sarah Rose Battles designed the study and used Claude Code to develop the codebook and implement
+the pipeline. Three choices shape what can be learned from a coding run.
+
+**How much to ask in the first reading.** Recording who was present requires reading every account.
+Recording a pet’s relationship to its owner requires a closer reading of accounts involving animals.
+The first run therefore identifies encounters across the archive. Later passes will return to selected accounts
+for details such as an animal’s role or a relative’s apparent age. This reduces the number of
+judgments that have to be piloted and validated together. A missed encounter has a cost. If a
+later detail pass uncovers another being, the plan calls for logging the omission and keeping
+the original count. [Fields deferred to later passes](schema/passes.ts) ·
+[First-run decisions](schema/DECISIONS.md#what-the-first-run-codes-and-what-waits)
+
+**How to compare two coders.** One page can describe several episodes. If two models divide
+the page differently, they can agree about whom the person met and still attach the encounter
+to different episodes. For the encounter comparison, both receive the main coder’s episode list.
+This makes their judgments about identity comparable, at the cost of making them depend on
+a shared reading of the page. The second model also identifies episodes independently in its own
+first pass, so disagreement about the episode boundaries can be measured separately.
+[Encounter pass](pipeline/pass-b.ts) · [Coding decisions](schema/DECISIONS.md#how-the-coding-runs)
+
+**How to resume an interrupted run.** Coding through a personal Claude subscription keeps API
+charges out of the project budget, but usage limits can interrupt a batch. The runner records
+completed accounts and retries the interrupted one on resumption. It checks the model, prompt,
+schema, and earlier inputs before continuing under the same run ID. The Claude Code version can
+change during a long run, so the log records which version handled each account.
+[Run implementation](pipeline/run-pass.ts) · [Interruption and retry tests](pipeline/run-pass.test.ts)
+
+## Checking the coding
 
 The study sets aside 50 practice pages for developing the codebook and prompts. The plan excludes
 those pages from primary and secondary tests and retains them in descriptive totals. To check
