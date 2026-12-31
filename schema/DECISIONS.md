@@ -1161,7 +1161,9 @@ as what caused the experience and on the other in passing, and two more report a
   (`npm run check:omissions`; the list is `ABUSE_WORDS` in `pipeline/omissions.ts`). Before the freeze
   the search runs only on practice pages. There it finds the four pages above and no others. It can't
   find a case told in other words or another language.
-- **Details drafted by Claude, for the author's review:** one event of two types gets two entries;
+- **Details drafted by Claude, for the author's review:** one event of two types gets two entries, which share
+  one timing, since the attack as a whole is what the experience followed (Sol had split a rape from the
+  strangling in the same attack);
   being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; taunts and
   ridicule count only when the person calls them abuse (one test run of three had recorded a taunt);
   childhood is

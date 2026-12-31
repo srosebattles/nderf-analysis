@@ -188,6 +188,8 @@ act or only describe it. Give each event, or each stretch of abuse, its own entr
   - `before`: the abuse ended earlier than the experience. `after`: it began later. Ages and dates can
     show either;
   - `not_stated`: the text doesn't place the two.
+  A single attack is one event, however many acts it held: its entries share the same `when`, even if
+  only one of the acts brought the experience on.
 - `lifeStage`: `childhood` is under eighteen; `both` is for a stretch that ran on into adulthood.
 - `by`: `family` includes a spouse, a partner, and step-relatives; `known` is anyone else the person
   knew.
