@@ -179,8 +179,8 @@ act or only describe it. Give each event, or each stretch of abuse, its own entr
   - `sexual` only when the text says so or describes a sexual act. Never guess it from "abused" or
     "an abusive home";
   - `physical` is violence to the body, and being held at knifepoint or gunpoint;
-  - `other_or_unspecified` is neglect, emotional abuse, bullying in words, and any abuse whose kind the
-    text doesn't say.
+  - `other_or_unspecified` is neglect, emotional abuse, and any abuse whose kind the text doesn't say.
+    Taunts, ridicule, and quarrels aren't recorded unless the person calls them abuse.
 - `completion` is `attempted` when it was tried and didn't happen. A threat alone isn't recorded.
 - `episodes` gives a `when` for every episode on the page, including unrelated ones:
   - `caused_it`: the experience came during the assault itself, or from its injuries;

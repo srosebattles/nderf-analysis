@@ -1162,7 +1162,9 @@ as what caused the experience and on the other in passing, and two more report a
   the search runs only on practice pages. There it finds the four pages above and no others. It can't
   find a case told in other words or another language.
 - **Details drafted by Claude, for the author's review:** one event of two types gets two entries;
-  being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; childhood is
+  being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; taunts and
+  ridicule count only when the person calls them abuse (one test run of three had recorded a taunt);
+  childhood is
   under eighteen, and a stretch that ran on into adulthood is "both"; a spouse or partner is family; and
   war, accidents, medical treatment, past lives, and what a being did inside the experience are left
   out.
