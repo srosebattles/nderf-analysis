@@ -443,8 +443,8 @@ they stay in the private repository; the coded data published later will drop th
   is measured like agreement between coders.
 - **Data terms.** Coding through personal subscriptions sends the accounts through them, so each plan's
   setting for using conversations to train models has to be off. Claude's was confirmed off on November
-  10, 2026. ChatGPT's is on by default; no account is sent until it is off and that is
-  recorded here.
+  10, 2026. ChatGPT's ("Improve the model for everyone") is on by default; the author
+  confirmed it off on December 31, 2026, before any account was sent.
 - **`withheld` is the coder's own word.** An empty list means the coder says it left nothing out.
   The independent checks reach only so far: two questionnaire boxes for suicide attempts and
   overdoses, and a list of English words for abuse and assault.
