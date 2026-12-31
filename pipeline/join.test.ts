@@ -65,7 +65,7 @@ test('passes A to C join into one record, with what coded each', () => {
   assert.deepEqual(reruns, []);
   assert.equal(records.length, 1);
   assert.equal(records[0].encounters[0].episodeId, `${ID}#1`);
-  assert.deepEqual(records[0].coding.passB, { runId: 'b1', passVersion: '0.1', model: 'model-x', effort: 'high', claudeCodeVersion: '9.9.9', truncated: [], declined: null });
+  assert.deepEqual(records[0].coding.passB, { runId: 'b1', passVersion: '0.1', model: 'model-x', effort: 'high', toolVersion: '9.9.9', truncated: [], declined: null });
   assert.equal(records[0].coding.passC.runId, 'c1');
   assert.deepEqual([records[0].needsPassARerun, records[0].needsPassBRerun], [false, false]);
 });

@@ -1,6 +1,6 @@
 // Checks a joined first run for anything the coder may have left out (pipeline/omissions.ts):
 //
-//   npm run check:omissions -- <path to nderf-raw-data> --records <name> [--derived practice]
+//   npm run check:omissions -- <path to nderf-raw-data> --records <name> [--against <name>] [--derived practice]
 //
 // Reads <data>/first-run/<name>.jsonl and <name>.reruns.json (npm run join) and
 // <data>/derived/<practice or accounts>.jsonl, and searches the coded pages' own text for words for abuse
@@ -8,7 +8,8 @@
 // record for another reason; calls declined before one was accepted; pages where a pass says it
 // withheld something; pages where the questionnaire's suicide or overdose box is ticked and the
 // coder recorded neither; and pages with words such as "molested" where the coder recorded no such event.
-// It prints account IDs and counts, never account text, and changes nothing.
+// With --against, the other coder's joined run, it also lists the pages where only one of the two recorded
+// something sensitive. It prints account IDs and counts, never account text, and changes nothing.
 //
 // It searches only pages a run has coded, and until the codebook is frozen only practice pages, so it
 // can't show anything about accounts that are meant to stay unread.
@@ -17,7 +18,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readAccounts } from '../derive/load.ts';
 import type { Rerun, WithheldPage } from '../pipeline/join.ts';
-import { abuseWordPages, tickedBoxes } from '../pipeline/omissions.ts';
+import { abuseWordPages, sensitiveDifferences, tickedBoxes } from '../pipeline/omissions.ts';
 import { type DerivedRecord, SCHEMA_VERSION } from '../schema/codebook-schema.ts';
 import type { FirstRunRecord } from '../schema/first-run.ts';
 
@@ -26,7 +27,7 @@ const value = (name: string) => (argv.includes(`--${name}`) ? argv[argv.indexOf(
 const [dataDir] = argv;
 const name = value('records');
 if (!dataDir || !name) {
-  console.error('usage: npm run check:omissions -- <data> --records <name> [--derived practice|accounts]');
+  console.error('usage: npm run check:omissions -- <data> --records <name> [--against <name>] [--derived practice|accounts]');
   process.exit(1);
 }
 const lines = <T>(file: string) => readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T);
@@ -77,4 +78,14 @@ for (const [kind, label] of [['sexual', 'Words for sexual violence'], ['any', 'O
   const count = (outcome: string) => own.filter((p) => p.outcome === outcome).length;
   console.log(`\n${label}: ${own.length} pages (${count('coded')} also coded, ${count('not_coded')} not coded, ${count('not_joined')} with no record, ${count('not_asked')} from a prompt that didn't ask)`);
   for (const p of own.filter((x) => x.outcome !== 'coded')) console.log(`  ${p.accountId}, ${p.words} found: ${p.outcome === 'not_coded' ? 'not coded; read the page' : p.outcome === 'not_joined' ? 'no record' : 'not asked'}`);
+}
+
+const against = value('against');
+if (against) {
+  console.log(`\nCompared with ${against}, on the pages both coded:`);
+  for (const d of sensitiveDifferences(records, lines<FirstRunRecord>(join(dataDir, 'first-run', `${against}.jsonl`)))) {
+    console.log(`  ${d.kind}: both ${d.both}, only ${name} ${d.onlyFirst.length}, only ${against} ${d.onlySecond.length}`);
+    for (const id of d.onlyFirst) console.log(`    ${id}: only ${name}`);
+    for (const id of d.onlySecond) console.log(`    ${id}: only ${against}`);
+  }
 }

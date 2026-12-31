@@ -244,7 +244,8 @@ export const PassCoding = obj({
   passVersion: z.string().min(1),
   model: z.string().min(1),
   effort: z.string().min(1),
-  claudeCodeVersion: z.string().min(1),
+  /** The tool that ran the model, with its version. */
+  toolVersion: z.string().min(1),
   /** Fields whose copied text the pipeline cut to the cap on the retry. */
   truncated: z.array(z.string()),
   /** How many of the page's calls the model declined, or a safeguard stopped, before one was
@@ -265,7 +266,7 @@ export function mentionsWithoutJesusClaim(r: { encounters: readonly FirstRunEnco
   return r.jesusMentions.flatMap((m, i) => (m.kind === 'encounter' && m.refersTo === 'jesus' && m.encounterId !== null && !claimed.has(m.encounterId) ? [i] : []));
 }
 
-/** One page's first run, for the main coder only (the second model is compared pass by pass):
+/** One page's first run by one coder (each coder has a record of its own, and they are never merged):
  *  pass A's fields, pass B's, and pass C's, side by side as in the full schema, with a header
  *  saying what coded each pass. Private, since it holds the episode and encounter labels. Each
  *  pass's own rules are checked again, and so are the links between them. `missingEpisodes` is

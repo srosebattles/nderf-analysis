@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { EpisodeRuleInput } from '../resolve/area1.ts';
 import type { ScrapedAccount } from '../derive/input.ts';
-import { abuseWordPages, abuseWords, tickedBoxes } from './omissions.ts';
+import { abuseWordPages, abuseWords, sensitiveDifferences, tickedBoxes } from './omissions.ts';
 
 // Invented records, with only the fields the check reads.
 const ID = '1example_x_nde';
@@ -46,4 +46,11 @@ test('a page with the words and no matching entry is listed', () => {
   assert.deepEqual(outcome(null, 'I was mugged by the canal.'), [['any', 'not_asked']]);
   assert.deepEqual(outcome([], 'The canal was calm.'), []);
   assert.deepEqual(abuseWordPages([], [ID], new Map([[ID, page('I was mugged by the canal.')]])).map((p) => p.outcome), ['not_joined']);
+});
+
+test('two coders: what only one of them recorded is listed, on accounts both coded', () => {
+  const coded = (accountId: string, over: object = {}) => ({ accountId, conditions: [], longingToReturn: [], abuseAndAssault: [], episodes: [{ circumstance: { overdose: null, suicideAttempt: false, ...over } }] }) as never;
+  const found = sensitiveDifferences([coded('a', { suicideAttempt: true }), coded('b', { suicideAttempt: true }), coded('c', { suicideAttempt: true })], [coded('a', { suicideAttempt: true }), coded('b', { overdose: 'unclear' })]);
+  assert.deepEqual(found.find((f) => f.kind === 'suicide attempt'), { kind: 'suicide attempt', both: 1, onlyFirst: ['b'], onlySecond: [] });
+  assert.deepEqual(found.find((f) => f.kind === 'overdose')?.onlySecond, ['b']);
 });

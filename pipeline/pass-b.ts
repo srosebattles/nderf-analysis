@@ -1,7 +1,5 @@
 // Pass B of the first run (DECISIONS.md, "How the coding runs"): the encounters, as a census,
-// in the episodes pass A found. Both coding models are given the main coder's pass A episodes, so
-// that encounter agreement isn't muddied by episodes split differently, and the joined record has
-// one episode list.
+// in the episodes the same coder's pass A found, so that the joined record has one episode list.
 
 import { readFileSync } from 'node:fs';
 import type { ScrapedAccount } from '../derive/input.ts';

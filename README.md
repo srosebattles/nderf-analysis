@@ -77,8 +77,8 @@ analysis code and the definitions it applies to those records.
    selected. The record distinguishes a question missing from an older form from a question the
    person answered in the negative.
    [Example derived record](derive/README.md#reading-a-derived-record)
-2. **Code the account.** A Claude language model reads the narrative and questionnaire under a neutral
-   account ID. NDERF’s classification and editorial tags stay outside its input. Three passes
+2. **Code the account.** Two language models, one from Anthropic and one from OpenAI, each read every
+   narrative and questionnaire under a neutral account ID, separately and with the same instructions. NDERF’s classification and editorial tags stay outside its input. Three passes
    identify the episodes and background, record the beings encountered, and code doctrinal
    statements and mentions of Jesus. The software checks the output against a schema and locates
    supporting quotations in the source text. [Coding instructions](prompts/) ·
@@ -104,17 +104,16 @@ the original count. [Fields deferred to later passes](schema/passes.ts) ·
 
 **How to compare two coders.** One page can describe several episodes. If two models divide
 the page differently, they can agree about whom the person met and still attach the encounter
-to different episodes. For the encounter comparison, both receive the main coder’s episode list.
-This makes their judgments about identity comparable, at the cost of making them depend on
-a shared reading of the page. The second model also identifies episodes independently in its own
-first pass, so disagreement about the episode boundaries can be measured separately.
+to different episodes. The study therefore compares the two coders person by person: does each say that
+this person met Jesus, or a deceased relative? Each model works from its own reading of the page, start
+to finish, and neither sees the other’s. The cost is that single encounters can’t be matched one to one.
 [Encounter pass](pipeline/pass-b.ts) · [Coding decisions](schema/DECISIONS.md#how-the-coding-runs)
 
-**How to resume an interrupted run.** Coding through a personal Claude subscription keeps API
+**How to resume an interrupted run.** Coding through personal Claude and ChatGPT subscriptions keeps API
 charges out of the project budget, but usage limits can interrupt a batch. The runner records
 completed accounts and retries the interrupted one on resumption. It checks the model, prompt,
-schema, and earlier inputs before continuing under the same run ID. The Claude Code version can
-change during a long run, so the log records which version handled each account.
+schema, and earlier inputs before continuing under the same run ID. The version of the tool that runs
+each model can change during a long run, so the log records which one handled each account.
 [Run implementation](pipeline/run-pass.ts) · [Interruption and retry tests](pipeline/run-pass.test.ts)
 
 ## Checking the coding
@@ -123,9 +122,11 @@ The study sets aside fifty practice pages for developing the codebook and prompt
 those pages from primary and secondary tests and retains them in descriptive totals. To check
 whether the model interprets the accounts as intended, Sarah Rose Battles will independently code
 the main outcomes on 200 reserved pages before seeing the models’ answers. Another 100 pages are
-reserved for a fresh check if the first one falls short. A second model will code a random tenth of
-the corpus to measure agreement between models. The blind comparison with the author’s judgments
-provides the check on coding accuracy. Two models can agree even when both misread a passage.
+reserved for a fresh check if the first one falls short. Both models code every account, and every test
+is reported on each model’s data, with neither treated as the main result. Nobody looks at outcomes
+until both have finished. The blind comparison with the author’s judgments provides the check on coding
+accuracy. Two models can agree even when both misread a passage, and Claude helped write the
+instructions that both follow.
 [Sample design](samples/README.md) ·
 [Validation plan](schema/DECISIONS.md#pre-registration-the-holdout-and-the-two-models-disagreements)
 

@@ -1,6 +1,5 @@
 // Pass C of the first run (DECISIONS.md, "How the coding runs"): doctrinal statements and every
-// mention of Jesus. Both coding models are given the main coder's pass A episodes and pass B
-// encounters, so agreement isn't muddied by episodes or encounters split differently, and the
+// mention of Jesus. It is given the same coder's pass A episodes and pass B encounters, so that the
 // joined record has one list of each. Each encounter is shown with its label and the categories
 // of its identity claims, so the coder can link a title such as "the Lord" to the right being and
 // knows which encounters carry a Jesus claim, each of which needs a linked mention.

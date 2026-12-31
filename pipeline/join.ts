@@ -1,7 +1,7 @@
-// Joins the main coder's passes A, B, and C into one first-run record per page (DECISIONS.md, How
+// Joins one coder's passes A, B, and C into one first-run record per page (DECISIONS.md, How
 // the coding runs): each pass's fields side by side, with a header saying what coded each, every
-// link between them checked. The second model's passes aren't joined; they are compared with the
-// main coder's pass by pass.
+// link between them checked. Each coder's passes are joined on their own, never mixed: a pass whose
+// episodes or encounters came from other runs is refused.
 //
 // A page is left out, and listed for a rerun, when a pass has no coded record for it or the
 // joined record fails its checks. The list says why, in the run's own words, and marks the pages the
@@ -61,7 +61,7 @@ function coding(run: Run, accountId: string): PassCoding {
   const line = run.log.get(accountId)!;
   return {
     runId: run.id, passVersion: run.manifest.passVersion, model: run.manifest.model, effort: run.manifest.effort,
-    claudeCodeVersion: line.claudeCodeVersion ?? 'not recorded', truncated: line.truncated ?? [],
+    toolVersion: line.toolVersion ?? (line as { claudeCodeVersion?: string }).claudeCodeVersion ?? 'not recorded', truncated: line.truncated ?? [],
     declined: line.declined ?? null,
   };
 }

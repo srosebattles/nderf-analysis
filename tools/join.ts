@@ -1,4 +1,4 @@
-// Joins the main coder's pass A, pass B, and pass C runs into first-run records (pipeline/join.ts):
+// Joins one coder's pass A, pass B, and pass C runs into first-run records (pipeline/join.ts):
 //
 //   npm run join -- <path to nderf-raw-data> --pass-a <run ID> --pass-b <run ID> --pass-c <run ID> --out <name>
 //

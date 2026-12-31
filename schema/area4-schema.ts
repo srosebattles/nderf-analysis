@@ -4,7 +4,7 @@
 //   the area 4 pass (LLM), quotes stripped, one file per run
 //   derived/area4.jsonl    word-rule counts (rules only), run after the freeze
 // The area 4 pass runs after the main passes and is given their list of episodes, so a hit can
-// name its episode; the main coder never sees area 4's checklist. Item ids are the table's; the
+// name its episode; passes A to C never see area 4's checklist. Item ids are the table's; the
 // prompt shows the coder neutral codes and the pipeline maps them back, so no id hints at a source.
 // Word rules also run over the names area 3 copies for every being; that happens at resolve time,
 // from the main coded record, not here.

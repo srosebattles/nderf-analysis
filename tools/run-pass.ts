@@ -1,11 +1,14 @@
-// Runs a coding pass in-session, through Claude Code's non-interactive mode on its logged-in
-// subscription (pipeline/run-pass.ts), and prints what it cost in time and tokens:
+// Runs a coding pass on a logged-in subscription (pipeline/run-pass.ts), and prints what it cost in time
+// and tokens:
 //
 //   npm run pass -- <path to nderf-raw-data> --pass pass-a --model <full model ID> \
 //     --effort high --practice --run-id <id> [--limit 5] [--concurrency 1] [--dry-run]
 //
-// --run-id is required (except with --dry-run), so that no run is named after its model by
-// default: name runs by role, as pass-a-main-1 for the main coder and pass-a-second-1 for the second.
+// The model's ID decides the tool: Claude models run through Claude Code, OpenAI's through Codex, which
+// must be installed and signed in with ChatGPT (`codex login`).
+//
+// --run-id is required (except with --dry-run), so that no run is named after its exact model by
+// default: name runs by coder, as pass-a-claude-1 and pass-a-openai-1.
 //
 // Pass B also takes --episodes-from <pass A run ID>: the run whose episodes it codes encounters in.
 // Pass C takes --episodes-from and --encounters-from <pass B run ID>: the runs whose episodes and
@@ -21,6 +24,7 @@
 import { readFileSync } from 'node:fs';
 import { readAccounts } from '../derive/load.ts';
 import { neutralKey, renderForCoder } from '../pipeline/coder-input.ts';
+import { coderFor } from '../pipeline/coders.ts';
 import { PASS_A } from '../pipeline/pass-a.ts';
 import { passB } from '../pipeline/pass-b.ts';
 import { passC } from '../pipeline/pass-c.ts';
@@ -59,7 +63,7 @@ const effort = (value('effort') ?? 'low') as 'low' | 'medium' | 'high' | 'xhigh'
 const runId = value('run-id');
 if (!dataDir || !pass || !model || !flag('practice') || (!runId && !flag('dry-run'))) {
   console.error(`usage: npm run pass -- <data> --pass <${Object.keys(PASSES).join('|')}> --model <full model ID> [--effort low] --practice --run-id <id> [--episodes-from <run IDs>] [--encounters-from <run IDs>] [--limit n] [--pages n,n] [--concurrency n] [--dry-run]`);
-  if (pass && model && !runId) console.error('--run-id is required: name the run by role (pass-a-main-1, pass-a-second-1), not by model');
+  if (pass && model && !runId) console.error('--run-id is required: name the run by coder (pass-a-claude-1, pass-a-openai-1), not by exact model');
   process.exit(1);
 }
 
@@ -88,7 +92,7 @@ if (flag('dry-run') || !runId) process.exit(0);
 let lines: LogLine[];
 try {
   lines = await runPass(pass, accounts, {
-    dataDir, runId, model, effort, concurrency: Number(value('concurrency') ?? 1), only: pages,
+    dataDir, runId, model, effort, coder: coderFor(model), concurrency: Number(value('concurrency') ?? 1), only: pages,
     onAccount: (l) => console.log(`${l.key} ${l.ok ? 'ok' : `FAILED: ${l.problem}`}${l.truncated.length ? `, cut to the cap: ${l.truncated.join(', ')}` : ''} (${l.attempts} call${l.attempts > 1 ? 's' : ''}, ${l.declined ? `${l.declined} DECLINED, ` : ''}${l.outputTokens} tokens out, ${(l.durationMs / 1000).toFixed(0)} s)`),
   });
 } catch (e) {
@@ -101,4 +105,5 @@ try {
 const sum = (k: keyof LogLine) => lines.reduce((n, l) => n + (l[k] as number), 0);
 console.log(`\nrun ${runId}: ${lines.filter((l) => l.ok).length} of ${lines.length} coded, ${sum('attempts')} calls, ${sum('declined')} declined by the model`);
 console.log(`tokens: ${sum('inputTokens')} in, ${sum('cacheReadTokens')} cache read, ${sum('cacheWriteTokens')} cache write, ${sum('outputTokens')} out (${sum('thinkingTokens')} thinking)`);
-console.log(`time: ${(sum('durationMs') / 60000).toFixed(1)} minutes; at API list prices this would have cost $${sum('listCostUsd').toFixed(2)}`);
+const cost = sum('listCostUsd');
+console.log(`time: ${(sum('durationMs') / 60000).toFixed(1)} minutes${cost > 0 ? `; at API list prices this would have cost $${cost.toFixed(2)}` : ''}`);

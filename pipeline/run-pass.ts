@@ -1,11 +1,11 @@
-// Runs one coding pass over a list of accounts, one fresh Claude Code call per account
-// (claude-code.ts), and keeps everything the run produced in the private data repository:
+// Runs one coding pass over a list of accounts, one fresh call per account through Claude Code or
+// Codex (coder.ts), and keeps everything the run produced in the private data repository:
 //
 //   <data>/llm-raw/<runId>/run.json                   what was run: pass, model, effort, hashes
 //   <data>/llm-raw/<runId>/<accountId>.<n>.json       each attempt's full result (contains quotes)
 //   <data>/llm-raw/<runId>/<accountId>.coded.json     the validated answer, quotes turned into offsets
 //   <data>/llm-raw/<runId>/log.jsonl                  one line per account: outcome, tokens, time,
-//                                                     and the Claude Code version that coded it
+//                                                     and the version of the tool that coded it
 //
 // An answer is validated with the pass's zod schema, cross-field rules included. One that fails
 // is retried once, in a fresh call, with the problems listed. If the retry's only remaining
@@ -19,14 +19,14 @@
 // every declined call, even when the retry was accepted, and the join carries the reason. An account
 // an earlier pass has no record for is logged with that reason, not skipped.
 
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'zod';
 import type { ScrapedAccount } from '../derive/input.ts';
 import { MAX_COPIED_WORDS } from '../schema/codebook-schema.ts';
-import { type ClaudeCodeCall, type ClaudeCodeResult, runClaudeCode } from './claude-code.ts';
+import { CLAUDE_CODE } from './claude-code.ts';
+import type { Coder, CoderCall, CoderResult } from './coder.ts';
 import { neutralKey, renderForCoder, restoreAccountId } from './coder-input.ts';
 
 export interface PassDefinition<T = unknown> {
@@ -54,7 +54,9 @@ export interface RunOptions {
   dataDir: string;
   runId: string;
   model: string;
-  effort: ClaudeCodeCall['effort'];
+  effort: CoderCall['effort'];
+  /** The tool that runs the model; default Claude Code. */
+  coder?: Coder;
   /** How many calls at once. Subscription limits make one or two the sensible range. */
   concurrency?: number;
   executable?: string;
@@ -69,8 +71,9 @@ export interface RunOptions {
 export interface LogLine {
   accountId: string;
   key: string;
-  /** Claude Code's version for this account's calls (`claude --version`). */
-  claudeCodeVersion: string;
+  /** The version of the tool that made this account's calls. (`claudeCodeVersion` in runs from
+   *  before Codex was added.) */
+  toolVersion: string;
   ok: boolean;
   /** Fields whose copied text the pipeline cut to the cap on the retry, as paths into the record. */
   truncated: string[];
@@ -117,12 +120,13 @@ const listIssues = (error: z.ZodError) => error.issues.slice(0, 40).map((i) => `
 export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAccount[], opts: RunOptions): Promise<LogLine[]> {
   const dir = join(opts.dataDir, 'llm-raw', opts.runId);
   mkdirSync(dir, { recursive: true });
-  // Claude Code's version isn't controlled (a cloud session gets whatever its image has), so it
-  // is recorded instead: on every log line, and in the manifest as each version a run has seen.
-  // What decides the coding (prompt, schema, model, effort) can't change partway.
-  const claudeCodeVersion = execFileSync(opts.executable ?? 'claude', ['--version'], { encoding: 'utf8' }).trim();
+  const coder = opts.coder ?? CLAUDE_CODE;
+  // The tool's version isn't controlled (a cloud session gets whatever its image has), so it is
+  // recorded instead: on every log line, and in the manifest as each version a run has seen.
+  // What decides the coding (tool, prompt, schema, model, effort) can't change partway.
+  const toolVersion = coder.version(opts.executable);
   const manifest = {
-    runId: opts.runId, pass: pass.id, passVersion: pass.version, model: opts.model, effort: opts.effort,
+    runId: opts.runId, pass: pass.id, passVersion: pass.version, tool: coder.id, model: opts.model, effort: opts.effort,
     systemPromptSha256: sha256(pass.systemPrompt), jsonSchemaSha256: sha256(JSON.stringify(pass.jsonSchema)),
     inputs: pass.inputs ?? {},
     accounts: accounts.map((a) => a.id).filter((id) => !opts.only || opts.only.includes(id)),
@@ -130,18 +134,20 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
   const manifestFile = join(dir, 'run.json');
   if (existsSync(manifestFile)) {
     const held = JSON.parse(readFileSync(manifestFile, 'utf8'));
+    if ((held.tool ?? 'claude-code') !== manifest.tool) throw new Error(`run ${opts.runId} was started with a different tool; start a new run`);
     for (const k of ['pass', 'passVersion', 'model', 'effort', 'systemPromptSha256', 'jsonSchemaSha256'] as const) {
       if (held[k] !== manifest[k]) throw new Error(`run ${opts.runId} was started with a different ${k}; start a new run`);
     }
     if (JSON.stringify(held.inputs ?? {}) !== JSON.stringify(manifest.inputs)) {
       throw new Error(`run ${opts.runId} was started with different inputs; start a new run`);
     }
-    const seen: string[] = held.claudeCodeVersions ?? [];
-    if (!seen.includes(claudeCodeVersion)) {
-      writeFileSync(manifestFile, JSON.stringify({ ...held, claudeCodeVersions: [...seen, claudeCodeVersion] }, null, 2) + '\n');
+    const { claudeCodeVersions, ...rest } = held; // the name before Codex was added
+    const seen: string[] = held.toolVersions ?? claudeCodeVersions ?? [];
+    if (!seen.includes(toolVersion)) {
+      writeFileSync(manifestFile, JSON.stringify({ ...rest, toolVersions: [...seen, toolVersion] }, null, 2) + '\n');
     }
   } else {
-    writeFileSync(manifestFile, JSON.stringify({ ...manifest, claudeCodeVersions: [claudeCodeVersion], started: new Date().toISOString() }, null, 2) + '\n');
+    writeFileSync(manifestFile, JSON.stringify({ ...manifest, toolVersions: [toolVersion], started: new Date().toISOString() }, null, 2) + '\n');
   }
   const logFile = join(dir, 'log.jsonl');
   const done = new Set(existsSync(logFile) ? readFileSync(logFile, 'utf8').split('\n').filter(Boolean).map((l) => (JSON.parse(l) as LogLine).accountId) : []);
@@ -154,7 +160,7 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
     } catch (e) {
       if (!(e instanceof NoInput)) throw e;
       return {
-        accountId: account.id, key, claudeCodeVersion, ok: false, truncated: [], attempts: 0, problem: `not attempted: ${e.message}`, declined: 0,
+        accountId: account.id, key, toolVersion, ok: false, truncated: [], attempts: 0, problem: `not attempted: ${e.message}`, declined: 0,
         inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, thinkingTokens: 0, listCostUsd: 0, durationMs: 0,
       };
     }
@@ -167,10 +173,10 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
     let truncated: string[] = [];
     while (attempts < 2 && !ok) {
       attempts += 1;
-      const result: ClaudeCodeResult = await runClaudeCode({ model: opts.model, effort: opts.effort, systemPrompt: pass.systemPrompt, jsonSchema: pass.jsonSchema, userText, executable: opts.executable });
+      const result: CoderResult = await coder.run({ model: opts.model, effort: opts.effort, systemPrompt: pass.systemPrompt, jsonSchema: pass.jsonSchema, userText, executable: opts.executable });
       writeFileSync(join(dir, `${account.id}.${attempts}.json`), JSON.stringify({ key, result: result.raw }, null, 2) + '\n');
       for (const k of ['inputTokens', 'outputTokens', 'cacheReadTokens', 'cacheWriteTokens', 'thinkingTokens'] as const) total[k] += result.usage[k];
-      total.listCostUsd += result.listCostUsd;
+      total.listCostUsd += result.listCostUsd ?? 0;
       total.durationMs += result.durationMs;
       if (result.declined) declined += 1;
       if (!result.ok) {
@@ -203,7 +209,7 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
         userText = `${text}\nYour previous answer for this account broke these rules:\n${issues.join('\n')}\n\nYour previous answer:\n${JSON.stringify(result.structuredOutput)}\n\nCode the account again, following every rule.\n`;
       }
     }
-    return { accountId: account.id, key, claudeCodeVersion, ok, truncated, attempts, problem, declined, ...total };
+    return { accountId: account.id, key, toolVersion, ok, truncated, attempts, problem, declined, ...total };
   };
 
   const lines: LogLine[] = [];

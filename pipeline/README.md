@@ -8,9 +8,10 @@ schema before anything is kept.
 the fifty practice pages and given a final practice run. The shared prompt and pass B's changed
 after those runs (below, "What was checked"), so the practice pages have to be run again before the
 freeze. No other page has been coded. The full
-run waits for the freeze and the check on the holdout. Runs go through Claude Code on the
-author's own Claude plan: they draw on its limited usage and start only with the author's
-go-ahead.
+run waits for the freeze and the check on the holdout. Two coders will each code every account: a
+Claude model through Claude Code, and OpenAI's GPT Sol through Codex, whose runner is built and tested
+but hasn't yet coded anything. Runs use the author's own Claude and ChatGPT plans: they draw on limited
+usage and start only with the author's go-ahead.
 
 ## The passes
 
@@ -25,18 +26,18 @@ schema, and what earlier passes found.
 | C | doctrinal statements, and every mention of Jesus | pass A's episodes and pass B's encounters | [`pass-c.md`](../prompts/pass-c.md) | 0.3-draft |
 | D | area 4's checklist of details from widely read books (not built yet) | pass A's episodes | | |
 
-Both coding models are given the main coder's episodes and encounters, so their agreement on
-beings isn't muddied by splitting episodes differently. A later pass can't add to an earlier
+Each coder's later passes use its own earlier ones, never the other coder's, so the two finish with
+separate datasets, compared person by person. A later pass can't add to an earlier
 one: it reports a missing episode or being with its evidence, and the page is listed for a
 rerun. Why the work is split this way is in
 [DECISIONS.md, "How the coding runs"](../schema/DECISIONS.md#how-the-coding-runs).
 
 ## How one account is coded
 
-- **One fresh process per account** ([`claude-code.ts`](claude-code.ts)), in an empty working
-  directory, so nothing carries over from one account to the next and nothing is summarized
+- **One fresh process per account** ([`claude-code.ts`](claude-code.ts), [`codex.ts`](codex.ts)), in an
+  empty working directory, so nothing carries over from one account to the next and nothing is summarized
   partway.
-- **Only the coding prompt.** It replaces Claude Code's own system prompt. No tools, no MCP
+- **Only the coding prompt.** It replaces the tool's own instructions. No tools, no MCP
   servers, no settings files, no CLAUDE.md or other customizations, and nothing saved to disk.
 - **Only what the experiencer wrote** ([`coder-input.ts`](coder-input.ts)): narratives and
   NDERF's questions with the answers, each passage labeled with the place evidence points to.
@@ -44,11 +45,11 @@ rerun. Why the work is split this way is in
   carries NDERF's classification in its name; the coder gets a neutral key (`A0007`) and the
   runner puts the ID back. Text the scraper couldn't tie to a question is part of the narrative
   ([`derive/load.ts`](../derive/load.ts)).
-- **The model is pinned.** No fallback model; Claude Code reports which model served each call,
-  and a call any other model touched is rejected.
+- **The model is pinned.** No fallback model. Claude Code reports which model served each call, and
+  Codex reports when a call was sent to another one; a call any other model touched is rejected.
 - **A refusal shows as one.** Claude Code normally answers a declined request by switching to
   another model. That is turned off, so the page is logged as declined, not as answered by the
-  wrong model. A declined call is retried once, like any failed answer, never stops the run, and is
+  wrong model. OpenAI can also send a flagged call to another model; that counts as declined too. A declined call is retried once, like any failed answer, never stops the run, and is
   counted even when the retry is accepted.
 - **The coder says what it left out.** It is told to code painful and private content in full, and
   that its answer goes to a private repository, with publication a separate decision the author makes
@@ -87,6 +88,7 @@ A: Yes  Dim and bluish, like a lantern under ice.
 npm run pass -- <path to nderf-raw-data> --pass pass-a --model <model ID> --effort high --practice --run-id pass-a-main-1 --dry-run
 ```
 
+- The model ID picks the tool: `claude-…` runs through Claude Code, `gpt-…` through Codex.
 - `--practice` is required: only the practice pages can be coded before the freeze.
 - `--dry-run` prints sizes only (never account text) and calls nothing.
 - Pass B also takes `--episodes-from <pass A run>`; pass C takes that and
@@ -98,13 +100,31 @@ npm run pass -- <path to nderf-raw-data> --pass pass-a --model <model ID> --effo
   ([`runs.ts`](runs.ts)).
 - A page an earlier pass has no record for is logged as not attempted, with the reason, and the run
   goes on.
-- `--run-id` is required (except with `--dry-run`). **Name runs by role**: `pass-a-main-1` for the
-  main coder, `pass-a-second-1` for the second, never after the model. (The practice runs, from
-  before this convention, are named after the model family.)
+- `--run-id` is required (except with `--dry-run`). **Name runs by coder**, not by exact model:
+  `pass-a-claude-1`, `pass-a-openai-1`. (The practice runs of November 2026 are named after the model
+  family, and a few tests after the roles, main and second, that the two-coder plan replaced.)
 - A run is resumable: the same command picks up where it stopped. A call that fails outright
   (a usage limit, a network error) stops the run without logging that account, so resuming
   codes it again. A run refuses to resume if its pass, prompt version, prompt or schema
   fingerprint, model, effort, or inputs from earlier runs changed.
+
+## Setting up Codex
+
+The OpenAI coder needs Codex installed and signed in with the ChatGPT account whose plan it uses:
+
+```bash
+npm install -g @openai/codex
+```
+
+```bash
+codex login --device-auth
+```
+
+The second command prints a link and a code to enter in a browser; device sign-in has to be allowed in
+ChatGPT's security settings first. The sign-in is kept in `~/.codex/auth.json`. It works like a password:
+it never goes in either repository, and in a cloud session it lasts only as long as the session. Before
+any account is sent, turn off "Improve the model for everyone" in ChatGPT's data controls. Then run
+`npm run check:coder` with the OpenAI model, which uses only invented accounts.
 
 ## What a run keeps
 
@@ -112,10 +132,10 @@ Everything stays in the private data repository, under `llm-raw/<run ID>/`:
 
 | File | What it holds |
 |---|---|
-| `run.json` | The run's manifest: pass, prompt version, model, effort, SHA-256 fingerprints of the exact prompt and JSON Schema sent, the earlier runs it took input from, its accounts, and every Claude Code version it has seen. |
-| `<account ID>.<n>.json` | Each attempt's full result from Claude Code. Holds quotes, so it is never published. |
+| `run.json` | The run's manifest: pass, prompt version, model, effort, SHA-256 fingerprints of the exact prompt and JSON Schema sent, the earlier runs it took input from, its accounts, the tool that ran it, and every version of that tool it has seen. |
+| `<account ID>.<n>.json` | Each attempt's full result from the tool. Holds quotes, so it is never published. |
 | `<account ID>.coded.json` | The validated answer, with quotes turned into offsets. |
-| `log.jsonl` | One line per account: whether it was coded, attempts, how many the model declined, any problem, fields cut to the cap, tokens, time, and the Claude Code version. |
+| `log.jsonl` | One line per account: whether it was coded, attempts, how many the model declined, any problem, fields cut to the cap, tokens, time, and the tool's version. |
 
 ## Joining the passes
 
@@ -123,7 +143,7 @@ Everything stays in the private data repository, under `llm-raw/<run ID>/`:
 npm run join -- <path to nderf-raw-data> --pass-a <run> --pass-b <run> --pass-c <run> --out <name>
 ```
 
-[`join.ts`](join.ts) joins the main coder's three runs into `first-run/<name>.jsonl` (private,
+[`join.ts`](join.ts) joins one coder's three runs into `first-run/<name>.jsonl` (private,
 since records hold labels describing each account), with the pages to rerun, and why, in
 `first-run/<name>.reruns.json`. A page with no record from some pass, or one that fails the
 checks between passes, is left out and listed with the run's own reason: `declined` when the model
@@ -131,8 +151,8 @@ wouldn't code it, `uncoded` for anything else. Pages where a pass withheld somet
 too. A page where a later pass found something an
 earlier one missed is joined, flagged, and listed for a rerun of that earlier pass and every
 pass after it. A run that took its episodes or encounters from runs other than the ones being
-joined is refused. The second coder's passes aren't joined; they are compared with the main
-coder's pass by pass.
+joined is refused, so one coder's passes can't be mixed with the other's. Each coder gets a file of its
+own.
 
 ## Looking for omissions
 
@@ -145,6 +165,10 @@ boxes for a suicide attempt and for an overdose, which rules read and the model 
 lists every page where a box is ticked and the coder recorded nothing, with the pages that were
 declined, uncoded, or had something withheld. It can only see what those two boxes cover, on the
 questionnaires that have them.
+
+With `--against <the other coder's name>`, the check also lists the pages where only one of the two
+coders recorded a suicide attempt, suicidal thoughts, an overdose, abuse, or a condition. Tried on two of
+the practice runs, it found the one overdose that the later run had dropped.
 
 No box covers abuse or assault, so the check also searches each coded page's own text for a fixed list
 of words and lists the pages where the coder recorded no such event. Until the freeze it refuses any page
@@ -174,7 +198,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
       "passVersion": "0.7-draft",
       "model": "<model ID>",
       "effort": "high",
-      "claudeCodeVersion": "<version>",
+      "toolVersion": "<version> (Claude Code)",
       "truncated": [],
       "declined": 0
     },
@@ -183,7 +207,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
       "passVersion": "0.4-draft",
       "model": "<model ID>",
       "effort": "high",
-      "claudeCodeVersion": "<version>",
+      "toolVersion": "<version> (Claude Code)",
       "truncated": [],
       "declined": 0
     },
@@ -192,7 +216,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
       "passVersion": "0.3-draft",
       "model": "<model ID>",
       "effort": "high",
-      "claudeCodeVersion": "<version>",
+      "toolVersion": "<version> (Claude Code)",
       "truncated": [],
       "declined": 0
     }
@@ -339,7 +363,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
 | Field | Meaning |
 |---|---|
 | `accountId` | NDERF's account ID. Every file joins on it. |
-| `coding.passA`, `passB`, `passC` | What coded each pass: its run, prompt version, model, effort, and Claude Code version; `truncated`, any field whose copied words were cut to six; and `declined`, how many calls the model declined before one was accepted (`null` in runs from before this was logged). |
+| `coding.passA`, `passB`, `passC` | What coded each pass: its run, prompt version, model, effort, and tool version; `truncated`, any field whose copied words were cut to six; and `declined`, how many calls the model declined before one was accepted (`null` in runs from before this was logged). |
 | `withheld.passA`, `passB`, `passC` | What each pass says it left out or softened, where, and why. Empty means nothing; `null` means the run's prompt didn't ask. |
 | `needsPassARerun`, `needsPassBRerun` | A later pass found an experience, or a being, that an earlier pass missed. |
 
@@ -411,15 +435,16 @@ they stay in the private repository; the coded data published later will drop th
 
 ## Known limitations
 
-- **Usage limits.** The author's plan resets in five-hour windows, so a full run takes weeks of
-  windows; a run stops cleanly at a limit and resumes.
-- **Claude Code's version isn't controlled.** A cloud session gets whatever version its image
+- **Usage limits.** The author's plans reset in five-hour windows, so a full run takes weeks of
+  windows, and the ChatGPT Plus plan may take months; a run stops cleanly at a limit and resumes.
+- **The tools' versions aren't controlled.** A cloud session gets whatever version its image
   has; each account records the version that coded it, and the run's manifest lists them all.
 - **Variation.** The same account coded twice can come back different; agreement between runs
   is measured like agreement between coders.
-- **Data terms.** Coding through a personal subscription sends the accounts through it, so the
-  plan's setting for using conversations to train models is off (confirmed November 10, 2026).
-
+- **Data terms.** Coding through personal subscriptions sends the accounts through them, so each plan's
+  setting for using conversations to train models has to be off. Claude's was confirmed off on November
+  10, 2026. ChatGPT's is on by default; no account is sent until it is off and that is
+  recorded here.
 - **`withheld` is the coder's own word.** An empty list means the coder says it left nothing out.
   The independent checks reach only so far: two questionnaire boxes for suicide attempts and
   overdoses, and a list of English words for abuse and assault.
@@ -429,7 +454,9 @@ they stay in the private repository; the coded data published later will drop th
 | File | What it does |
 |---|---|
 | [`run-pass.ts`](run-pass.ts) | Runs a pass over a list of accounts: manifest, retries, logging, resuming. |
+| [`coder.ts`](coder.ts), [`coders.ts`](coders.ts) | What any coding tool has to do, and which tool runs a model. |
 | [`claude-code.ts`](claude-code.ts) | One call to Claude Code, and reading its result. |
+| [`codex.ts`](codex.ts) | The same for Codex. |
 | [`coder-input.ts`](coder-input.ts) | What the coder sees, and the neutral key. |
 | [`locate.ts`](locate.ts) | Turns quotes into offsets. |
 | [`pass-a.ts`](pass-a.ts), [`pass-b.ts`](pass-b.ts), [`pass-c.ts`](pass-c.ts) | Each pass's prompt, schema, input from earlier runs, and own checks. |
@@ -438,7 +465,7 @@ they stay in the private repository; the coded data published later will drop th
 | [`join.ts`](join.ts) | The join into first-run records. |
 | [`omissions.ts`](omissions.ts) | Compares the coder's suicide and overdose codes with the questionnaire's own boxes, and its abuse and assault entries with a word search. |
 | [`fixtures/invented-accounts.ts`](fixtures/invented-accounts.ts) | Invented accounts with painful content, for `check:coder`. |
-| [`fixtures/fake-claude.mjs`](fixtures/fake-claude.mjs) | A stand-in for Claude Code, for the tests. |
+| [`fixtures/fake-claude.mjs`](fixtures/fake-claude.mjs), [`fixtures/fake-codex.mjs`](fixtures/fake-codex.mjs) | Stand-ins for Claude Code and Codex, for the tests. |
 
 The command-line entry points are [`tools/run-pass.ts`](../tools/run-pass.ts),
 [`tools/join.ts`](../tools/join.ts), [`tools/check-omissions.ts`](../tools/check-omissions.ts), and

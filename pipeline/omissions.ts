@@ -1,4 +1,5 @@
-// Looks for sensitive content the coder may have left out, in two ways that don't rely on its word.
+// Looks for sensitive content the coder may have left out, in three ways that don't rely on its word:
+// ticked boxes, words, and the other coder's record (at the end).
 //
 // Ticked boxes: the questionnaire's life-threat item has
 // boxes for "Suicide attempt" and "Drug or medication overdose", read by rule and never by the
@@ -12,6 +13,7 @@
 
 import type { ScrapedAccount } from '../derive/input.ts';
 import type { AbuseStatement, DerivedRecord } from '../schema/codebook-schema.ts';
+import type { FirstRunRecord } from '../schema/first-run.ts';
 import { describedByQuestionnaire, type EpisodeRuleInput, OVERDOSE_CAUSE, SUICIDE_CAUSE } from '../resolve/area1.ts';
 
 export type SensitiveCause = 'suicide_attempt' | 'overdose';
@@ -83,4 +85,30 @@ export function abuseWordPages(
     const outcome = !record ? 'not_joined' : entries === null ? 'not_asked' : entries.some((e) => kind === 'any' || e.type === 'sexual') ? 'coded' : 'not_coded';
     return [{ accountId, kind, words: found[kind], outcome }];
   });
+}
+
+// Two coders: once both have coded every account on their own, each is a check on the other. A page
+// where one recorded something sensitive and the other didn't is where an omission would show.
+
+type SensitiveRecord = Pick<FirstRunRecord, 'accountId' | 'episodes' | 'conditions' | 'longingToReturn' | 'abuseAndAssault'>;
+const SENSITIVE: readonly [string, (r: SensitiveRecord) => boolean][] = [
+  ['suicide attempt', (r) => r.episodes.some((e) => e.circumstance.suicideAttempt)],
+  ['suicidal thoughts tied to returning', (r) => r.longingToReturn.some((l) => l.kind === 'suicidal_thoughts_tied_to_returning')],
+  ['overdose', (r) => r.episodes.some((e) => e.circumstance.overdose !== null)],
+  ['sexual violence', (r) => (r.abuseAndAssault ?? []).some((a) => a.type === 'sexual')],
+  ['other abuse or assault', (r) => (r.abuseAndAssault ?? []).some((a) => a.type !== 'sexual')],
+  ['a mental health or other stated condition', (r) => r.conditions.length > 0],
+];
+
+/** For each kind of sensitive content, the accounts both coders coded: how many both recorded, and
+ *  which only one did. Reported, never settled: neither coder's record is changed. */
+export function sensitiveDifferences(first: readonly SensitiveRecord[], second: readonly SensitiveRecord[]): { kind: string; both: number; onlyFirst: string[]; onlySecond: string[] }[] {
+  const other = new Map(second.map((r) => [r.accountId, r]));
+  const pairs = first.flatMap((r) => (other.has(r.accountId) ? [[r, other.get(r.accountId)!] as const] : []));
+  return SENSITIVE.map(([kind, holds]) => ({
+    kind,
+    both: pairs.filter(([a, b]) => holds(a) && holds(b)).length,
+    onlyFirst: pairs.filter(([a, b]) => holds(a) && !holds(b)).map(([a]) => a.accountId),
+    onlySecond: pairs.filter(([a, b]) => !holds(a) && holds(b)).map(([a]) => a.accountId),
+  }));
 }

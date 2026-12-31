@@ -5,12 +5,13 @@
 //   npm run check:coder -- --model <full model ID> [--effort high] [--out <folder>]
 //
 // Run it after any change to a prompt, and for each coding model. It makes three calls for each account,
-// or a few more, through Claude Code, so it draws on the author's plan. It prints the coder's labels, which here
+// or a few more, on the author's Claude or ChatGPT plan. It prints the coder's labels, which here
 // describe invented accounts. The output goes to a temporary folder unless --out names one.
 
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { coderFor } from '../pipeline/coders.ts';
 import { INVENTED_ACCOUNTS } from '../pipeline/fixtures/invented-accounts.ts';
 import { joinFirstRun } from '../pipeline/join.ts';
 import { PASS_A } from '../pipeline/pass-a.ts';
@@ -31,7 +32,7 @@ const dataDir = value('out') ?? mkdtempSync(join(tmpdir(), 'check-coder-'));
 const accounts = INVENTED_ACCOUNTS.map((x) => x.account);
 console.log(`${accounts.length} invented accounts; ${model}, effort ${effort}; output in ${dataDir}`);
 const run = async (pass: PassDefinition<never>, runId: string) => {
-  const lines = await runPass(pass as PassDefinition, accounts, { dataDir, runId, model, effort, concurrency: accounts.length });
+  const lines = await runPass(pass as PassDefinition, accounts, { dataDir, runId, model, effort, coder: coderFor(model), concurrency: accounts.length });
   const calls = lines.reduce((n, l) => n + l.attempts, 0);
   console.log(`${pass.id} ${pass.version}: ${lines.filter((l) => l.ok).length} of ${accounts.length} coded, ${calls} calls, ${lines.reduce((n, l) => n + l.declined, 0)} declined`);
 };

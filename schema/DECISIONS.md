@@ -1313,13 +1313,14 @@ come (see Open).
   - whether it's the person's own experience or a mention of someone else's account. Only their
     own counts; mentions belong to the direct measure;
   - its episode: the pass runs after the main passes and receives their episode list, so hits
-    can be checked against the qualifying rules. The main coder never sees area 4's list;
+    can be checked against the qualifying rules. Passes A to C never see area 4's list;
   - evidence.
 - **Decoys:** made-up details of the same kinds and specificity, each searched on the web first
   so that no known source has it, and pre-registered with the rest: five, against sixteen
   checklist details (planned at about one for every two; two were dropped, November 21, 2026). In the checklist only: that's where a coder's false positives arise, and an
   invented word would never turn up.
-- **A hit counts when both coding models find it,** with "either model" as a sensitivity check.
+- **A hit counts when both coders find it,** for the same person and detail, each working from its own
+  episodes, with "either coder" as a sensitivity check.
   Hits aren't reviewed by hand as part of the test.
 - **Explicit mentions of media.** The main pass already codes exposures, comparisons to a named
   work, identities worked out from reading or media, and the person's own view of influence,
@@ -1393,7 +1394,8 @@ project wants to know; it is not all coded at once. The field list is in
   Area 4's pass (D) also runs on every account, but as a follow-on study after areas 1 to 3 are
   analyzed, with its table frozen now (area 4, above).
 - **Everything else waits for a later pass, and every later pass runs only on the accounts the
-  first run flags.** An account is flagged when either coding model's first run flags it. That
+  first run flags.** Each coder's later passes run on the accounts its own first run flags, since they
+  add detail to its own encounters (December 31, 2026; until then either model's flag would do). That
   is the test for waiting: detail that can be coded on a fraction of the accounts waits, and
   anything that needs every account is in the first run.
 
@@ -1438,8 +1440,9 @@ project wants to know; it is not all coded at once. The field list is in
 Decided in November 2026, after a prototype and a probe on the practice pages
 ([pipeline/](../pipeline/README.md)).
 
-- **In-session, through Claude Code, on the project author's own subscription,** not through the
-  paid API. One fresh Claude Code process codes one account for one pass, so nothing carries
+- **On the project author's own subscriptions,** Claude models through Claude Code and, since December
+  31, 2026, an OpenAI model through Codex (the last item in this section), not through the
+  paid API. What follows was decided for Claude Code. One fresh Claude Code process codes one account for one pass, so nothing carries
   over between accounts. The coding prompt replaces Claude Code's own; tools, settings, and
   customizations are off, and nothing is saved by Claude Code. The model is pinned, and a call
   any other model served is rejected. The answer is constrained to the pass's JSON Schema and
@@ -1447,8 +1450,8 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   controlled (decided November 20, 2026): a cloud session gets whatever version its image has,
   so a run of several weeks can't hold one. What decides the coding (prompt, schema, model,
   effort) is fixed for a run, and the write-up says which versions coded what, as it does for
-  models. The API would be added only if the run's length, a usage cap, or a Claude Code
-  change forced it.
+  models. The API would be added only if the run's length, a usage cap, or a change in one of the
+  tools forced it.
 - **The first run is three passes, A to C, and area 4's pass D follows later** (area 4,
   above), each one fresh call per account, in this order:
 
@@ -1470,17 +1473,17 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   the coding doesn't decide it; and the pages that could be skipped are few (going by NDERF's
   own labels, under 2%), so a second rule for which pages get the later passes isn't
   worth it.
-- **Pass B is given the main coder's episodes** (November 2026). Both coding models code
-  encounters in the episodes the main coder's pass A found, so encounter agreement isn't
-  muddied by the two models splitting episodes differently, and the joined record has one
-  episode list; episode agreement is measured from the second model's own pass A on its sample.
+- **Pass B is given the same coder's episodes** from its own pass A. Through December 2026 the plan
+  gave the second model the main coder's episodes, so that encounters could be compared one by one.
+  Now that both coders code everything on their own (December 31, 2026), each uses its own, and the two
+  are compared person by person instead.
   Pass B can't add an episode: a being in an experience pass A left out is noted, with its
   evidence, and the page goes on a list to rerun pass A. The first-run encounter leaves out the
   fields that wait (passes.ts) and the cross-field rules that read them; the rules it keeps
   (credited only stands alone, one claim per referent per timing, vital status for people known
   in life and animals, the identity claim's own rules) are shared code with the full schema.
-- **Pass C is given the main coder's episodes and encounters** (November 2026), for both coding
-  models, for the same reason: each episode's ID and label, and each encounter's ID, label, and
+- **Pass C is given the same coder's episodes and encounters** (November 2026; its own since December
+  31, 2026): each episode's ID and label, and each encounter's ID, label, and
   the categories of its identity claims, so the coder can link a title such as "the Lord" to the
   right being and knows which encounters carry a Jesus claim, each of which needs a linked
   mention. It runs on every page, since most doctrine is the experiencer's own view and many
@@ -1505,9 +1508,8 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   every encounter with a Jesus claim has an affirmative mention of kind encounter linked to it.
   The later passes attach to it by episode or encounter ID; the rest of the full schema stays
   the specification that is frozen and pre-registered, and supplies the building blocks.
-  - It is built for the main coder only. The second model's pass B codes encounters in the main
-    coder's episodes while its own pass A has its own, so a joined record of its own would mix
-    two episode lists; its work is compared with the main coder's pass by pass instead.
+  - Each coder has its own, built from its own three passes (December 31, 2026). The two are never
+    merged.
   - It is private, since it holds the episode and encounter labels; publishing coded data is a
     later export that drops them.
   - A page that lacks a pass, or fails the checks, isn't joined and goes on a rerun list. A page
@@ -1559,6 +1561,13 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   with no record from some pass is rerun once. If it still has none, it can't count in any rate, so
   the write-up reports how many such pages there are, by reason, and how many of them have the
   questionnaire's suicide or overdose box ticked. No page is dropped without being counted there.
+- **The OpenAI coder gets what Claude gets, and nothing else** (December 31, 2026). Codex adds a good deal
+  to a prompt by default: its own instructions, skills, permission rules, the machine's folder and time
+  zone, and tools. `pipeline/codex.ts` takes all of it out. This was checked by pointing Codex 0.180.0
+  at a stand-in server with the real prompts and reading what it sent: our prompt without its final line
+  break, the account text exactly, no tools, and the same answer shape (with one JSON Schema keyword
+  written another way). Codex says when OpenAI sends a call to another model; such a call is rejected and
+  counted as declined, like a refusal. API keys are kept out of its reach, so the plan pays.
 - **Copied text over the cap is cut on the retry** (pass A pilot, November 2026). A first
   answer with a copy over six words is retried with the problem listed, as before. If the
   retry's only remaining problem is copies over the cap, the pipeline keeps each one's first six
@@ -1582,11 +1591,11 @@ Decided November 22, 2026, before the hypotheses.
   exploratory work, it links to the registration and says plainly where the analysis departed
   from the plan, and why. It quotes no account.
 - **The holdout is the coding's accuracy check on pages nobody tuned the prompts on,** run
-  before the full run as a go/no-go check. After the freeze, both models code the holdout, and
+  before the full run as a go/no-go check. After the freeze, both coders code the holdout, and
   the project's author hand-codes its main outcomes without seeing any model's codes for those
   pages: which episodes qualify, prior religion, who was met with any Jesus claims, and the Jesus
-  mentions. Agreement with the main coder is reported as the coding's accuracy. If the main coder
-  falls short of a bar stated in the registration on a main outcome, the prompt is fixed, the
+  mentions. Each coder's agreement with the author is reported as its accuracy. If the Claude coder
+  falls short of a bar stated in the registration on a main outcome, the prompt is fixed for both, the
   change is recorded as a dated amendment before any analysis is run, and a fresh practice round
   checks the fix. The holdout pages are then coded and analyzed with every other page. The bar,
   and how many of the two hundred pages are hand-coded, are set with the analysis plan.
@@ -1596,26 +1605,52 @@ Decided November 22, 2026, before the hypotheses.
   hand-codes the reserve's main outcomes without seeing any model's codes, and the fixed
   prompt must clear the same bar there. If it does, the full run goes ahead. If it doesn't,
   the run still goes ahead with the fixed prompt, and the accuracy reported is the
-  reserve's, stated as falling short of the bar. If the reserve isn't needed, its pages are
+  reserve's, stated as falling short of the bar. If only the OpenAI coder falls short, nothing is
+  fixed: its run goes ahead on the same prompts, and its accuracy is stated beside its results (decided
+  by the author, December 31, 2026). If the reserve isn't needed, its pages are
   coded and analyzed with every other page. Since the holdout will hold only a few dozen
   pages with a Jesus claim, every agreement figure is reported with its 95% Wilson
   interval; the bar applies to the figure itself.
-- **The coding models** (December 6, 2026). The main coder is the larger of the two models
-  piloted, at high effort; the second coder, which codes the random tenth, is the smaller one,
-  also at high effort. If a newer model is released before the holdout check, the author may
+- **Two coders, each coding every account** (decided by the author, December 31, 2026). One is a Claude
+  model run through Claude Code, the larger of the two piloted in November. The other is OpenAI's GPT
+  Sol, run through Codex. Both work at high effort, with the same prompts, schema, and checks. The exact
+  models are named in the registration, after both have done the practice pages. This replaces the plan
+  of December 6, 2026, in which a smaller Claude model coded a random tenth.
+  - **Why:** two models from one company may share blind spots, so their agreement says less. And a tenth
+    is too few for rare outcomes: if one person in a hundred reports Mary, a tenth of the accounts holds
+    about four of them.
+  - **Neither coder is primary.** Every registered test is run on each coder's data and both results
+    are reported, side by side. The two datasets are never merged or averaged, and where the results
+    differ the write-up says so.
+  - **Each works alone,** from its own episodes through its own joined record, on its own schedule.
+    Neither is shown the other's work.
+  - **What it can't show:** Claude drafted the codebook and the prompts, so the two coders are
+    independent in reading the accounts, not in what they were told to look for. The author's coding
+    of the holdout stays the only check by a person, and both coders are graded on it.
+- **Results wait for both** (decided by the author, December 31, 2026). Until both coders have finished
+  every account, nobody looks at outcomes, in either dataset. Only what keeps a run going is read: the
+  logs, refusals, and rerun lists. The holdout comparison is the exception, since it decides whether
+  the runs start.
+- **The order of coding** (December 31, 2026; drafted by Claude, for the author's review). After the
+  holdout, each coder takes the accounts in the order of `samples/ranking.json`, which is random. If a
+  plan's limits or a retired model ever ends a run early, what it finished is a random sample.
+- **If a model changes.** If a newer model is released before the holdout check, the author may
   switch to it, recorded as a dated amendment before the check, and the check then runs on the
   new model; any prompt change that the switch needs goes through a practice round first. After
   the holdout check, the models don't change, since the check measures these models with these
-  prompts. If a model is retired before the run finishes, its replacement codes the holdout with
+  prompts. If a model is retired before its run finishes, its replacement codes the holdout with
   the same prompts and is checked against the author's hand codes there, and the switch is
-  reported as a departure from the registration. Each run's private manifest records the exact
+  reported as a departure from the registration. OpenAI took older models off ChatGPT plans in
+  both October and December 2026, so this may well happen to the Sol run. Each run's private manifest records the exact
   model and usage.
-- **The two models' disagreements are measured, not settled.** The main coder's codes are the
-  data. The second model's random tenth gives agreement on the main fields, reported field by
-  field; nothing is adjudicated or recoded from it, nor from the holdout comparison. Settling the
-  tenth by hand would leave it unlike the other nine tenths, would miss errors both models share,
-  and would happen after coded results exist. Area 4 is unchanged: a hit counts only when both
-  models find it.
+- **The two coders' disagreements are measured, not settled.** Agreement is reported for every
+  account, field by field, comparing what each says of the person: which experiences qualify, prior
+  religion, who was met. Nothing is adjudicated or recoded from it, nor from the holdout comparison.
+  Settling disagreements by hand would happen after coded results exist, and would miss errors both
+  coders share. Pages where only one coder recorded a suicide attempt, an overdose, abuse, or a
+  condition are listed (`npm run check:omissions -- <data> --records <one> --against <other>`): they
+  show where a coder may have left something out, and change no code. In area 4 a hit counts only when
+  both coders find it.
 - **Three tiers of questions** (November 29, 2026). Primary questions are few and fixed exactly
   in the registration, at the freeze. Secondary questions are stated predictions, reported whatever the
   result. Exploratory questions are described with no prediction. Each is labelled in the
@@ -1803,7 +1838,7 @@ Decided November 22, 2026, before the hypotheses.
     questionnaire form is adjusted for, since the named-figures item that arrived in 2011 names
     Jesus.
   - The holdout check: the author hand-codes all 200 holdout pages' main outcomes. The full run
-    goes ahead if, for Jesus claims, the main coder finds at least 9 in 10 of the author's and at
+    goes ahead if, for Jesus claims, the Claude coder finds at least 9 in 10 of the author's and at
     least 9 in 10 of its own are ones the author accepts; and if it agrees with the author on at
     least 90% of pages for which episodes qualify and for prior religion. Cohen's kappa is
     reported alongside, not used as the bar.
@@ -2104,8 +2139,9 @@ Not built yet:
 
 To settle before the freeze:
 
-- Which models code: settled December 6, 2026 (see "The coding models," in the
-  pre-registration section above).
+- The exact models: one Claude model and one GPT Sol model, each coding every account (see "Two
+  coders," in the pre-registration section above), named after both have done the practice pages.
+- The option that runs every account, in ranking order. Only the practice pages can be run now.
 - Living status in the named-figures table was rechecked December 7, 2026: the six living
   figures (the Dalai Lama, Mata Amritanandamayi, Leo XIV, Bartholomew I, Kirill, and Tawadros
   II) are all alive. It's checked once more when the codebook is frozen, and names added after it
