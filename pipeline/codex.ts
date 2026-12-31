@@ -110,7 +110,7 @@ export function readEvents(stdout: string, model: string, durationMs: number): C
   const rerouted = items.map((i) => (i.type === 'error' ? i.message?.match(REROUTED) : null)).find((m) => m);
   // An error on its own may be a dropped connection that Codex then recovered from ("Reconnecting…"), so
   // it counts only when the turn never finished.
-  const failure = events.find((e) => e.type === 'turn.failed') ?? (finished ? undefined : events.findLast((e) => e.type === 'error'));
+  const failure = events.find((e) => e.type === 'turn.failed') ?? (finished ? undefined : events.filter((e) => e.type === 'error').at(-1));
   const said = failure ? failure.error?.message ?? failure.message ?? 'no reason given' : null;
   const tool = items.find((i) => !NOT_TOOLS.has(i.type ?? ''));
   const answer = items.filter((i) => i.type === 'agent_message').at(-1)?.text ?? '';
