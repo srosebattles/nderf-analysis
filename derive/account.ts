@@ -12,7 +12,7 @@ import { deriveQuestionnaire } from './questionnaire.ts';
 import { searchSiteCountryClaims } from './search-site.ts';
 
 /** Bumped whenever a rule here changes what a record holds. */
-export const DERIVE_VERSION = '0.1';
+export const DERIVE_VERSION = '0.2';
 
 /** Where the account's text came from, read from its page address. */
 export function textSourceOf(url: string | undefined): DerivedRecord['textSource'] {

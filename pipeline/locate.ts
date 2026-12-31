@@ -3,7 +3,8 @@
 // can't be found fails validation, which catches invented evidence.")
 //
 // Offsets are [start, end) into the narrative, or into the questionnaire item's response, as
-// the scraper parsed them. A quote matches whatever the spacing, letter case, or style of
+// derive/load.ts reads them: as the scraper parsed them, with any text it left apart following the
+// narrative. A quote matches whatever the spacing, letter case, or style of
 // quotation marks, apostrophes, and dashes; otherwise it must be exact.
 
 import type { ScrapedAccount } from '../derive/input.ts';

@@ -151,9 +151,9 @@ The earlier pass recorded those.
   doesn't know are `unrecognized_human`, usually one group.
 - **People known in ordinary life** are `family`, `relative_never_met`, `friend_or_acquaintance`,
   `clergy_known_personally`, or `known_person_relationship_not_stated` ("people I knew"). They
-  are recorded by their relationship, never by their personal name, so that nobody can be
-  identified: `name` stays null, and copied `words` leave the name out ("my aunt," not "my aunt
-  Ruth"). They need `vital`. An `unrecognized_human` gets no `name` either; a name the being
+  are recorded by their relationship, never by their personal name, since the study asks who they
+  were to the person: `name` stays null, and copied `words` leave the name out ("my aunt," not "my
+  aunt Ruth"). Only the name is left out. They need `vital`. An `unrecognized_human` gets no `name` either; a name the being
   gives itself goes in `words`.
   - `tie` is given for exactly these four: `family`, `relative_never_met`,
     `friend_or_acquaintance`, and `clergy_known_personally`, and is null for every other

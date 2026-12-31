@@ -14,6 +14,8 @@
     "derive": "node tools/derive.ts",
     "pass": "node tools/run-pass.ts",
     "join": "node tools/join.ts",
+    "check:omissions": "node tools/check-omissions.ts",
+    "check:coder": "node tools/check-coder.ts",
     "build:countries": "node tools/build-country-table.ts",
     "power": "node tools/power-estimate.ts"
   },

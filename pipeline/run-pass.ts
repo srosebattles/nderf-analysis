@@ -14,6 +14,10 @@
 // second failure is logged and nothing is kept as coded. A run is resumable: accounts already in
 // the log are skipped. A call that fails outright (a usage limit, a network error) stops the run
 // without logging the account, so resuming codes it again.
+//
+// A call the model declines is retried like any other, but it is never quiet: the log line counts
+// every declined call, even when the retry was accepted, and the join carries the reason. An account
+// an earlier pass has no record for is logged with that reason, not skipped.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -72,6 +76,9 @@ export interface LogLine {
   truncated: string[];
   attempts: number;
   problem: string | null;
+  /** How many of the attempts the model declined, or a safeguard stopped. Counted even when the
+   *  other attempt was accepted, so a refusal always shows. */
+  declined: number;
   inputTokens: number;
   outputTokens: number;
   cacheReadTokens: number;
@@ -85,6 +92,8 @@ const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 /** The run stopped because a call failed outright; resuming picks up where it stopped. */
 export class RunStopped extends Error {}
+/** An earlier pass has no record for this account, so this pass can't code it. */
+export class NoInput extends Error {}
 const CALL_FAILED = /^(call failed|no output|exited with an error|output is not JSON)/;
 
 const OVER_CAP = `copied text must be at most ${MAX_COPIED_WORDS} words`;
@@ -139,11 +148,21 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
 
   const codeOne = async (account: ScrapedAccount, position: number): Promise<LogLine> => {
     const { key, text: accountText } = renderForCoder(account, neutralKey(position));
-    const text = pass.context ? `${accountText}\n${pass.context(account, key)}` : accountText;
+    let text = accountText;
+    try {
+      if (pass.context) text = `${accountText}\n${pass.context(account, key)}`;
+    } catch (e) {
+      if (!(e instanceof NoInput)) throw e;
+      return {
+        accountId: account.id, key, claudeCodeVersion, ok: false, truncated: [], attempts: 0, problem: `not attempted: ${e.message}`, declined: 0,
+        inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, thinkingTokens: 0, listCostUsd: 0, durationMs: 0,
+      };
+    }
     const total = { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, thinkingTokens: 0, listCostUsd: 0, durationMs: 0 };
     let userText = text;
     let problem: string | null = null;
     let attempts = 0;
+    let declined = 0;
     let ok = false;
     let truncated: string[] = [];
     while (attempts < 2 && !ok) {
@@ -153,6 +172,7 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
       for (const k of ['inputTokens', 'outputTokens', 'cacheReadTokens', 'cacheWriteTokens', 'thinkingTokens'] as const) total[k] += result.usage[k];
       total.listCostUsd += result.listCostUsd;
       total.durationMs += result.durationMs;
+      if (result.declined) declined += 1;
       if (!result.ok) {
         problem = result.problem;
         // A call that failed outright (often a usage limit) stops the run, leaving this account
@@ -183,7 +203,7 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
         userText = `${text}\nYour previous answer for this account broke these rules:\n${issues.join('\n')}\n\nYour previous answer:\n${JSON.stringify(result.structuredOutput)}\n\nCode the account again, following every rule.\n`;
       }
     }
-    return { accountId: account.id, key, claudeCodeVersion, ok, truncated, attempts, problem, ...total };
+    return { accountId: account.id, key, claudeCodeVersion, ok, truncated, attempts, problem, declined, ...total };
   };
 
   const lines: LogLine[] = [];

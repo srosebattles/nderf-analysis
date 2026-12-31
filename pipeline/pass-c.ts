@@ -11,7 +11,7 @@ import type { ScrapedAccount } from '../derive/input.ts';
 import { PassC, wireJsonSchema } from '../schema/first-run.ts';
 import { locateQuotes } from './locate.ts';
 import { episodesFrom, renderEpisodes } from './pass-b.ts';
-import type { PassDefinition } from './run-pass.ts';
+import { NoInput, type PassDefinition } from './run-pass.ts';
 import { codedFrom, runIdsOf } from './runs.ts';
 
 const prompt = (name: string) => readFileSync(new URL(`../prompts/${name}`, import.meta.url), 'utf8');
@@ -100,14 +100,14 @@ export function passC(dataDir: string, episodesRunId: string, encountersRunId: s
       checked = true;
     }
     const episodes = episodesFrom(dataDir, episodesRunId, account.id);
-    if (!episodes) throw new Error(`pass A run ${episodesRunId} has no coded record for ${account.id}`);
+    if (!episodes) throw new NoInput(`pass A run ${episodesRunId} has no coded record for ${account.id}`);
     const encounters = encountersFrom(dataDir, encountersRunId, account.id);
-    if (!encounters) throw new Error(`pass B run ${encountersRunId} has no coded record for ${account.id}`);
+    if (!encounters) throw new NoInput(`pass B run ${encountersRunId} has no coded record for ${account.id}`);
     return { episodes, encounters };
   };
   return {
     id: 'pass-c',
-    version: '0.2-draft',
+    version: '0.3-draft',
     systemPrompt: PASS_C_PROMPT,
     schema: PassC,
     jsonSchema: wireJsonSchema(PassC),

@@ -18,6 +18,9 @@ export interface ScrapedPart {
   narrative: string;
   background: Record<string, string>;
   qa: ScrapedQA[];
+  /** Text under a heading the scraper couldn't tie to a question. `readAccounts` joins it to the
+   *  narrative (load.ts), so that nothing on the page goes unread; read nothing from here. */
+  other_text?: { section: string | null; text: string }[];
 }
 
 /** One entry on an NDERF index page. All of it is NDERF's wording, not the experiencer's. */

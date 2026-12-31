@@ -84,6 +84,7 @@ const answerWith = (over: object = {}) => ({
   jesusMentions: [mention(), prayer],
   missingEncounters: [],
   missingEpisodes: [],
+  withheld: [],
   ...over,
 });
 const prepared = (a: object) => preparePassC(a, ACCOUNT, EPISODES, ENCOUNTERS);

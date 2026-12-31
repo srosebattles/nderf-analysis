@@ -12,6 +12,8 @@ options.
 | [`check-derive.ts`](check-derive.ts) | `check:derive` | Builds every derived record and reports how well the rules read the pages, never which options were picked. |
 | [`run-pass.ts`](run-pass.ts) | `pass` | Runs one coding pass ([pipeline/](../pipeline/)). Uses the author's Claude plan. |
 | [`join.ts`](join.ts) | `join` | Joins passes A to C into first-run records. |
+| [`check-omissions.ts`](check-omissions.ts) | `check:omissions` | Lists what a joined run may have left out: declined and uncoded pages, anything withheld, and suicide or overdose boxes with no matching code. |
+| [`check-coder.ts`](check-coder.ts) | `check:coder` | Runs the passes on invented accounts with painful content and checks that nothing is missing. Uses the author's Claude plan. |
 | [`render-named-figures.ts`](render-named-figures.ts), [`render-visual-features.ts`](render-visual-features.ts), [`render-media-sources.ts`](render-media-sources.ts) | `render:tables` | Rewrite the tables' readable views from their source. |
 | [`build-country-table.ts`](build-country-table.ts) | `build:countries` | Builds the country table from Pew's 2025 and 2012 reports and the UN's region codes. |
 | [`power-estimate.ts`](power-estimate.ts), [`power-stats.ts`](power-stats.ts) | `power` | Drafts the power estimate in [prereg/](../prereg/), and the statistics behind it. |

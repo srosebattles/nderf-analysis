@@ -4,7 +4,9 @@
 // main coder's pass by pass.
 //
 // A page is left out, and listed for a rerun, when a pass has no coded record for it or the
-// joined record fails its checks. A page where a later pass found something an earlier pass left
+// joined record fails its checks. The list says why, in the run's own words, and marks the pages the
+// model declined, so a refusal is never just a missing page. What a coder says it left out
+// (`withheld`) is joined with the record and listed too. A page where a later pass found something an earlier pass left
 // out (an experience, a being, a Jesus claim) is joined, flagged, and listed for a rerun of the
 // earlier pass; every pass after it reruns too, since its links point into the earlier pass.
 //
@@ -18,7 +20,15 @@ import { FirstRunRecord, mentionsWithoutJesusClaim, type PassCoding } from '../s
 import type { LogLine } from './run-pass.ts';
 import { runIdsOf } from './runs.ts';
 
-export interface Rerun { accountId: string; pass: 'pass-a' | 'pass-b' | 'pass-c'; reason: string }
+type PassId = 'pass-a' | 'pass-b' | 'pass-c';
+
+/** Why a page is listed: `declined` (the model wouldn't code it), `uncoded` (no record for any
+ *  other reason), `failed_checks` (the passes don't fit together), or `missed` (a later pass found
+ *  something an earlier one left out). */
+export interface Rerun { accountId: string; pass: PassId; kind: 'declined' | 'uncoded' | 'failed_checks' | 'missed'; reason: string }
+
+/** A page where a pass says it left something out, and how many things. */
+export interface WithheldPage { accountId: string; pass: PassId; entries: number }
 
 interface Run {
   id: string;
@@ -52,6 +62,7 @@ function coding(run: Run, accountId: string): PassCoding {
   return {
     runId: run.id, passVersion: run.manifest.passVersion, model: run.manifest.model, effort: run.manifest.effort,
     claudeCodeVersion: line.claudeCodeVersion ?? 'not recorded', truncated: line.truncated ?? [],
+    declined: line.declined ?? null,
   };
 }
 
@@ -62,10 +73,22 @@ const coded = (run: Run, accountId: string): Record<string, unknown> | null => {
 
 const PASS_NAME = { 'pass-a': 'pass A', 'pass-b': 'pass B', 'pass-c': 'pass C' } as const;
 
+/** Why a pass has no record for a page, from its log. */
+function whyAbsent(run: Run | null, accountId: string, pass: PassId): Pick<Rerun, 'kind' | 'reason'> {
+  const line = run?.log.get(accountId);
+  if (!run || !line) return { kind: 'uncoded', reason: `no ${PASS_NAME[pass]} run attempted it` };
+  const declined = line.declined ?? 0;
+  const calls = `${line.attempts} call${line.attempts === 1 ? '' : 's'}${declined > 0 ? `, ${declined} declined` : ''}`;
+  return {
+    kind: declined > 0 || /^the model declined/.test(line.problem ?? '') ? 'declined' : 'uncoded',
+    reason: `no coded ${PASS_NAME[pass]} record from ${run.id}: ${line.problem ?? 'no reason logged'} (${calls})`,
+  };
+}
+
 /** Pass C's fields, whose two lists of what was missing sit apart from pass B's in the record. */
 const PASS_C_LISTS = new Set(['doctrinalStatements', 'jesusMentions', 'passCMissing']);
 
-export function joinFirstRun(dataDir: string, passARunId: string, passBRunId: string, passCRunId: string): { records: FirstRunRecord[]; reruns: Rerun[] } {
+export function joinFirstRun(dataDir: string, passARunId: string, passBRunId: string, passCRunId: string): { records: FirstRunRecord[]; reruns: Rerun[]; withheld: WithheldPage[] } {
   const as = readRuns(dataDir, passARunId, 'pass-a');
   const bs = readRuns(dataDir, passBRunId, 'pass-b');
   const cs = readRuns(dataDir, passCRunId, 'pass-c');
@@ -81,6 +104,7 @@ export function joinFirstRun(dataDir: string, passARunId: string, passBRunId: st
   }
   const records: FirstRunRecord[] = [];
   const reruns: Rerun[] = [];
+  const withheld: WithheldPage[] = [];
   // Every page any pass A run was given, the oldest run's order first.
   const accounts = [...new Set([...as].reverse().flatMap((r) => r.manifest.accounts))];
   for (const accountId of accounts) {
@@ -93,17 +117,21 @@ export function joinFirstRun(dataDir: string, passARunId: string, passBRunId: st
     const absent = !passA ? 'pass-a' : !passB ? 'pass-b' : !passC ? 'pass-c' : null;
     if (absent || !a || !b || !c || !passA || !passB || !passC) {
       const pass = absent ?? 'pass-a';
-      reruns.push({ accountId, pass, reason: `no coded ${PASS_NAME[pass]} record` });
+      reruns.push({ accountId, pass, ...whyAbsent({ 'pass-a': a, 'pass-b': b, 'pass-c': c }[pass], accountId, pass) });
       continue;
     }
-    const { missingEncounters, missingEpisodes: missingForC, ...passCFields } = passC as Record<string, unknown[]>;
+    // A run from before the field existed has no list: null, which isn't the same as an empty one.
+    const { withheld: withheldA = null, ...passAFields } = passA;
+    const { withheld: withheldB = null, ...passBFields } = passB;
+    const { withheld: withheldC = null, missingEncounters, missingEpisodes: missingForC, ...passCFields } = passC as Record<string, unknown[]>;
     const missingForB = (passB.missingEpisodes as unknown[]).length > 0;
     const unclaimed = mentionsWithoutJesusClaim({ encounters: passB.encounters as never, jesusMentions: passCFields.jesusMentions as never });
     const candidate = {
       accountId,
       coding: { passA: coding(a, accountId), passB: coding(b, accountId), passC: coding(c, accountId) },
-      ...passA, ...passB, ...passCFields,
+      ...passAFields, ...passBFields, ...passCFields,
       passCMissing: { encounters: missingEncounters, episodes: missingForC },
+      withheld: { passA: withheldA, passB: withheldB, passC: withheldC },
       needsPassARerun: missingForB || missingForC.length > 0,
       needsPassBRerun: missingEncounters.length > 0 || unclaimed.length > 0,
     };
@@ -111,14 +139,18 @@ export function joinFirstRun(dataDir: string, passARunId: string, passBRunId: st
     if (!parsed.success) {
       const first = parsed.error.issues.slice(0, 3).map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
       const ofC = parsed.error.issues.every((i) => PASS_C_LISTS.has(String(i.path[0])) || i.message.startsWith('pass C:'));
-      reruns.push({ accountId, pass: ofC ? 'pass-c' : 'pass-b', reason: `the joined record fails its checks: ${first}` });
+      reruns.push({ accountId, pass: ofC ? 'pass-c' : 'pass-b', kind: 'failed_checks', reason: `the joined record fails its checks: ${first}` });
       continue;
     }
     records.push(parsed.data);
-    if (missingForB) reruns.push({ accountId, pass: 'pass-a', reason: 'pass B found an experience pass A left out' });
-    if (missingForC.length > 0) reruns.push({ accountId, pass: 'pass-a', reason: 'pass C found an experience pass A left out' });
-    if (missingEncounters.length > 0) reruns.push({ accountId, pass: 'pass-b', reason: 'pass C found a being pass B left out' });
-    if (unclaimed.length > 0) reruns.push({ accountId, pass: 'pass-b', reason: 'pass C calls a being Jesus that pass B gave no Jesus claim' });
+    for (const [pass, list] of [['pass-a', withheldA], ['pass-b', withheldB], ['pass-c', withheldC]] as const) {
+      const entries = (list as unknown[] | null)?.length ?? 0;
+      if (entries > 0) withheld.push({ accountId, pass, entries });
+    }
+    if (missingForB) reruns.push({ accountId, pass: 'pass-a', kind: 'missed', reason: 'pass B found an experience pass A left out' });
+    if (missingForC.length > 0) reruns.push({ accountId, pass: 'pass-a', kind: 'missed', reason: 'pass C found an experience pass A left out' });
+    if (missingEncounters.length > 0) reruns.push({ accountId, pass: 'pass-b', kind: 'missed', reason: 'pass C found a being pass B left out' });
+    if (unclaimed.length > 0) reruns.push({ accountId, pass: 'pass-b', kind: 'missed', reason: 'pass C calls a being Jesus that pass B gave no Jesus claim' });
   }
-  return { records, reruns };
+  return { records, reruns, withheld };
 }

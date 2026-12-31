@@ -12,11 +12,13 @@ const n = counter && existsSync(counter) ? Number(readFileSync(counter, 'utf8'))
 if (counter) writeFileSync(counter, String(n + 1));
 const args = process.argv.slice(2);
 const stdin = readFileSync(0, 'utf8');
-if (process.env.FAKE_CLAUDE_ECHO) writeFileSync(`${process.env.FAKE_CLAUDE_ECHO}.${n}`, JSON.stringify({ args, stdin }));
+if (process.env.FAKE_CLAUDE_ECHO) writeFileSync(`${process.env.FAKE_CLAUDE_ECHO}.${n}`, JSON.stringify({
+  args, stdin, env: Object.fromEntries(Object.entries(process.env).filter(([k]) => /^CLAUDE_CODE_DISABLE_(REFUSAL|MODEL_ACCESS)_FALLBACK$/.test(k))),
+}));
 const step = script[Math.min(n, script.length - 1)] ?? {};
 const model = step.model ?? args[args.indexOf('--model') + 1];
 process.stdout.write(JSON.stringify({
   type: 'result', subtype: step.subtype ?? 'success', is_error: step.is_error ?? false, stop_reason: step.stop_reason ?? 'tool_use',
-  structured_output: step.output,
+  structured_output: step.output, result: step.result,
   modelUsage: { [model]: { inputTokens: 10, outputTokens: 20, cacheReadInputTokens: 30, cacheCreationInputTokens: 40, thinkingTokens: 5, costUSD: 0.01 } },
 }));

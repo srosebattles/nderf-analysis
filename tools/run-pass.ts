@@ -89,7 +89,7 @@ let lines: LogLine[];
 try {
   lines = await runPass(pass, accounts, {
     dataDir, runId, model, effort, concurrency: Number(value('concurrency') ?? 1), only: pages,
-    onAccount: (l) => console.log(`${l.key} ${l.ok ? 'ok' : `FAILED: ${l.problem}`}${l.truncated.length ? `, cut to the cap: ${l.truncated.join(', ')}` : ''} (${l.attempts} call${l.attempts > 1 ? 's' : ''}, ${l.outputTokens} tokens out, ${(l.durationMs / 1000).toFixed(0)} s)`),
+    onAccount: (l) => console.log(`${l.key} ${l.ok ? 'ok' : `FAILED: ${l.problem}`}${l.truncated.length ? `, cut to the cap: ${l.truncated.join(', ')}` : ''} (${l.attempts} call${l.attempts > 1 ? 's' : ''}, ${l.declined ? `${l.declined} DECLINED, ` : ''}${l.outputTokens} tokens out, ${(l.durationMs / 1000).toFixed(0)} s)`),
   });
 } catch (e) {
   if (!(e instanceof RunStopped)) throw e;
@@ -99,6 +99,6 @@ try {
   process.exitCode = 2;
 }
 const sum = (k: keyof LogLine) => lines.reduce((n, l) => n + (l[k] as number), 0);
-console.log(`\nrun ${runId}: ${lines.filter((l) => l.ok).length} of ${lines.length} coded, ${sum('attempts')} calls`);
+console.log(`\nrun ${runId}: ${lines.filter((l) => l.ok).length} of ${lines.length} coded, ${sum('attempts')} calls, ${sum('declined')} declined by the model`);
 console.log(`tokens: ${sum('inputTokens')} in, ${sum('cacheReadTokens')} cache read, ${sum('cacheWriteTokens')} cache write, ${sum('outputTokens')} out (${sum('thinkingTokens')} thinking)`);
 console.log(`time: ${(sum('durationMs') / 60000).toFixed(1)} minutes; at API list prices this would have cost $${sum('listCostUsd').toFixed(2)}`);

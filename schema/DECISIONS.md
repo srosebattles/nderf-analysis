@@ -5,7 +5,11 @@ Decisions behind [codebook-schema.ts](codebook-schema.ts) and
 decided from the data's structure and metadata (field coverage, questionnaire wording, menu
 values, editor tags) before any account text was read, then revised after trial-coding practice
 round 1 (fifty pages). Areas 3 and 4 were designed after that round was read. No account
-outside the practice set has been read.
+outside the practice set has been read. **The practice pages were coded by Claude, not by the
+project's author:** every comparison below with the "practice coding" sets Claude's runs beside
+Claude's own earlier reading, so it shows consistency, not accuracy. The author's coding of the
+holdout is the first check by a person. (Corrected December 31, 2026; some passages had called it hand
+coding, and two READMEs had called it the author's.)
 
 ## Conventions
 
@@ -44,6 +48,12 @@ outside the practice set has been read.
   NDERF's AI-inferred country and age band among them are kept separate and marked as NDERF's.
   NDERF's terms allow the accounts to be used for research but not redistributed, so no account
   text is published in full; very short quotations of six words or fewer are permitted.
+- **The whole page is read** (December 31, 2026). On seven accounts the scraper found text under a
+  heading it couldn't tie to a question and kept it in a field of its own (`other_text`), which
+  nothing here read: from twenty characters of an account to more than 41,000. It now follows the
+  narrative, under its heading, as soon as the accounts are loaded (`derive/load.ts`), so the
+  coder, the word counts, the keyword counts, and the overlap check all see it. None of the seven is in
+  the practice set, the holdout, or the reserve, and the text itself hasn't been read.
 - **No account text in this repository.** The LLM's quotes are converted to offsets and dropped;
   raw responses stay in the private data repository. Strings copied from accounts are capped
   at six words. The cap is a limit, not a target: copy the term, name, or title as written,
@@ -65,7 +75,8 @@ outside the practice set has been read.
   recreational drugs, conditions that can produce hallucinations, other mental health
   conditions, psychiatric medication, and a longing to return after the experience, including
   suicidal thoughts tied to it). It describes accounts that are already public, in
-  our words, not theirs.
+  our words, not theirs. The coder writes to the private repository, and publishing is a separate
+  step the author decides on later (December 31, 2026).
 
 ## Area 1: eligibility and provenance
 
@@ -378,8 +389,9 @@ outside the practice set has been read.
   - A resolution is flagged when a statement offered to explain the experience decided it, and
     the resolver can run without such statements for the sensitivity analysis.
 
-  On the practice record, prior religion matches the hand resolution on all forty-eight pages
-  where the hand coding settled one, with one conflict flagged.
+  On the practice record, prior religion matches the practice coding's resolution on all forty-eight
+  pages where it settled one, with one conflict flagged. Both are Claude's work, so this shows that the
+  rule does what was meant, not that it answers correctly.
 
 ## Area 3: encounters
 
@@ -1360,7 +1372,7 @@ project wants to know; it is not all coded at once. The field list is in
   | What beings do | disposition, actions, communication, response, Christ-specific content, denials | any encounter |
   | Hostile beings and distress | hostile iconography, names invoked, distressing content | a hostile-being claim, or an episode whose tone is distressing or mixed |
 
-- **Why.** Every pass in the first run needs a prompt, a pilot, and a check against hand coding
+- **Why.** Every pass in the first run needs a prompt, a pilot, and a check on the practice pages
   before the freeze, so each field kept out of it is less to get right before anything can
   run. On the five full trial records, the fields that wait came to about 30% of
   the output, and they carry most of the encounter's cross-field rules. Token cost is the
@@ -1487,10 +1499,33 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   schema can't: what counts, what doesn't, and values whose meaning isn't plain from their
   names, with invented examples. A test checks that every field and value a prompt names
   exists in the schema, so a prompt can't go stale silently. Prompts are drafted by Claude, reviewed
-  by the author, piloted on the practice pages against the hand coding, and frozen with the
+  by the author, piloted on the practice pages against Claude's own practice coding, and frozen with the
   codebook. A skill (Claude Code's packaged instructions) was considered and set aside: it is
   loaded through Claude Code's own machinery, so the exact text the coder received couldn't be
   stated, and it would mean turning customizations back on.
+- **Sensitive content is coded in full** (December 31, 2026). The author's concern was that a coder
+  might decide for itself that privacy outranks accuracy on some account, and say nothing. Until then
+  no prompt told it otherwise, and pass B's rule on personal names gave "so that nobody can be
+  identified" as its reason. Now:
+  - the shared prompt says that the answer goes to a private repository, that publishing any of it is
+    a separate decision the author makes later, and that privacy, sensitivity, and who might be upset
+    are never the coder's reasons to leave something out or word it vaguely;
+  - the rule on personal names stays, with its real use stated: the study asks who someone was to the
+    person, not what they were called. It covers names and nothing else;
+  - each pass must give a list, `withheld`, of anything it left out or softened for a reason other
+    than a rule: what, where, and why. It is joined with the record, private like the labels. A run
+    from before the field existed has null there, not an empty list;
+  - the coder's suicide and overdose codes are compared with the questionnaire's own boxes, which it
+    doesn't decide (`npm run check:omissions`), and both models are tried on invented accounts with
+    painful content after any prompt change (`npm run check:coder`).
+- **A refusal is recorded as a refusal** (December 31, 2026). Claude Code by default answers a declined
+  request with another model, which the pipeline would have logged as the wrong model's answer. That
+  switch is off. A declined call is counted in the log and in the joined record even when the retry is
+  accepted, and a page no call would code is listed by the join as declined, with its reason.
+- **Pages that never get coded** (December 31, 2026; drafted by Claude, for the author's review). A page
+  with no record from some pass is rerun once. If it still has none, it can't count in any rate, so
+  the write-up reports how many such pages there are, by reason, and how many of them have the
+  questionnaire's suicide or overdose box ticked. No page is dropped without being counted there.
 - **Copied text over the cap is cut on the retry** (pass A pilot, November 2026). A first
   answer with a copy over six words is retried with the problem listed, as before. If the
   retry's only remaining problem is copies over the cap, the pipeline keeps each one's first six
@@ -1986,9 +2021,9 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.5-draft, pass B 0.3-draft, pass C
-0.2-draft), piloted with both coding models on the fifty practice pages and given a final
-practice run; the first-run record that joins them; and the resolvers for areas 1 and 2 (which
+details). Built since: the prompts for passes A to C (pass A 0.6-draft, pass B 0.4-draft, pass C
+0.3-draft), piloted with both coding models on the fifty practice pages and given a final
+practice run on the versions before these (the December 31, 2026 changes need another); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);
 and, on December 7, 2026, the country table and the power estimate's draft (both above).
 Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as full JSON

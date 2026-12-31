@@ -7,6 +7,9 @@
 //   customizations (--safe-mode), nothing saved to disk afterward (--no-session-persistence);
 // - the model and effort are pinned, with no fallback model; the result reports which model
 //   served the call, and a call any other model touched is rejected;
+// - a call the model declines comes back as declined. By default Claude Code reruns a declined
+//   request on another model, which would look here like the wrong model answering and hide the
+//   refusal, so both of its automatic switches are turned off (CODER_ENV);
 // - the answer comes back as structured output against the pass's JSON Schema (--json-schema),
 //   and the caller validates it again with zod, which also checks the cross-field rules.
 //
@@ -33,6 +36,8 @@ export interface ClaudeCodeResult {
   ok: boolean;
   /** Why the call was rejected, when ok is false. */
   problem: string | null;
+  /** The model declined the account, or a safeguard stopped it. */
+  declined: boolean;
   structuredOutput: unknown;
   /** The models that served the call, from Claude Code's own report. */
   models: string[];
@@ -97,6 +102,24 @@ export function claudeCodeArgs(call: Pick<ClaudeCodeCall, 'model' | 'effort' | '
   ];
 }
 
+/** Turns off Claude Code's automatic switches to another model: after a request is declined, and
+ *  when a model isn't available to the account. */
+export const CODER_ENV = { CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK: '1', CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK: '1' } as const;
+
+/** Claude Code's wordings for a declined request, for versions or cases that report it as an API
+ *  error without the stop reason "refusal". */
+const DECLINED_TEXT = /can.t help with this\. Start a new session|safeguards flagged this|violate our Usage Policy|blocked by content filtering policy/i;
+
+/** Why the model declined, or null when it didn't. Claude Code reports a refusal as an error, so
+ *  this is read before anything else: an outright failure stops the run, a refusal must not. */
+function declineOf(raw: Record<string, unknown>): string | null {
+  const said = typeof raw.result === 'string' ? raw.result : '';
+  if (raw.stop_reason !== 'refusal' && !(raw.is_error === true && DECLINED_TEXT.test(said))) return null;
+  const category = said.match(/Details:\s*`?\[([a-z_]+)\]/)?.[1];
+  const filtered = /content filtering policy/i.test(said);
+  return filtered ? 'the model declined (the output filter stopped its answer)' : `the model declined${category ? ` (${category})` : ''}`;
+}
+
 type Usage = { inputTokens?: number; outputTokens?: number; cacheReadInputTokens?: number; cacheCreationInputTokens?: number; thinkingTokens?: number; costUSD?: number };
 
 /** Reads Claude Code's JSON result and decides whether to accept it. */
@@ -106,7 +129,7 @@ export function readResult(stdout: string, model: string, durationMs: number): C
   try {
     raw = JSON.parse(stdout);
   } catch {
-    return { ok: false, problem: 'output is not JSON', structuredOutput: null, models: [], usage: empty, listCostUsd: 0, durationMs, raw: stdout.slice(0, 2000) };
+    return { ok: false, problem: 'output is not JSON', declined: false, structuredOutput: null, models: [], usage: empty, listCostUsd: 0, durationMs, raw: stdout.slice(0, 2000) };
   }
   const modelUsage = (raw.modelUsage ?? {}) as Record<string, Usage>;
   const models = Object.keys(modelUsage);
@@ -115,14 +138,15 @@ export function readResult(stdout: string, model: string, durationMs: number): C
     inputTokens: sum('inputTokens'), outputTokens: sum('outputTokens'), cacheReadTokens: sum('cacheReadInputTokens'),
     cacheWriteTokens: sum('cacheCreationInputTokens'), thinkingTokens: sum('thinkingTokens'),
   };
+  const declined = declineOf(raw);
   const problem =
-    raw.is_error === true || raw.subtype !== 'success' ? `call failed (${String(raw.subtype ?? 'error')}${raw.api_error_status ? `, ${String(raw.api_error_status)}` : ''})`
-    : raw.stop_reason === 'refusal' ? 'the model declined'
+    declined !== null ? declined
+    : raw.is_error === true || raw.subtype !== 'success' ? `call failed (${String(raw.subtype ?? 'error')}${raw.api_error_status ? `, ${String(raw.api_error_status)}` : ''})`
     : models.length === 0 ? 'no model reported'
     : models.some((m) => m !== model) ? `served by ${models.join(', ')}, not ${model}`
     : raw.structured_output === undefined || raw.structured_output === null ? 'no structured output'
     : null;
-  return { ok: problem === null, problem, structuredOutput: raw.structured_output ?? null, models, usage, listCostUsd: sum('costUSD'), durationMs, raw };
+  return { ok: problem === null, problem, declined: declined !== null || Number(raw.safety_stops ?? 0) > 0, structuredOutput: raw.structured_output ?? null, models, usage, listCostUsd: sum('costUSD'), durationMs, raw };
 }
 
 export function runClaudeCode(call: ClaudeCodeCall): Promise<ClaudeCodeResult> {
@@ -130,7 +154,7 @@ export function runClaudeCode(call: ClaudeCodeCall): Promise<ClaudeCodeResult> {
   const cwd = mkdtempSync(join(tmpdir(), 'nderf-coder-'));
   const started = Date.now();
   return new Promise((resolve) => {
-    const child = execFile(call.executable ?? 'claude', args, { cwd, timeout: call.timeoutMs ?? 15 * 60_000, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
+    const child = execFile(call.executable ?? 'claude', args, { cwd, env: { ...process.env, ...CODER_ENV }, timeout: call.timeoutMs ?? 15 * 60_000, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
       rmSync(cwd, { recursive: true, force: true });
       const result = readResult(stdout, call.model, Date.now() - started);
       if (error && result.ok) resolve({ ...result, ok: false, problem: `exited with an error: ${error.message.split('\n')[0]}` });

@@ -14,6 +14,24 @@ instructions follow these conventions; where they are more specific, they win. T
 lists every field and its allowed values; the instructions explain only what the schema
 can't.
 
+## Where your answer goes, and what isn't yours to weigh
+
+Your answer is saved in a private repository. Whether any of it is published, and in what form,
+is a separate decision that the project's author makes later. So privacy, sensitivity, and who might
+be upset or identified are never reasons for you to leave something out or word it vaguely.
+Leaving something out to be careful makes the record wrong, and changes what the study finds.
+
+- **Code painful and private material as fully as anything else.** Suicide attempts, suicidal
+  thoughts, overdoses, drug use, mental health conditions, and whatever else is hard to read are
+  recorded wherever a field calls for them, with the same evidence as any other value.
+- **Be plain in your own words.** A label or description names what happened as directly as the
+  account does ("the suicide attempt in college," not "a hard time in college").
+- **Leave nothing out quietly.** If you leave out, soften, or can't code something for any reason
+  other than a rule in these instructions, list it in `withheld`: `what` it is, its `place`, and
+  `why`. An empty list says that you withheld nothing. Following a rule
+  isn't withholding: don't list a personal name the rules leave out, a detail no field asks for,
+  something a later pass codes, or an answer of `not_stated` or `unclear`.
+
 ## How the account is laid out
 
 - The first line is `ACCOUNT` and the account's key (for example `A0042`). Use the key wherever
@@ -62,7 +80,8 @@ included. An entry with more than six words is rejected.
 
 Never copy the personal name of someone known in ordinary life (a relative, a friend, a doctor,
 the person themselves) into such a field: copy "my aunt," not "my aunt Ruth." Names of public
-figures are fine.
+figures are fine. The study asks who someone was to the person, not what they were called. The rule
+covers names and nothing else: code everything else said about them.
 
 ## Rules that hold everywhere
 

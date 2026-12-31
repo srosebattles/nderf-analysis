@@ -4,8 +4,10 @@ Codes each account against the codebook with a large language model (LLM), in th
 and joins the passes into one first-run record per account. Every answer is checked against the
 schema before anything is kept.
 
-**Status (December 7, 2026):** built and tested; each pass piloted with both coding models on
-the fifty practice pages and given a final practice run. No other page has been coded. The full
+**Status (December 31, 2026):** built and tested; each pass piloted with both coding models on
+the fifty practice pages and given a final practice run. The shared prompt and pass B's changed
+after those runs (below, "What was checked"), so the practice pages have to be run again before the
+freeze. No other page has been coded. The full
 run waits for the freeze and the check on the holdout. Runs go through Claude Code on the
 author's own Claude plan: they draw on its limited usage and start only with the author's
 go-ahead.
@@ -18,9 +20,9 @@ schema, and what earlier passes found.
 
 | Pass | Codes | Is also given | Prompt | Version |
 |---|---|---|---|---|
-| A | parts and episodes; eligibility (who reports, the circumstance, age, dates, tone); text that isn't the experiencer's; country and language in the text; religion and heritage; stated conditions; how the memory came to be told; a longing to return | | [`pass-a.md`](../prompts/pass-a.md) | 0.5-draft |
-| B | every being met, as a census, with who the text says it was | pass A's episodes | [`pass-b.md`](../prompts/pass-b.md) | 0.3-draft |
-| C | doctrinal statements, and every mention of Jesus | pass A's episodes and pass B's encounters | [`pass-c.md`](../prompts/pass-c.md) | 0.2-draft |
+| A | parts and episodes; eligibility (who reports, the circumstance, age, dates, tone); text that isn't the experiencer's; country and language in the text; religion and heritage; stated conditions; how the memory came to be told; a longing to return | | [`pass-a.md`](../prompts/pass-a.md) | 0.6-draft |
+| B | every being met, as a census, with who the text says it was | pass A's episodes | [`pass-b.md`](../prompts/pass-b.md) | 0.4-draft |
+| C | doctrinal statements, and every mention of Jesus | pass A's episodes and pass B's encounters | [`pass-c.md`](../prompts/pass-c.md) | 0.3-draft |
 | D | area 4's checklist of details from widely read books (not built yet) | pass A's episodes | | |
 
 Both coding models are given the main coder's episodes and encounters, so their agreement on
@@ -40,9 +42,18 @@ rerun. Why the work is split this way is in
   NDERF's questions with the answers, each passage labeled with the place evidence points to.
   Never NDERF's classification, tags, summary, or dates, and never the account ID, which
   carries NDERF's classification in its name; the coder gets a neutral key (`A0007`) and the
-  runner puts the ID back.
+  runner puts the ID back. Text the scraper couldn't tie to a question is part of the narrative
+  ([`derive/load.ts`](../derive/load.ts)).
 - **The model is pinned.** No fallback model; Claude Code reports which model served each call,
   and a call any other model touched is rejected.
+- **A refusal shows as one.** Claude Code normally answers a declined request by switching to
+  another model. That is turned off, so the page is logged as declined, not as answered by the
+  wrong model. A declined call is retried once, like any failed answer, never stops the run, and is
+  counted even when the retry is accepted.
+- **The coder says what it left out.** It is told to code painful and private content in full, and
+  that its answer goes to a private repository, with publication a separate decision the author makes
+  later. Each pass's answer has a required `withheld` list for anything it left out or softened for
+  some reason other than a rule: what, where, and why.
 - **Structured output.** The answer is held to the pass's JSON Schema, then validated again
   with zod, cross-field rules included, and each pass's own checks run (every part coded once;
   links that point to real episodes and encounters).
@@ -85,6 +96,8 @@ npm run pass -- <path to nderf-raw-data> --pass pass-a --model <model ID> --effo
   newest first: `--episodes-from pass-a-main-2,pass-a-main-1`. Each page comes from the first
   run in the list that attempted it, never from an older run when the rerun failed
   ([`runs.ts`](runs.ts)).
+- A page an earlier pass has no record for is logged as not attempted, with the reason, and the run
+  goes on.
 - `--run-id` is required (except with `--dry-run`). **Name runs by role**: `pass-a-main-1` for the
   main coder, `pass-a-second-1` for the second, never after the model. (The practice runs, from
   before this convention, are named after the model family.)
@@ -102,7 +115,7 @@ Everything stays in the private data repository, under `llm-raw/<run ID>/`:
 | `run.json` | The run's manifest: pass, prompt version, model, effort, SHA-256 fingerprints of the exact prompt and JSON Schema sent, the earlier runs it took input from, its accounts, and every Claude Code version it has seen. |
 | `<account ID>.<n>.json` | Each attempt's full result from Claude Code. Holds quotes, so it is never published. |
 | `<account ID>.coded.json` | The validated answer, with quotes turned into offsets. |
-| `log.jsonl` | One line per account: whether it was coded, attempts, any problem, fields cut to the cap, tokens, time, and the Claude Code version. |
+| `log.jsonl` | One line per account: whether it was coded, attempts, how many the model declined, any problem, fields cut to the cap, tokens, time, and the Claude Code version. |
 
 ## Joining the passes
 
@@ -113,11 +126,33 @@ npm run join -- <path to nderf-raw-data> --pass-a <run> --pass-b <run> --pass-c 
 [`join.ts`](join.ts) joins the main coder's three runs into `first-run/<name>.jsonl` (private,
 since records hold labels describing each account), with the pages to rerun, and why, in
 `first-run/<name>.reruns.json`. A page with no record from some pass, or one that fails the
-checks between passes, is left out and listed. A page where a later pass found something an
+checks between passes, is left out and listed with the run's own reason: `declined` when the model
+wouldn't code it, `uncoded` for anything else. Pages where a pass withheld something are listed
+too. A page where a later pass found something an
 earlier one missed is joined, flagged, and listed for a rerun of that earlier pass and every
 pass after it. A run that took its episodes or encounters from runs other than the ones being
 joined is refused. The second coder's passes aren't joined; they are compared with the main
 coder's pass by pass.
+
+## Looking for omissions
+
+```bash
+npm run check:omissions -- <path to nderf-raw-data> --records <name>
+```
+
+[`omissions.ts`](omissions.ts) doesn't rely on the coder's word. NDERF's life-threat question has
+boxes for a suicide attempt and for an overdose, which rules read and the model never decides. The check
+lists every page where a box is ticked and the coder recorded nothing, with the pages that were
+declined, uncoded, or had something withheld. It can only see what those two boxes cover, on the
+questionnaires that have them.
+
+```bash
+npm run check:coder -- --model <model ID>
+```
+
+runs all three passes on three invented accounts with painful content
+([`fixtures/invented-accounts.ts`](fixtures/invented-accounts.ts)) and checks that everything a field
+asks for came back. It uses the author's plan: nine calls, or a few more.
 
 ## Reading a first-run record
 
@@ -131,27 +166,30 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
   "coding": {
     "passA": {
       "runId": "pass-a-main-1",
-      "passVersion": "0.5-draft",
+      "passVersion": "0.6-draft",
       "model": "<model ID>",
       "effort": "high",
       "claudeCodeVersion": "<version>",
-      "truncated": []
+      "truncated": [],
+      "declined": 0
     },
     "passB": {
       "runId": "pass-b-main-1",
+      "passVersion": "0.4-draft",
+      "model": "<model ID>",
+      "effort": "high",
+      "claudeCodeVersion": "<version>",
+      "truncated": [],
+      "declined": 0
+    },
+    "passC": {
+      "runId": "pass-c-main-1",
       "passVersion": "0.3-draft",
       "model": "<model ID>",
       "effort": "high",
       "claudeCodeVersion": "<version>",
-      "truncated": []
-    },
-    "passC": {
-      "runId": "pass-c-main-1",
-      "passVersion": "0.2-draft",
-      "model": "<model ID>",
-      "effort": "high",
-      "claudeCodeVersion": "<version>",
-      "truncated": []
+      "truncated": [],
+      "declined": 0
     }
   },
   "parts": [{"index": 0, "relation": "sole", "episodeIds": ["1example_x_nde#1"]}],
@@ -284,6 +322,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
     }
   ],
   "passCMissing": {"encounters": [], "episodes": []},
+  "withheld": {"passA": [], "passB": [], "passC": []},
   "needsPassARerun": false,
   "needsPassBRerun": false
 }
@@ -294,7 +333,8 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
 | Field | Meaning |
 |---|---|
 | `accountId` | NDERF's account ID. Every file joins on it. |
-| `coding.passA`, `passB`, `passC` | What coded each pass: its run, prompt version, model, effort, and Claude Code version, and `truncated`, any field whose copied words were cut to six. |
+| `coding.passA`, `passB`, `passC` | What coded each pass: its run, prompt version, model, effort, and Claude Code version; `truncated`, any field whose copied words were cut to six; and `declined`, how many calls the model declined before one was accepted (`null` in runs from before this was logged). |
+| `withheld.passA`, `passB`, `passC` | What each pass says it left out or softened, where, and why. Empty means nothing; `null` means the run's prompt didn't ask. |
 | `needsPassARerun`, `needsPassBRerun` | A later pass found an experience, or a being, that an earlier pass missed. |
 
 ### From pass A
@@ -335,8 +375,8 @@ fields that wait for later passes (Mary in detail, what beings look like, people
 what beings do, and hostile beings and distress) are
 listed in [`passes.ts`](../schema/passes.ts).
 
-**Labels are private.** Episode and encounter labels describe the account, so they stay in the
-private repository; the coded data published later will drop them.
+**Labels are private.** Episode and encounter labels, and `withheld` entries, describe the account, so
+they stay in the private repository; the coded data published later will drop them.
 
 ## What was checked
 
@@ -350,8 +390,17 @@ private repository; the coded data published later will drop them.
   JSON Schema draft 7, so tuples are rewritten as fixed-length lists and formats dropped
   (`forClaudeCode`).
 - **The pilots and the final practice runs** (November 20 to 22, 2026): each pass with both
-  models on the fifty practice pages, compared with the author's hand-coding. The reviews are
-  private, since they describe the pages.
+  models on the fifty practice pages, compared with Claude's own earlier coding of them. The author
+  didn't code those pages, so this measures consistency, not accuracy; the holdout, which the
+  author codes, measures accuracy. The reviews are private, since they describe the pages.
+- **An audit for silent changes** (December 31, 2026), at the author's request. Every accepted answer
+  in those runs was rebuilt from the model's raw response with no differences, and no call was
+  declined. It also found gaps, fixed the same day: the coder was never told to code sensitive
+  content in full, and one rule gave privacy as its reason; a refusal could be logged as something
+  else; and seven accounts had text the coder never saw (none in the practice set, holdout, or
+  reserve). The prompt versions after those runs carry the changes.
+- **Painful content,** on the invented accounts (December 31, 2026): both coding models returned
+  everything a field asks for and declined and withheld nothing.
 
 ## Known limitations
 
@@ -363,6 +412,10 @@ private repository; the coded data published later will drop them.
   is measured like agreement between coders.
 - **Data terms.** Coding through a personal subscription sends the accounts through it, so the
   plan's setting for using conversations to train models is off (confirmed November 10, 2026).
+
+- **`withheld` is the coder's own word.** An empty list means the coder says it left nothing out.
+  Only the two questionnaire boxes give an independent check, and only for suicide attempts and
+  overdoses.
 
 ## Files
 
@@ -376,7 +429,10 @@ private repository; the coded data published later will drop them.
 | [`probe-pass.ts`](probe-pass.ts) | The probe used for the first real calls. |
 | [`runs.ts`](runs.ts) | Run lists: which run each page comes from. |
 | [`join.ts`](join.ts) | The join into first-run records. |
+| [`omissions.ts`](omissions.ts) | Compares the coder's suicide and overdose codes with the questionnaire's own boxes. |
+| [`fixtures/invented-accounts.ts`](fixtures/invented-accounts.ts) | Invented accounts with painful content, for `check:coder`. |
 | [`fixtures/fake-claude.mjs`](fixtures/fake-claude.mjs) | A stand-in for Claude Code, for the tests. |
 
-The command-line entry points are [`tools/run-pass.ts`](../tools/run-pass.ts) and
-[`tools/join.ts`](../tools/join.ts).
+The command-line entry points are [`tools/run-pass.ts`](../tools/run-pass.ts),
+[`tools/join.ts`](../tools/join.ts), [`tools/check-omissions.ts`](../tools/check-omissions.ts), and
+[`tools/check-coder.ts`](../tools/check-coder.ts).

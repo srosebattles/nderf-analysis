@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import type { ScrapedAccount } from '../derive/input.ts';
 import { PassA } from '../schema/first-run.ts';
 import { PASS_A, PASS_A_PROMPT, preparePassA } from './pass-a.ts';
+import { PASS_B_PROMPT, passB } from './pass-b.ts';
+import { PASS_C_PROMPT, passC } from './pass-c.ts';
 
 /** Every value and every field name in the schema the coder is shown. */
 function schemaNames(schema: unknown): Set<string> {
@@ -61,7 +63,7 @@ const ANSWER = {
   nonExperiencerText: [], textClaims: { countries: [], language: null },
   background: { religionStatements: [], heritageStatements: [] }, conditions: [],
   provenance: { exposures: [], priorDevotion: [], memory: [], priorTellings: [], tellingVaries: [], reactions: [], disclaimers: [], naturalExplanations: [], predispositions: [], influenceStatements: [] },
-  longingToReturn: [],
+  longingToReturn: [], withheld: [],
 };
 
 test('a valid answer is prepared and passes', () => {
@@ -95,4 +97,17 @@ test('pass A\'s own rules', () => {
 test('checks only the account can answer: every part once, IDs from this account', () => {
   assert.match(preparePassA({ ...ANSWER, parts: [] }, ACCOUNT).problems[0], /has 1 part/);
   assert.match(preparePassA({ ...ANSWER, episodes: [{ ...episode(1, 'x'), episodeId: '1other_nde#1' }] }, ACCOUNT).problems[0], /must begin with/);
+});
+
+test('every pass is told where its answer goes, that caution is no reason to omit anything, and how to report an omission', () => {
+  for (const prompt of [PASS_A_PROMPT, PASS_B_PROMPT, PASS_C_PROMPT]) {
+    assert.match(prompt, /saved in a private repository/);
+    assert.match(prompt, /separate decision that the project's author makes later/);
+    assert.match(prompt, /never reasons for you to leave something out/);
+    assert.match(prompt, /list it in `withheld`/);
+    assert.doesNotMatch(prompt, /so that nobody can be\s+identified/); // privacy isn't the coder's reason for anything
+  }
+  for (const pass of [PASS_A, passB('/nowhere', 'a'), passC('/nowhere', 'a', 'b')]) {
+    assert.ok((pass.jsonSchema as { required: string[] }).required.includes('withheld'), `${pass.id} must always give the list`);
+  }
 });

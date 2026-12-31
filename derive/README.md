@@ -20,7 +20,7 @@ the timing and the publishing are decided in [DECISIONS.md, "Open"](../schema/DE
 | [`editorial.ts`](editorial.ts) | NDERF's classification and tags, and the countries and languages the tags name. |
 | [`search-site.ts`](search-site.ts) | The fields NDERF's search site adds for its newest thousand or so accounts. |
 | [`keywords.ts`](keywords.ts) | The Jesus keyword counts, run only at the freeze. |
-| [`input.ts`](input.ts), [`load.ts`](load.ts) | The scraper's record format, and reading it from the data repository. |
+| [`input.ts`](input.ts), [`load.ts`](load.ts) | The scraper's record format, and reading it from the data repository. Text the scraper couldn't tie to a question is joined to the narrative here, so that every reader sees the whole page. |
 
 Each has a test file beside it, built on invented accounts.
 
@@ -43,7 +43,7 @@ part, on form D, with a few menu answers. It is valid against the schema (`Deriv
 {
   "accountId": "1example_x_nde",
   "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  "deriveVersion": "0.1",
+  "deriveVersion": "0.2",
   "textSource": "archive",
   "nderf": {
     "classificationRaw": {"page": "Probable NDE", "listings": ["Probable NDE"], "searchSite": []},

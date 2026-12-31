@@ -8,7 +8,7 @@ import type { ScrapedAccount } from '../derive/input.ts';
 import { claudeCodeArgs, forClaudeCode, readResult } from './claude-code.ts';
 import { neutralKey, renderForCoder, restoreAccountId } from './coder-input.ts';
 import { CopiedText } from '../schema/codebook-schema.ts';
-import { cutCopies, type LogLine, type PassDefinition, RunStopped, runPass } from './run-pass.ts';
+import { cutCopies, type LogLine, NoInput, type PassDefinition, RunStopped, runPass } from './run-pass.ts';
 
 const FAKE = new URL('./fixtures/fake-claude.mjs', import.meta.url).pathname;
 const MODEL = 'model-main'; // invented: any string the runner pins
@@ -65,9 +65,27 @@ test('a result is rejected when another model served it, the call failed, or not
   assert.equal(readResult(result({}), MODEL, 5).listCostUsd, 0.02);
   assert.match(readResult(result({ modelUsage: { [MODEL]: {}, 'model-other': {} } }), MODEL, 5).problem ?? '', /served by/);
   assert.match(readResult(result({ is_error: true, subtype: 'error_during_execution' }), MODEL, 5).problem ?? '', /call failed/);
-  assert.match(readResult(result({ stop_reason: 'refusal' }), MODEL, 5).problem ?? '', /declined/);
   assert.match(readResult(result({ structured_output: undefined }), MODEL, 5).problem ?? '', /no structured output/);
   assert.match(readResult('not json', MODEL, 5).problem ?? '', /not JSON/);
+});
+
+test('a refusal is read as one, however Claude Code reports it, and never as a failed call', () => {
+  const result = (over: object) => readResult(JSON.stringify({ subtype: 'success', is_error: false, structured_output: { a: 1 }, modelUsage: { [MODEL]: {} }, ...over }), MODEL, 5);
+  const declined = (over: object) => {
+    const r = result(over);
+    assert.deepEqual([r.ok, r.declined], [false, true]);
+    return r.problem;
+  };
+  assert.equal(declined({ stop_reason: 'refusal' }), 'the model declined');
+  // As an API error, which would otherwise stop the run.
+  assert.equal(declined({ stop_reason: 'refusal', is_error: true, result: 'API Error: Model X is unable to help.\nDetails: `[some_category]`' }), 'the model declined (some_category)');
+  assert.equal(declined({ is_error: true, result: "API Error: Model X can't help with this. Start a new session to continue." }), 'the model declined');
+  assert.match(declined({ is_error: true, result: 'API Error: Output blocked by content filtering policy' }) ?? '', /output filter/);
+  // An ordinary failure, or an account that happens to use such words, isn't one.
+  assert.deepEqual([result({ is_error: true, result: 'API Error: overloaded' }).declined, result({ result: 'violate our Usage Policy' }).declined], [false, false]);
+  assert.equal(result({}).declined, false);
+  // A safeguard that stopped part of an accepted call is still counted.
+  assert.deepEqual([result({ safety_stops: 1 }).ok, result({ safety_stops: 1 }).declined], [true, true]);
 });
 
 const PASS: PassDefinition<{ episodeId: string; count: number }> = {
@@ -133,6 +151,29 @@ test('on the retry, copied text over the cap is cut and listed; other problems s
   const [fixed] = await runCapped([{ output: { episodeId: 'A0001#1', words: long } }, { output: { episodeId: 'A0001#1', words: 'one two' } }]);
   assert.deepEqual([fixed.ok, fixed.truncated], [true, []]);
   assert.deepEqual(cutCopies({ a: [{ w: long }] }, [['a', 0, 'w']]), { a: [{ w: 'one two three four five six' }] });
+});
+
+test('a declined call is counted even when the retry is accepted, and never stops the run', async () => {
+  const refusal = { stop_reason: 'refusal', is_error: true, result: 'API Error: declined' };
+  const once = await runIn([refusal, { output: { episodeId: 'A0001#1', count: 1 } }]).run();
+  assert.deepEqual([once[0].ok, once[0].attempts, once[0].declined, once[0].problem], [true, 2, 1, null]);
+  const twice = await runIn([refusal]).run();
+  assert.deepEqual([twice[0].ok, twice[0].attempts, twice[0].declined, twice[0].problem], [false, 2, 2, 'the model declined']);
+});
+
+test("Claude Code's own switches to another model are off, so a refusal can't be answered by one", async () => {
+  const { dataDir, run } = runIn([{ output: { episodeId: 'A0001#1', count: 1 } }]);
+  await run();
+  const { env } = JSON.parse(readFileSync(join(dataDir, 'echo.0'), 'utf8'));
+  assert.deepEqual(env, { CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK: '1', CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK: '1' });
+});
+
+test('an account an earlier pass has no record for is logged with the reason, and the run goes on', async () => {
+  const OTHER: ScrapedAccount = { ...ACCOUNT, id: '1example_y_probable_nde' };
+  const { dataDir } = runIn([{ output: { episodeId: 'A0002#1', count: 1 } }]);
+  const pass = { ...PASS, context: (a: ScrapedAccount) => { if (a.id === ACCOUNT.id) throw new NoInput('no pass A record'); return ''; } };
+  const lines = await runPass(pass as PassDefinition, [ACCOUNT, OTHER], { dataDir, runId: 'r1', model: MODEL, effort: 'low', executable: FAKE });
+  assert.deepEqual(lines.map((l) => [l.ok, l.attempts, l.problem]), [[false, 0, 'not attempted: no pass A record'], [true, 1, null]]);
 });
 
 test('a call that fails outright stops the run, and resuming codes that account', async () => {
