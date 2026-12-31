@@ -63,7 +63,7 @@ const ANSWER = {
   nonExperiencerText: [], textClaims: { countries: [], language: null },
   background: { religionStatements: [], heritageStatements: [] }, conditions: [],
   provenance: { exposures: [], priorDevotion: [], memory: [], priorTellings: [], tellingVaries: [], reactions: [], disclaimers: [], naturalExplanations: [], predispositions: [], influenceStatements: [] },
-  longingToReturn: [], withheld: [],
+  longingToReturn: [], abuseAndAssault: [], withheld: [],
 };
 
 test('a valid answer is prepared and passes', () => {
@@ -92,6 +92,25 @@ test('pass A\'s own rules', () => {
   assert.equal(check(aged(12, 'yes')), true);
   assert.equal(check(aged([12, 13], 'unclear')), true);
   assert.equal(check(aged([14, 16], 'unclear')), false);
+});
+
+test('abuse and assault: a timing for every episode, once, and an attempt kept apart from a completed act', () => {
+  const entry = (over: object = {}) => ({
+    type: 'sexual', completion: 'attempted', lifeStage: 'adulthood', by: 'stranger', words: 'the ferryman', evidence: evidence('cold water'),
+    episodes: [{ episodeId: '1example_x_nde#1', when: 'caused_it' }, { episodeId: '1example_x_nde#2', when: 'before' }], ...over,
+  });
+  const check = (over?: object) => PassA.safeParse(preparePassA({ ...ANSWER, episodes: [episode(1, 'a'), episode(2, 'b')], abuseAndAssault: [entry(over)] }, ACCOUNT).value).success;
+  assert.equal(check(), true);
+  assert.equal(check({ episodes: [{ episodeId: '1example_x_nde#1', when: 'caused_it' }] }), false); // an episode with no timing
+  assert.equal(check({ episodes: [1, 1].map((n) => ({ episodeId: `1example_x_nde#${n}`, when: 'before' })) }), false);
+  assert.equal(check({ evidence: [] }), false);
+});
+
+test("the coder is told why abuse and assault matter, but not which findings the study would compare", () => {
+  const section = PASS_A_PROMPT.split('## Abuse and assault')[1].split('\n## ')[0];
+  assert.match(section, /which would make that comparison wrong/);
+  assert.doesNotMatch(section, /beings? met|encounter|relative who|female/i);
+  for (const later of [PASS_B_PROMPT, PASS_C_PROMPT]) assert.doesNotMatch(later, /abuse|assault/i); // the passes that code beings aren't told at all
 });
 
 test('checks only the account can answer: every part once, IDs from this account', () => {

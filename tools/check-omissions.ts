@@ -3,16 +3,22 @@
 //   npm run check:omissions -- <path to nderf-raw-data> --records <name> [--derived practice]
 //
 // Reads <data>/first-run/<name>.jsonl and <name>.reruns.json (npm run join) and
-// <data>/derived/<practice or accounts>.jsonl, and prints: pages the model declined, or that have no
+// <data>/derived/<practice or accounts>.jsonl, and searches the coded pages' own text for words for abuse
+// and assault. It prints: pages the model declined, or that have no
 // record for another reason; calls declined before one was accepted; pages where a pass says it
-// withheld something; and pages where the questionnaire's suicide or overdose box is ticked and the
-// coder recorded neither. It prints account IDs and counts, never account text, and changes nothing.
+// withheld something; pages where the questionnaire's suicide or overdose box is ticked and the
+// coder recorded neither; and pages with words such as "molested" where the coder recorded no such event.
+// It prints account IDs and counts, never account text, and changes nothing.
+//
+// It searches only pages a run has coded, and until the codebook is frozen only practice pages, so it
+// can't show anything about accounts that are meant to stay unread.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { readAccounts } from '../derive/load.ts';
 import type { Rerun, WithheldPage } from '../pipeline/join.ts';
-import { tickedBoxes } from '../pipeline/omissions.ts';
-import type { DerivedRecord } from '../schema/codebook-schema.ts';
+import { abuseWordPages, tickedBoxes } from '../pipeline/omissions.ts';
+import { type DerivedRecord, SCHEMA_VERSION } from '../schema/codebook-schema.ts';
 import type { FirstRunRecord } from '../schema/first-run.ts';
 
 const argv = process.argv.slice(2);
@@ -28,6 +34,17 @@ const records = lines<FirstRunRecord>(join(dataDir, 'first-run', `${name}.jsonl`
 const rerunsFile = join(dataDir, 'first-run', `${name}.reruns.json`);
 const held = existsSync(rerunsFile) ? (JSON.parse(readFileSync(rerunsFile, 'utf8')) as { reruns: Rerun[]; withheld?: WithheldPage[] }) : { reruns: [] };
 const derived = lines<DerivedRecord>(join(dataDir, 'derived', `${value('derived') ?? 'practice'}.jsonl`));
+
+const covered = [...new Set([...records.map((r) => r.accountId), ...held.reruns.map((r) => r.accountId)])];
+if (SCHEMA_VERSION.endsWith('-draft')) {
+  const practice = JSON.parse(readFileSync(new URL('../samples/practice.json', import.meta.url), 'utf8')) as { rounds: { ids: string[] }[] };
+  const ids = new Set(practice.rounds.flatMap((r) => r.ids));
+  const others = covered.filter((id) => !ids.has(id)).length;
+  if (others > 0) {
+    console.error(`${others} of these pages aren't practice pages, and the codebook isn't frozen (${SCHEMA_VERSION}): not searched.`);
+    process.exit(1);
+  }
+}
 
 const list = (title: string, items: string[]) => {
   console.log(`\n${title}: ${items.length}`);
@@ -50,4 +67,14 @@ for (const [cause, label] of [['suicide_attempt', 'Suicide attempt'], ['overdose
   const count = (outcome: string) => own.filter((b) => b.outcome === outcome).length;
   console.log(`\n${label} box ticked: ${own.length} (${count('coded')} also coded, ${count('not_coded')} not coded, ${count('not_joined')} on pages with no record)`);
   for (const b of own.filter((x) => x.outcome !== 'coded')) console.log(`  ${b.accountId}, part ${b.part}: ${b.outcome === 'not_coded' ? 'not coded; read the page' : 'no record'}`);
+}
+
+const wanted = new Set(covered);
+const accounts = new Map(readAccounts(dataDir).filter((a) => wanted.has(a.id)).map((a) => [a.id, a]));
+const pages = abuseWordPages(records, absent.map((r) => r.accountId), accounts);
+for (const [kind, label] of [['sexual', 'Words for sexual violence'], ['any', 'Other words for abuse or assault']] as const) {
+  const own = pages.filter((p) => p.kind === kind);
+  const count = (outcome: string) => own.filter((p) => p.outcome === outcome).length;
+  console.log(`\n${label}: ${own.length} pages (${count('coded')} also coded, ${count('not_coded')} not coded, ${count('not_joined')} with no record, ${count('not_asked')} from a prompt that didn't ask)`);
+  for (const p of own.filter((x) => x.outcome !== 'coded')) console.log(`  ${p.accountId}, ${p.words} found: ${p.outcome === 'not_coded' ? 'not coded; read the page' : p.outcome === 'not_joined' ? 'no record' : 'not asked'}`);
 }

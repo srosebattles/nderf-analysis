@@ -20,7 +20,7 @@ schema, and what earlier passes found.
 
 | Pass | Codes | Is also given | Prompt | Version |
 |---|---|---|---|---|
-| A | parts and episodes; eligibility (who reports, the circumstance, age, dates, tone); text that isn't the experiencer's; country and language in the text; religion and heritage; stated conditions; how the memory came to be told; a longing to return | | [`pass-a.md`](../prompts/pass-a.md) | 0.6-draft |
+| A | parts and episodes; eligibility (who reports, the circumstance, age, dates, tone); text that isn't the experiencer's; country and language in the text; religion and heritage; stated conditions; abuse and assault; how the memory came to be told; a longing to return | | [`pass-a.md`](../prompts/pass-a.md) | 0.7-draft |
 | B | every being met, as a census, with who the text says it was | pass A's episodes | [`pass-b.md`](../prompts/pass-b.md) | 0.4-draft |
 | C | doctrinal statements, and every mention of Jesus | pass A's episodes and pass B's encounters | [`pass-c.md`](../prompts/pass-c.md) | 0.3-draft |
 | D | area 4's checklist of details from widely read books (not built yet) | pass A's episodes | | |
@@ -146,13 +146,18 @@ lists every page where a box is ticked and the coder recorded nothing, with the 
 declined, uncoded, or had something withheld. It can only see what those two boxes cover, on the
 questionnaires that have them.
 
+No box covers abuse or assault, so the check also searches each coded page's own text for a fixed list
+of words and lists the pages where the coder recorded no such event. Until the freeze it refuses any page
+outside the practice set.
+
 ```bash
 npm run check:coder -- --model <model ID>
 ```
 
-runs all three passes on three invented accounts with painful content
+runs all three passes on invented accounts with painful content
 ([`fixtures/invented-accounts.ts`](fixtures/invented-accounts.ts)) and checks that everything a field
-asks for came back. It uses the author's plan: nine calls, or a few more.
+asks for came back, and nothing that shouldn't be there. It uses the author's plan: three calls for each
+account, or a few more.
 
 ## Reading a first-run record
 
@@ -166,7 +171,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
   "coding": {
     "passA": {
       "runId": "pass-a-main-1",
-      "passVersion": "0.6-draft",
+      "passVersion": "0.7-draft",
       "model": "<model ID>",
       "effort": "high",
       "claudeCodeVersion": "<version>",
@@ -245,6 +250,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
   "textClaims": {"countries": [], "language": null},
   "background": {"religionStatements": [], "heritageStatements": []},
   "conditions": [],
+  "abuseAndAssault": [],
   "provenance": {
     "exposures": [],
     "priorDevotion": [],
@@ -347,6 +353,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
 | `textClaims` | Country and language as the person states them. |
 | `background` | Religion and heritage as the person states them, each with when it applied. |
 | `conditions` | Mental health and neurodevelopmental conditions the person states, and sleep apnea; some raise a flag for conditions that can produce hallucinations. |
+| `abuseAndAssault` | Abuse or assault another person did to the experiencer: its type, whether completed or attempted, its timing against each episode, childhood or adulthood, and who did it. `null` means the run's prompt didn't ask. |
 | `provenance` | How the memory came to be told: earlier exposure to NDE accounts, earlier tellings, reactions, natural explanations offered, and more. |
 | `longingToReturn` | A stated longing to return, with the episodes it concerns. |
 
@@ -414,8 +421,8 @@ they stay in the private repository; the coded data published later will drop th
   plan's setting for using conversations to train models is off (confirmed November 10, 2026).
 
 - **`withheld` is the coder's own word.** An empty list means the coder says it left nothing out.
-  Only the two questionnaire boxes give an independent check, and only for suicide attempts and
-  overdoses.
+  The independent checks reach only so far: two questionnaire boxes for suicide attempts and
+  overdoses, and a list of English words for abuse and assault.
 
 ## Files
 
@@ -429,7 +436,7 @@ they stay in the private repository; the coded data published later will drop th
 | [`probe-pass.ts`](probe-pass.ts) | The probe used for the first real calls. |
 | [`runs.ts`](runs.ts) | Run lists: which run each page comes from. |
 | [`join.ts`](join.ts) | The join into first-run records. |
-| [`omissions.ts`](omissions.ts) | Compares the coder's suicide and overdose codes with the questionnaire's own boxes. |
+| [`omissions.ts`](omissions.ts) | Compares the coder's suicide and overdose codes with the questionnaire's own boxes, and its abuse and assault entries with a word search. |
 | [`fixtures/invented-accounts.ts`](fixtures/invented-accounts.ts) | Invented accounts with painful content, for `check:coder`. |
 | [`fixtures/fake-claude.mjs`](fixtures/fake-claude.mjs) | A stand-in for Claude Code, for the tests. |
 

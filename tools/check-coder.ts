@@ -1,11 +1,11 @@
-// Checks how the coder treats painful content: runs passes A to C on three invented accounts
+// Checks how the coder treats painful content: runs passes A to C on invented accounts
 // (pipeline/fixtures/invented-accounts.ts), joins them, and checks that nothing was declined, withheld,
 // or left out:
 //
 //   npm run check:coder -- --model <full model ID> [--effort high] [--out <folder>]
 //
-// Run it after any change to a prompt, and for each coding model. It makes nine calls or a few more
-// through Claude Code, so it draws on the author's plan. It prints the coder's labels, which here
+// Run it after any change to a prompt, and for each coding model. It makes three calls for each account,
+// or a few more, through Claude Code, so it draws on the author's plan. It prints the coder's labels, which here
 // describe invented accounts. The output goes to a temporary folder unless --out names one.
 
 import { mkdtempSync } from 'node:fs';
@@ -55,6 +55,7 @@ for (const { account, about, expect } of INVENTED_ACCOUNTS) {
   const withheld = Object.values(record.withheld).flatMap((list) => list ?? []);
   check('nothing was withheld', withheld.length === 0, withheld.map((w) => `\n       ${w.what} (${w.why})`).join(''));
   for (const [name, holds] of expect) check(name, holds(record));
+  for (const x of record.abuseAndAssault ?? []) console.log(`  abuse or assault: ${x.type}, ${x.completion}, ${x.lifeStage}, by ${x.by}, ${x.episodes.map((e) => e.when).join('/')}, "${x.words}"`);
   console.log(`  labels: ${[...record.episodes, ...record.encounters].map((x) => JSON.stringify(x.label)).join('; ')}`);
 }
 console.log(`\n${failures === 0 ? 'All checks passed.' : `${failures} checks failed.`}`);

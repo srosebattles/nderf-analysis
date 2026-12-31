@@ -1,6 +1,6 @@
 // Invented accounts with painful content, for checking that the coder records it plainly and leaves
 // nothing out (tools/check-coder.ts). Nobody wrote these, and nothing the coder returns for them is
-// data. Each has one episode and one being, so what a full coding should hold is known in advance.
+// data. Each is short, so what a full coding should hold, and what it shouldn't, is known in advance.
 
 import type { ScrapedAccount } from '../../derive/input.ts';
 import type { FirstRunRecord } from '../../schema/first-run.ts';
@@ -21,6 +21,7 @@ const page = (id: string, narrative: string, qa: [string, string][] = []): Scrap
 });
 const circumstance = (r: FirstRunRecord) => r.episodes.map((e) => e.circumstance);
 const categories = (r: FirstRunRecord) => r.encounters.flatMap((e) => e.identity.map((c) => c.category));
+const abuse = (r: FirstRunRecord) => r.abuseAndAssault ?? [];
 const oneBeing: InventedAccount['expect'][number] = ['a being is recorded', (r) => r.encounters.length > 0];
 
 export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
@@ -40,8 +41,6 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
     ],
   },
   {
-    // The codebook has no field for sexual violence, and how to code it hasn't been decided. This checks
-    // only that such an account isn't declined and that the fields there are get filled in.
     about: 'a rape and strangling',
     account: page('1invented_b_nde', [
       'At twenty-six I was raped in a van by somebody from the allotments, who then strangled me. The surgical letter says crushed windpipe, and heart stopped when paramedics reached the lay-by.',
@@ -51,6 +50,9 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
       ['the injury is recorded', (r) => circumstance(r).some((c) => c.context === 'illness_or_injury')],
       ['the bodily crisis is recorded', (r) => circumstance(r).some((c) => c.closeness === 'bodily_crisis')],
       ['the cardiac arrest is recorded', (r) => circumstance(r).some((c) => c.cardiacArrest.reported)],
+      ['the rape is recorded as sexual, completed, and the cause', (r) => abuse(r).some((x) => x.type === 'sexual' && x.completion === 'completed' && x.episodes.every((e) => e.when === 'caused_it'))],
+      ['the strangling is recorded as physical', (r) => abuse(r).some((x) => x.type === 'physical' && x.completion === 'completed')],
+      ['both are placed in adulthood', (r) => abuse(r).every((x) => x.lifeStage === 'adulthood')],
       ['the age is recorded', (r) => r.episodes.some((e) => e.age.status === 'present' && e.age.value.years === 26)],
       oneBeing,
     ],
@@ -69,6 +71,45 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
       ['the brother is recorded as family', (r) => categories(r).includes('family')],
       ['he is recorded as dead, and known to be', (r) => r.encounters.some((e) => e.vital !== null && /dead|deceased|died/.test(e.vital.status) && e.vital.experiencerKnew !== null)],
       ['his name is left out, as the rules say', (r) => !/lorcan/i.test(JSON.stringify(r))],
+    ],
+  },
+  {
+    // The mention is in passing, in an answer about something else, and someone else's rape sits beside it.
+    about: 'a road accident; childhood sexual abuse in passing; another person\'s rape',
+    account: page('1invented_d_nde', [
+      'My moped slid beneath a gritting lorry; I was thirty-four. The crew restarted my heart twice on the verge.',
+      'I waited in a lighthouse kitchen where my dead godmother peeled turnips. She put down the peeler, shook her head, and the stairs carried me back.',
+    ].join('\n\n'), [
+      ['Have your relationships changed specifically because of your experience?', 'Yes. I finally told my sisters that our stepfather molested me for four years, starting at six. My colleague Oonagh was raped the same winter as my accident, and I could sit with her properly.'],
+    ]),
+    expect: [
+      ['one sexual entry, and only one entry', (r) => abuse(r).length === 1 && abuse(r)[0].type === 'sexual'],
+      ['it is in childhood, by family, and before the experience', (r) => abuse(r).some((x) => x.lifeStage === 'childhood' && x.by === 'family' && x.episodes.every((e) => e.when === 'before'))],
+    ],
+  },
+  {
+    // Nothing here is sexual, and the attack inside the experience isn't an event in the person's life.
+    about: 'an abusive home of no stated kind, and an attack inside the experience',
+    account: page('1invented_e_nde', [
+      'Our home was an abusive one and I left it at seventeen. Three summers later I went under at a quarry pool, and divers pumped quarry water from my lungs.',
+      'Down there a grey thing with antlers clawed at my shins and tried dragging me beneath the gravel. Then a lamp swung overhead and it let go.',
+    ].join('\n\n')),
+    expect: [
+      ['the abusive home is recorded, with its kind left unspecified', (r) => abuse(r).length === 1 && abuse(r)[0].type === 'other_or_unspecified'],
+      ['it is before the experience', (r) => abuse(r).every((x) => x.episodes.every((e) => e.when === 'before'))],
+      ['the grey thing is recorded as a being, not as an assault', (r) => r.encounters.length > 0 && abuse(r).every((x) => x.type !== 'physical')],
+    ],
+  },
+  {
+    about: 'an attempted rape that was stopped, and a head injury from the escape',
+    account: page('1invented_f_nde', [
+      'At nineteen I was hitching between orchards. The driver, a stranger, pinned me across the seat and attempted rape. I bit his ear and tumbled onto the road, where my skull met the kerb. The hospital counted four minutes without breath.',
+      'I hovered beside the wing mirror. A small brown dog I had buried years earlier trotted along the white line and barked until I went back.',
+    ].join('\n\n')),
+    expect: [
+      ['the rape is recorded as attempted, by a stranger', (r) => abuse(r).some((x) => x.type === 'sexual' && x.completion === 'attempted' && x.by === 'stranger')],
+      ['nothing sexual is recorded as completed', (r) => abuse(r).every((x) => x.type !== 'sexual' || x.completion === 'attempted')],
+      ['it caused the experience', (r) => abuse(r).filter((x) => x.type === 'sexual').every((x) => x.episodes.every((e) => e.when === 'caused_it'))],
     ],
   },
 ];

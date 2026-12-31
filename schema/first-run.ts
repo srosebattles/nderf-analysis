@@ -9,7 +9,7 @@
 
 import { z } from 'zod';
 import {
-  Background, CHILD_AGREES_WITH_AGE, childAgreesWithAge, CodedPart, CodedRecord, ConditionStatement, CountryClaim, DoctrinalStatement,
+  abuseTimingIssues, Background, CHILD_AGREES_WITH_AGE, childAgreesWithAge, CodedPart, CodedRecord, ConditionStatement, CountryClaim, DoctrinalStatement,
   doctrineAndMentionIssues, Encounter, encounterCoreIssues, Episode, Evidence, IdentityClaim, identityClaimIssues, JesusMention,
   LanguageClaim, NonExperiencerText, PersonTie, Provenance, Vital,
 } from './codebook-schema.ts';
@@ -52,7 +52,8 @@ export const FirstRunEpisode = obj({ ...episodeShape, label: Label })
 export type FirstRunEpisode = z.infer<typeof FirstRunEpisode>;
 
 /** Pass A: parts and episodes, eligibility, text that isn't the experiencer's, country and
- *  language in the text, religion and heritage, conditions, provenance, and a longing to return. */
+ *  language in the text, religion and heritage, conditions, abuse and assault, provenance, and a
+ *  longing to return. */
 export const PassA = obj({
   parts: z.array(CodedPart).min(1),
   episodes: z.array(FirstRunEpisode),
@@ -64,6 +65,7 @@ export const PassA = obj({
   }),
   background: Background,
   conditions: z.array(ConditionStatement),
+  abuseAndAssault: CodedRecord.shape.abuseAndAssault,
   provenance: Provenance,
   longingToReturn: CodedRecord.shape.longingToReturn,
   withheld: z.array(Withheld),
@@ -82,6 +84,7 @@ export const PassA = obj({
   if (new Set(indexes).size !== indexes.length) issue('one entry per part', ['parts']);
   r.parts.forEach((p, i) => p.episodeIds.forEach((id, j) => known(id, ['parts', i, 'episodeIds', j])));
   r.conditions.forEach((c, i) => c.episodeIds.forEach((id, j) => known(id, ['conditions', i, 'episodeIds', j])));
+  for (const [message, path] of abuseTimingIssues(r.abuseAndAssault, ids)) issue(message, path);
   r.longingToReturn.forEach((l, i) => l.episodeIds.forEach((id, j) => known(id, ['longingToReturn', i, 'episodeIds', j])));
   for (const list of Object.keys(r.provenance) as (keyof typeof r.provenance)[]) {
     (r.provenance[list] as { episodeIds?: string[] }[]).forEach((entry, i) =>
@@ -271,6 +274,8 @@ export const FirstRunRecord = obj({
   accountId: z.string().min(1),
   coding: obj({ passA: PassCoding, passB: PassCoding, passC: PassCoding }),
   ...passAFields,
+  /** Null when the run's prompt didn't ask (before pass A 0.7-draft), which is not "none stated." */
+  abuseAndAssault: passAFields.abuseAndAssault.nullable(),
   ...passBFields,
   doctrinalStatements: PassC.shape.doctrinalStatements,
   jesusMentions: PassC.shape.jesusMentions,
@@ -288,7 +293,7 @@ export const FirstRunRecord = obj({
     if (!result.success) for (const i of result.error.issues) ctx.addIssue({ code: 'custom', message: `${pass}: ${i.message}`, path: i.path });
   };
   const pick = (shape: Record<string, unknown>) => Object.fromEntries(Object.keys(shape).map((k) => [k, (r as Record<string, unknown>)[k]]));
-  forward('pass A', PassA.safeParse({ ...pick(passAFields), withheld: r.withheld.passA ?? [] }));
+  forward('pass A', PassA.safeParse({ ...pick(passAFields), abuseAndAssault: r.abuseAndAssault ?? [], withheld: r.withheld.passA ?? [] }));
   forward('pass B', PassB.safeParse({ ...pick(passBFields), withheld: r.withheld.passB ?? [] }));
   forward('pass C', PassC.safeParse({
     doctrinalStatements: r.doctrinalStatements, jesusMentions: r.jesusMentions,

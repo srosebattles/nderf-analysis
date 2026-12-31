@@ -1138,6 +1138,37 @@ were reviewed and approved in November 2026, after trial coding.
   aftereffect rather than part of the encounter question, kept because it's cheap and
   rarely recorded elsewhere.
 
+### Abuse and assault (sensitive)
+
+Decided by the author December 31, 2026, after an audit found that the codebook had no place for
+sexual violence and that runs noted it unevenly. Two of the fifty practice pages report it, on one
+as what caused the experience and on the other in passing, and two more report abuse of another or unstated kind.
+
+- **What is recorded:** abuse or assault another person did to the experiencer in life, one entry for
+  each event or stretch of abuse: its type (sexual, physical, or other or unspecified); whether it was
+  completed or attempted; its timing against every episode on the page (caused it, ongoing, before,
+  after, or not stated); childhood or adulthood; and who did it (family, someone known, a stranger, or not
+  stated), with the words and evidence.
+- **Other abuse and assault are recorded too,** not only sexual violence. Without them, an effect of
+  sexual violence couldn't be told from an effect of being attacked.
+- **Explicit only.** "Abusive" with no kind given is never taken as sexual.
+- **The coder is told why it matters, not what we expect.** Pass A's prompt says that the study may
+  compare accounts that mention abuse with accounts that don't, so that a case left out would count as
+  an account without it. It doesn't say that beings are what would be compared, and passes B and C,
+  which code beings, aren't told of the field at all: a coder who knew might see what it expected.
+- **An independent check.** No questionnaire box covers this, so a fixed list of words is searched for in
+  every coded page's own text, and a page that has one where the coder recorded nothing is read
+  (`npm run check:omissions`; the list is `ABUSE_WORDS` in `pipeline/omissions.ts`). Before the freeze
+  the search runs only on practice pages. There it finds the four pages above and no others. It can't
+  find a case told in other words or another language.
+- **Details drafted by Claude, for the author's review:** one event of two types gets two entries;
+  being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; childhood is
+  under eighteen, and a stretch that ran on into adulthood is "both"; a spouse or partner is family; and
+  war, accidents, medical treatment, past lives, and what a being did inside the experience are left
+  out.
+- **How it is analyzed** is in the exploratory tier, below. Whether this field is published along with
+  the other coded data is the author's decision, not yet made.
+
 ## Area 4: influence from widely read accounts
 
 Whether idiosyncratic details from widely read accounts turn up in later ones. Designed one
@@ -1342,7 +1373,7 @@ project wants to know; it is not all coded at once. The field list is in
   whatever else needs every account.** It codes:
   - area 1: episodes, reporter, circumstance and its flags, child and age, dates, tone, the
     experiencer's own labels, whether the surroundings are reported as alive, every stated
-    condition, and psychiatric medication;
+    condition, abuse and assault, and psychiatric medication;
   - area 2: religion and heritage statements, and country and language claims;
   - encounters as a census: how each being was perceived, physical presence, count, every
     identity claim in full (with the relationship and any religious role), vital status and
@@ -1421,7 +1452,7 @@ Decided in November 2026, after a prototype and a probe on the practice pages
 
   | Pass | Codes | Given |
   |---|---|---|
-  | A | parts and episodes; eligibility (reporter, circumstance, child and age, dates, tone, the experiencer's own labels, surroundings reported as alive, psychiatric medication); text that isn't the experiencer's; country and language in the text; religion and heritage statements; stated conditions; all of provenance; a longing to return | the account |
+  | A | parts and episodes; eligibility (reporter, circumstance, child and age, dates, tone, the experiencer's own labels, surroundings reported as alive, psychiatric medication); text that isn't the experiencer's; country and language in the text; religion and heritage statements; stated conditions; abuse and assault; all of provenance; a longing to return | the account |
   | B | the encounters, as a census | the account and A's episodes |
   | C | doctrinal statements and every mention of Jesus | the account, A's episodes, and B's encounters |
   | D | area 4's checklist and list of media, after areas 1 to 3 are analyzed | the account and A's episodes |
@@ -1799,6 +1830,24 @@ Decided November 22, 2026, before the hypotheses.
   Jesus rates by posting year. Anything needing the appearance, conduct, or hostile-and-distress
   passes (how beings look, what they do, the kinds of distressing content) goes to a second
   write-up.
+- **Abuse, assault, and who is met** (exploratory; December 31, 2026). Two questions from the author,
+  with no prediction registered, since how many accounts report abuse isn't known: are people who report
+  sexual violence less likely to meet any being, and more likely to meet a female relative?
+  - The group is people with a qualifying experience that the sexual violence caused, came before, or
+    was ongoing during. Violence that came later, or whose timing isn't stated, is counted apart.
+  - Attempted and completed assaults are counted together, and the result is also given without the
+    attempts. Assault that caused the experience is also reported apart from earlier abuse, and abuse by
+    family apart from the rest.
+  - The comparisons are with people who report other abuse or assault, and with people who mention none.
+    The second group includes people who had such a history and didn't say so.
+  - Women are compared with women and men with men, since both the violence and the relatives met may
+    differ by gender.
+  - A being counts only as part of the experience. People physically present, an attacker among them,
+    don't count.
+  - Every figure is given with its count and its 95% Wilson interval. Two in fifty practice pages would
+    mean about 170 people, but anything from about 50 to 570 fits, and even at 170 only gaps of about
+    eleven points or more could be seen reliably.
+  - The rules for the group and the comparisons are written as code before the freeze.
 - **Miller's figures, matched** (November 30, 2026). Miller read 141 consecutive NDERF cases, a
   fifth of which brought up Jesus; after setting aside drug experiences, dreams and visions,
   attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
@@ -2021,7 +2070,7 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.6-draft, pass B 0.4-draft, pass C
+details). Built since: the prompts for passes A to C (pass A 0.7-draft, pass B 0.4-draft, pass C
 0.3-draft), piloted with both coding models on the fifty practice pages and given a final
 practice run on the versions before these (the December 31, 2026 changes need another); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);

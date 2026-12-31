@@ -129,7 +129,7 @@ export function joinFirstRun(dataDir: string, passARunId: string, passBRunId: st
     const candidate = {
       accountId,
       coding: { passA: coding(a, accountId), passB: coding(b, accountId), passC: coding(c, accountId) },
-      ...passAFields, ...passBFields, ...passCFields,
+      ...passAFields, abuseAndAssault: passAFields.abuseAndAssault ?? null, ...passBFields, ...passCFields,
       passCMissing: { encounters: missingEncounters, episodes: missingForC },
       withheld: { passA: withheldA, passB: withheldB, passC: withheldC },
       needsPassARerun: missingForB || missingForC.length > 0,

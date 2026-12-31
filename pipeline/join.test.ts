@@ -26,7 +26,7 @@ const PASS_A = {
   nonExperiencerText: [], textClaims: { countries: [], language: null },
   background: { religionStatements: [], heritageStatements: [] }, conditions: [],
   provenance: { exposures: [], priorDevotion: [], memory: [], priorTellings: [], tellingVaries: [], reactions: [], disclaimers: [], naturalExplanations: [], predispositions: [], influenceStatements: [] },
-  longingToReturn: [], withheld: [],
+  longingToReturn: [], abuseAndAssault: [], withheld: [],
 };
 const encounter = (episodeId = `${ID}#1`) => ({
   encounterId: `${episodeId}/e1`, episodeId, sameBeingAs: null, label: 'the woman at the rail',
@@ -115,6 +115,7 @@ test('what a pass says it withheld is joined and listed; a run that was never as
   assert.deepEqual(told.withheld, [{ accountId: ID, pass: 'pass-b', entries: 1 }]);
   assert.deepEqual(told.records[0].withheld, { passA: [], passB: [entry], passC: [] });
   const old = joined(setUp({ encounters: [], missingEpisodes: [] }));
+  assert.deepEqual(told.records[0].abuseAndAssault, []);
   assert.equal(old.records[0].withheld.passB, null);
   assert.deepEqual(old.withheld, []);
 });

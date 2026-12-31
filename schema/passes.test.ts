@@ -45,7 +45,7 @@ test('the first run codes everything the main question, the Jesus ladder, and ar
     // Eligibility and background.
     'parts', 'episodes[].reporter', 'episodes[].circumstance', 'episodes[].child', 'episodes[].age', 'episodes[].textDate',
     'episodes[].describesExperience', 'episodes[].tone', 'episodes[].surroundingsAlive', 'nonExperiencerText', 'textClaims',
-    'background.religionStatements', 'background.heritageStatements', 'conditions',
+    'background.religionStatements', 'background.heritageStatements', 'conditions', 'abuseAndAssault',
     // The census of encounters.
     'encounters[].perceivedBy', 'encounters[].presence', 'encounters[].count', 'encounters[].identity',
     'encounters[].identity[].tie.relationship', 'encounters[].identity[].tie.religiousRole', 'encounters[].familiarity',

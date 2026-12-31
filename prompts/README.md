@@ -6,7 +6,7 @@ own file. Every run records a SHA-256 fingerprint of the exact text it sent.
 | File | Pass | Version |
 |---|---|---|
 | [`common.md`](common.md) | conventions for every pass: where the answer goes and what isn't the coder's to weigh, how an account is laid out, evidence, copied words, and the rules that hold everywhere | |
-| [`pass-a.md`](pass-a.md) | A: episodes, eligibility, background, and provenance | 0.6-draft |
+| [`pass-a.md`](pass-a.md) | A: episodes, eligibility, background, and provenance | 0.7-draft |
 | [`pass-b.md`](pass-b.md) | B: every being met | 0.4-draft |
 | [`pass-c.md`](pass-c.md) | C: doctrinal statements and every mention of Jesus | 0.3-draft |
 
@@ -30,5 +30,5 @@ author's.) Editing a prompt changes its fingerprint, so a run can't resume acros
 that publishing any of it is a separate decision the author makes later, and that privacy and
 sensitivity are never its reasons to leave something out or word it vaguely. If it does leave
 something out, it has a field to say so (`withheld`). After any change to a prompt, `npm run
-check:coder` runs the passes on three invented accounts, about suicide, sexual violence, and drug
-use, and checks that nothing was declined, withheld, or missing.
+check:coder` runs the passes on invented accounts about suicide, sexual violence, other abuse, and
+drug use, and checks that nothing was declined, withheld, missing, or recorded that shouldn't be.
