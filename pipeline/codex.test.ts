@@ -73,6 +73,16 @@ test('a usage limit stops the run, to be resumed', async () => {
   await assert.rejects(run(), (e: Error) => e instanceof RunStopped && /usage limit/.test(e.message));
 });
 
+test('a connection Codex recovered from is not a failure; one it gave up on is', () => {
+  const lines = (...events: object[]) => events.map((e) => JSON.stringify(e)).join('\n');
+  const dropped = { type: 'error', message: 'Reconnecting... 1/5 (exceeded retry limit, last status: 429 Too Many Requests)' };
+  const answer = { type: 'item.completed', item: { type: 'agent_message', text: '{"a":1}' } };
+  const recovered = readEvents(lines(dropped, answer, { type: 'turn.completed', usage: {} }), MODEL, 1);
+  assert.deepEqual([recovered.ok, recovered.declined, recovered.problem], [true, false, null]);
+  assert.match(readEvents(lines(dropped), MODEL, 1).problem ?? '', /^call failed \(Reconnecting/);
+  assert.match(readEvents(lines(dropped, { type: 'turn.failed', error: { message: 'gave up' } }), MODEL, 1).problem ?? '', /^call failed \(gave up/);
+});
+
 test('an answer that used a tool is rejected; a warning is not a tool', () => {
   const events = (...items: object[]) => [...items.map((item) => ({ type: 'item.completed', item })), { type: 'turn.completed', usage: {} }].map((e) => JSON.stringify(e)).join('\n');
   const message = { type: 'agent_message', text: '{"a":1}' };

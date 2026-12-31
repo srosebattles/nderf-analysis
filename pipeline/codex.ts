@@ -98,7 +98,8 @@ export function readEvents(stdout: string, model: string, durationMs: number): C
     }
   }
   const items = events.flatMap((e) => (e.type === 'item.completed' && e.item ? [e.item] : []));
-  const u = events.find((e) => e.type === 'turn.completed')?.usage;
+  const finished = events.find((e) => e.type === 'turn.completed');
+  const u = finished?.usage;
   const cached = u?.cached_input_tokens ?? 0;
   const written = u?.cache_write_input_tokens ?? 0;
   const usage = {
@@ -107,7 +108,9 @@ export function readEvents(stdout: string, model: string, durationMs: number): C
   };
   // Codex names a model only when a safeguard or OpenAI sent the call to another one.
   const rerouted = items.map((i) => (i.type === 'error' ? i.message?.match(REROUTED) : null)).find((m) => m);
-  const failure = events.find((e) => e.type === 'turn.failed' || e.type === 'error');
+  // An error on its own may be a dropped connection that Codex then recovered from ("Reconnecting…"), so
+  // it counts only when the turn never finished.
+  const failure = events.find((e) => e.type === 'turn.failed') ?? (finished ? undefined : events.findLast((e) => e.type === 'error'));
   const said = failure ? failure.error?.message ?? failure.message ?? 'no reason given' : null;
   const tool = items.find((i) => !NOT_TOOLS.has(i.type ?? ''));
   const answer = items.filter((i) => i.type === 'agent_message').at(-1)?.text ?? '';
