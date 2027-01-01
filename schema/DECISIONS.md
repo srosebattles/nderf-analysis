@@ -128,7 +128,9 @@ coding, and two READMEs had called it the author's.)
   reported event, not its credibility: a complication the experiencer reports counts.
 - **Flagged, not excluded:** overdoses (alcohol counts as a drug, so alcohol poisoning is an
   overdose, and so is a clinician's dosing error such as too much anesthetic, since a drug in
-  excess is the same confound), suicide attempts, and a psychoactive medication given as the
+  excess is the same confound; this holds for a drug taken for its effect too, so an experience during
+  such an overdose qualifies, flagged, and isn't a drug experience: decided by the author January 1,
+  2027, after the prompt had said both and the two coders split on it), suicide attempts, and a psychoactive medication given as the
   experience began during a real illness or injury (e.g. ketamine for a procedure).
   Sensitivity analyses drop flagged episodes. Where anesthesia ends and that flag begins
   (decided in the final practice runs, November 2026, when a procedure's ketamine after an
@@ -1182,7 +1184,9 @@ as what caused the experience and on the other in passing, and two more report a
 - **Details drafted by Claude, for the author's review:** one event of two types gets two entries, which share
   one timing, since the attack as a whole is what the experience followed (Sol had split a rape from the
   strangling in the same attack);
-  being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; taunts and
+  being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; rough play not
+  meant to hurt isn't recorded unless the person calls it abuse or assault, but it is when the intent is
+  unclear (decided by the author, January 1, 2027); taunts and
   ridicule count only when the person calls them abuse (one test run of three had recorded a taunt);
   childhood is
   under eighteen, and a stretch that ran on into adulthood is "both"; a spouse or partner is family; and
@@ -2140,7 +2144,7 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.7-draft, pass B 0.4-draft, pass C
+details). Built since: the prompts for passes A to C (pass A 0.8-draft, pass B 0.4-draft, pass C
 0.3-draft), piloted with both coding models on the fifty practice pages and given a final
 practice run on the versions before these (the December 31, 2026 changes need another); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);

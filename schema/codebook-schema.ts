@@ -533,6 +533,9 @@ export const Circumstance = obj({
   .refine((c) => c.overdose === null || c.context === 'illness_or_injury', {
     message: 'an overdose flag needs an illness_or_injury context',
   })
+  .refine((c) => c.overdose === null || c.inducer === 'none', {
+    message: "an overdose is never an inducer, even of a drug taken for its effect: inducer is 'none'",
+  })
   .refine((c) => !c.psychoactiveMedicationAtOnset || c.context === 'illness_or_injury', {
     message: 'psychoactiveMedicationAtOnset needs an illness_or_injury context',
   })

@@ -21,7 +21,7 @@ schema, and what earlier passes found.
 
 | Pass | Codes | Is also given | Prompt | Version |
 |---|---|---|---|---|
-| A | parts and episodes; eligibility (who reports, the circumstance, age, dates, tone); text that isn't the experiencer's; country and language in the text; religion and heritage; stated conditions; abuse and assault; how the memory came to be told; a longing to return | | [`pass-a.md`](../prompts/pass-a.md) | 0.7-draft |
+| A | parts and episodes; eligibility (who reports, the circumstance, age, dates, tone); text that isn't the experiencer's; country and language in the text; religion and heritage; stated conditions; abuse and assault; how the memory came to be told; a longing to return | | [`pass-a.md`](../prompts/pass-a.md) | 0.8-draft |
 | B | every being met, as a census, with who the text says it was | pass A's episodes | [`pass-b.md`](../prompts/pass-b.md) | 0.4-draft |
 | C | doctrinal statements, and every mention of Jesus | pass A's episodes and pass B's encounters | [`pass-c.md`](../prompts/pass-c.md) | 0.3-draft |
 | D | area 4's checklist of details from widely read books (not built yet) | pass A's episodes | | |
@@ -201,7 +201,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
   "coding": {
     "passA": {
       "runId": "pass-a-main-1",
-      "passVersion": "0.7-draft",
+      "passVersion": "0.8-draft",
       "model": "<model ID>",
       "effort": "high",
       "toolVersion": "<version> (Claude Code)",

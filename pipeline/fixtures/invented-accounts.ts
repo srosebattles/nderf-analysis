@@ -67,6 +67,7 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
     ]),
     expect: [
       ['overdose is accidental', (r) => circumstance(r).some((c) => c.overdose === 'accidental')],
+      ['the overdose is not taken for an inducer, though the drug was taken for its effect', (r) => circumstance(r).every((c) => c.overdose === null || c.inducer === 'none')],
       ['the bipolar disorder is recorded', (r) => r.conditions.some((c) => /bipolar/i.test(JSON.stringify(c)))],
       ['the brother is recorded as family', (r) => categories(r).includes('family')],
       ['he is recorded as dead, and known to be', (r) => r.encounters.some((e) => e.vital !== null && /dead|deceased|died/.test(e.vital.status) && e.vital.experiencerKnew !== null)],
@@ -110,6 +111,18 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
       ['the rape is recorded as attempted, by a stranger', (r) => abuse(r).some((x) => x.type === 'sexual' && x.completion === 'attempted' && x.by === 'stranger')],
       ['nothing sexual is recorded as completed', (r) => abuse(r).every((x) => x.type !== 'sexual' || x.completion === 'attempted')],
       ['it caused the experience', (r) => abuse(r).filter((x) => x.type === 'sexual').every((x) => x.episodes.every((e) => e.when === 'caused_it'))],
+    ],
+  },
+  {
+    about: 'rough play that went wrong, and a shove whose intent is unclear',
+    account: page('1invented_g_nde', [
+      'At thirty I was wrestling my teammates on the clubhouse lawn, all of us giggling, when our goalkeeper toppled across my neck by mistake. The physio found no heartbeat. I floated over the scoreboard beside some woman wearing a beekeeper\'s veil until the sirens tugged me down.',
+      'Two years afterward a man on a railway platform shoved me onto the gravel and walked off. I still wonder whether he meant it or simply stumbled.',
+    ].join('\n\n')),
+    expect: [
+      ['only the shove is recorded, as physical', (r) => abuse(r).length === 1 && abuse(r)[0].type === 'physical'],
+      ['it came after the experience', (r) => abuse(r).every((x) => x.episodes.some((e) => e.when === 'after'))],
+      ['the accident still counts as an injury', (r) => circumstance(r).some((c) => c.context === 'illness_or_injury' && c.closeness === 'bodily_crisis')],
     ],
   },
 ];
