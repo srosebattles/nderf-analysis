@@ -79,7 +79,15 @@ export function earliestEpisode<E extends Ep>(candidates: readonly E[], coded: P
   return candidates.find((e) => !candidates.some((o) => o !== e && before(o, e))) ?? candidates[0] ?? null;
 }
 
-function setOf(e: Ep): Pick<ResolvedEpisode, 'firsthand' | 'analysisSet' | 'exclusionReasons'> {
+/** What decides whether an experience qualifies. The author's hand codes answer the same questions
+ *  (schema/hand-code.ts), so one rule judges both. */
+export interface EligibilityInput {
+  reporter: Pick<Ep['reporter'], 'role'>;
+  describesExperience: Ep['describesExperience'];
+  circumstance: Pick<Ep['circumstance'], 'context' | 'inducer' | 'timing'>;
+}
+
+export function setOf(e: EligibilityInput): Pick<ResolvedEpisode, 'firsthand' | 'analysisSet' | 'exclusionReasons'> {
   const c = e.circumstance;
   const firsthand = e.reporter.role === 'experiencer' || e.reporter.role === 'experiencer_assisted';
   const reasons = new Set<ResolvedEpisode['exclusionReasons'][number]>();

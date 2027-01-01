@@ -13,6 +13,7 @@ Schema version `v4-draft`. "Draft" is dropped at the freeze.
 | [DECISIONS.md](DECISIONS.md) | Every decision and its reason, by area, dated: the definitions the registration is written from. Its last section, "Open," lists what is left. |
 | [`codebook-schema.ts`](codebook-schema.ts) | The full codebook for areas 1 to 3: the derived record (rules), the coded record (the model), and the resolved views (pre-registered rules). Also the cap on copied words (`MAX_COPIED_WORDS`, six) and the Jesus keywords. |
 | [`area4-schema.ts`](area4-schema.ts) | Area 4's records: its own coding pass and its word-rule counts. |
+| [`hand-code.ts`](hand-code.ts) | The author's own codes for a page, done by hand ([tools/](../tools/#coding-by-hand)), and how the codebook's categories fold into the broader kinds they tick. |
 | [`first-run.ts`](first-run.ts) | What passes A to C return, the form the coder is shown (quotes in place of offsets), and the first-run record that joins them. |
 | [`passes.ts`](passes.ts) | Which fields wait for a later pass (Mary in detail, what beings look like, people in detail, what beings do, hostile beings and distress), and which accounts each runs on. |
 | [area3-requirements.md](area3-requirements.md) | Early requirements for area 3, gathered from design conversations before the schema was written. Kept as a record; DECISIONS supersedes it. |

@@ -1647,6 +1647,31 @@ Decided November 22, 2026, before the hypotheses.
   change is recorded as a dated amendment before any analysis is run, and a fresh practice round
   checks the fix. The holdout pages are then coded and analyzed with every other page. The bar,
   and how many of the two hundred pages are hand-coded, are set with the analysis plan.
+- **How the author codes by hand** (January 1, 2027; drafted by Claude, for the author's review).
+  `npm run hand-code` shows one page at a time, with the same passages the models are given and the main
+  outcomes' questions beside it, and saves the answers privately.
+  - It never reads or shows a model's answers. It numbers pages instead of naming them, because an account's
+    ID holds NDERF's own classification.
+  - The author answers what happened, and the rule that judges the models' codes decides what qualifies.
+  - A button finds words that can mean Jesus. It is a plain word search, offered because a single
+    mention is easy to miss on a long page. It decides nothing, and the write-up says it was used.
+  - The holdout opens only after the freeze and once the registration's link is given; the reserve, only
+    after the holdout has been compared. A page's answers lock when it is compared, and the holdout is
+    compared only when all of it is finished.
+  - The author can code the first twenty pages a second time, kept apart from the first, to measure their
+    own consistency. A second person's codes can be kept the same way.
+- **What the holdout comparison counts** (January 1, 2027; drafted by Claude, for the author's review).
+  The unit is the page, as `npm run score:hand-codes` calculates it:
+  - *Jesus claims:* whether anyone met in any of the page's experiences is claimed to be Jesus, with any
+    certainty. Counting every experience, qualifying or not, gives the check more pages to judge by; the
+    figure for qualifying experiences alone is shown beside it.
+  - *A claim the author accepts* is one on a page where the author's own codes, made blind, also have a
+    Jesus claim. Nobody looks at a model's claim afterward and decides to allow it.
+  - *Which experiences qualify:* the same number of qualifying experiences. Experiences aren't matched
+    one to one, so two coders could agree on the number and mean different ones. Their labels are printed
+    wherever the numbers differ.
+  - *Prior religion:* the same set of religion families (Catholic, Protestant, Hindu, and so on).
+  - Mentions of Jesus, and everyone else met, are reported without a bar.
 - **A reserve for a failed holdout check** (December 6, 2026). The 100 pages just above the
   holdout in ranking.json are set aside now, unread. They are used only if the holdout
   check fails: after the prompt is fixed and a practice round checks the fix, the author
