@@ -201,7 +201,7 @@ mention of Jesus that goes with it. It is valid against the schema (`FirstRunRec
   "coding": {
     "passA": {
       "runId": "pass-a-main-1",
-      "passVersion": "0.11-draft",
+      "passVersion": "0.12-draft",
       "model": "<model ID>",
       "effort": "high",
       "toolVersion": "<version> (Claude Code)",

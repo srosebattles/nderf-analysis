@@ -200,7 +200,8 @@ act or only describe it. Give each event, or each stretch of abuse, its own entr
 - Rough play isn't recorded, whatever came of it, unless the person calls it abuse or assault: friends
   wrestling on a lawn, or children shoving and tussling in a game, even if the text doesn't say
   whether harm was meant. Outside of play, when the intent is unclear, record it. A sexual act against
-  someone who didn't agree to it is never play.
+  someone who didn't agree to it is never play: one done to someone who is asleep, drugged, or
+  unconscious is recorded, even if it was meant as a prank.
 - Not recorded: verbal or emotional abuse, taunts, and neglect, when the text names them as that and
   nothing more; bullying, unless the text describes it as physical or sexual.
 - Also not recorded: what was done to someone else, even in the same account; what the person did to

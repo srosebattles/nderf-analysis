@@ -1210,7 +1210,9 @@ as what caused the experience and on the other in passing, and two more report a
   being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; rough play,
   children's included, isn't recorded unless the person calls it abuse or assault, even if the text
   doesn't say whether harm was meant; outside of play, unclear intent is recorded (decided by the
-  author, January 1, 2027);
+  author, January 1, 2027); a sexual act done to someone who is asleep, drugged, or unconscious is
+  recorded, even if it was meant as a prank, since the rule on rough play could be read as leaving it
+  out (decided by the author, January 1, 2027);
   childhood is
   under eighteen, and a stretch that ran on into adulthood is "both"; a spouse or partner is family; and
   war, accidents, medical treatment, past lives, and what a being did inside the experience are left
@@ -2211,9 +2213,10 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.11-draft, pass B 0.4-draft, pass C
-0.3-draft), piloted with both coding models on the fifty practice pages and given a final
-practice run on the versions before these (the December 31, 2026 changes need another); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
+details). Built since: the prompts for passes A to C (pass A 0.12-draft, pass B 0.4-draft, pass C
+0.3-draft), piloted with both coding models on the fifty practice pages, with a final practice
+round on pass A 0.11-draft (0.12 adds one clause to the rule on rough play, tested by itself
+rather than in another full round); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);
 and, on December 7, 2026, the country table and the power estimate's draft (both above).
 Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as full JSON
