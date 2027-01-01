@@ -1,14 +1,12 @@
 // Pass B of the first run (DECISIONS.md, "How the coding runs"): the encounters, as a census,
-// in the episodes pass A found. Both coding models are given the main coder's pass A episodes, so
-// that encounter agreement isn't muddied by episodes split differently, and the joined record has
-// one episode list.
+// in the episodes the same coder's pass A found, so that the joined record has one episode list.
 
 import { readFileSync } from 'node:fs';
 import type { ScrapedAccount } from '../derive/input.ts';
 import { PassB, wireJsonSchema } from '../schema/first-run.ts';
 import { NAMED_FIGURES } from '../schema/tables/named-figures.ts';
 import { locateQuotes } from './locate.ts';
-import type { PassDefinition } from './run-pass.ts';
+import { NoInput, type PassDefinition } from './run-pass.ts';
 import { codedFrom } from './runs.ts';
 
 const prompt = (name: string) => readFileSync(new URL(`../prompts/${name}`, import.meta.url), 'utf8');
@@ -69,12 +67,12 @@ export function preparePassB(answer: unknown, account: ScrapedAccount, episodes:
 export function passB(dataDir: string, episodesRunId: string): PassDefinition<PassB> {
   const episodes = (account: ScrapedAccount) => {
     const found = episodesFrom(dataDir, episodesRunId, account.id);
-    if (!found) throw new Error(`pass A run ${episodesRunId} has no coded record for ${account.id}`);
+    if (!found) throw new NoInput(`pass A run ${episodesRunId} has no coded record for ${account.id}`);
     return found;
   };
   return {
     id: 'pass-b',
-    version: '0.3-draft',
+    version: '0.4-draft',
     systemPrompt: PASS_B_PROMPT,
     schema: PassB,
     jsonSchema: wireJsonSchema(PassB),

@@ -25,6 +25,8 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { ScrapedAccount } from '../derive/input.ts';
+import { withUnattachedText } from '../derive/load.ts';
 import { MENU_LABELS } from '../derive/questionnaire.ts';
 import { MAX_COPIED_WORDS } from '../schema/codebook-schema.ts';
 import { formTextMatcher, words } from './form-text.ts';
@@ -32,10 +34,6 @@ import { formTextMatcher, words } from './form-text.ts';
 const PROSE_WINDOW = 5;
 const DATA_WINDOW = MAX_COPIED_WORDS + 1;
 const windowFor = (file: string) => (file.endsWith('.jsonl') ? DATA_WINDOW : PROSE_WINDOW);
-
-interface Account {
-  parts: Array<{ narrative: string; qa: Array<{ question: string; answer: string | null; comment: string | null; response: string }> }>;
-}
 
 const nGrams = (ws: string[], n: number) =>
   ws.slice(0, Math.max(0, ws.length - n + 1)).map((_, i) => ws.slice(i, i + n).join(' '));
@@ -70,7 +68,7 @@ const accountsDir = join(dataDir, 'accounts');
 for (const name of readdirSync(accountsDir).filter((f) => f.endsWith('.jsonl'))) {
   for (const line of readFileSync(join(accountsDir, name), 'utf8').split('\n')) {
     if (!line.trim()) continue;
-    const account = JSON.parse(line) as Account;
+    const account = withUnattachedText(JSON.parse(line) as ScrapedAccount);
     for (const p of account.parts) for (const q of p.qa) questions.add(q.question);
     const texts = account.parts.flatMap((p) => [
       p.narrative,

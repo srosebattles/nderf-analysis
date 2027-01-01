@@ -4,6 +4,9 @@
 // other Background fields, or the account ID, which carries NDERF's classification in its name
 // ("…_probable_nde"). The coder gets a neutral key instead, and the runner maps it back.
 //
+// Text the scraper left apart from the narrative and the questionnaire is already part of the narrative
+// by the time an account gets here (derive/load.ts).
+//
 // Every passage is labeled with the place the schema's evidence points to (`narrative:<part>`,
 // `qa:<part>:<qaIndex>`), so a quote can be located afterward.
 

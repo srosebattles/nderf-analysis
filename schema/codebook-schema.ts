@@ -533,6 +533,9 @@ export const Circumstance = obj({
   .refine((c) => c.overdose === null || c.context === 'illness_or_injury', {
     message: 'an overdose flag needs an illness_or_injury context',
   })
+  .refine((c) => c.overdose === null || c.inducer === 'none', {
+    message: "an overdose is never an inducer, even of a drug taken for its effect: inducer is 'none'",
+  })
   .refine((c) => !c.psychoactiveMedicationAtOnset || c.context === 'illness_or_injury', {
     message: 'psychoactiveMedicationAtOnset needs an illness_or_injury context',
   })
@@ -1569,6 +1572,37 @@ export const NonExperiencerText = obj({
 });
 export type NonExperiencerText = z.infer<typeof NonExperiencerText>;
 
+/** Abuse or assault that another person did to the experiencer in life (sensitive): one entry for each
+ *  event, or each stretch of abuse, and for each type when one event was of both. Explicit only,
+ *  though the act may be described rather than named; "abusive" alone is never taken as sexual. Never
+ *  what was done to someone else, what a being did inside the experience, a claimed past life, or
+ *  fighting in a war. DECISIONS.md, "Abuse and assault." */
+export const AbuseStatement = obj({
+  /** 'unspecified': abuse whose kind isn't said, which could have been either of the others. Verbal and
+   *  emotional abuse, neglect, and bullying not described as physical or sexual aren't recorded. */
+  type: z.enum(['sexual', 'physical', 'unspecified']),
+  /** 'attempted': tried, and it didn't happen. */
+  completion: z.enum(['completed', 'attempted']),
+  /** Its timing relative to every episode on the page. 'caused_it': the experience came during the
+   *  assault itself or from its injuries. 'ongoing': it fell in the years or months of the abuse
+   *  without being caused by it. */
+  episodes: z.array(obj({ episodeId: z.string(), when: z.enum(['caused_it', 'ongoing', 'before', 'after', 'not_stated']) })),
+  /** Childhood is under eighteen, unlike an episode's `child`. */
+  lifeStage: z.enum(['childhood', 'adulthood', 'both', 'not_stated']),
+  /** 'family' includes a spouse or partner. */
+  by: z.enum(['family', 'known', 'stranger', 'not_stated']),
+  words: CopiedText,
+  evidence: z.array(Evidence).min(1),
+});
+export type AbuseStatement = z.infer<typeof AbuseStatement>;
+
+/** Every entry gives a timing for each of the page's episodes, once. */
+export function abuseTimingIssues(statements: readonly AbuseStatement[], episodeIds: readonly string[]): [string, (string | number)[]][] {
+  const expected = JSON.stringify([...episodeIds].sort());
+  return statements.flatMap((s, i): [string, (string | number)[]][] =>
+    JSON.stringify(s.episodes.map((e) => e.episodeId).sort()) === expected ? [] : [['give one timing for each episode on the page, and for no other', ['abuseAndAssault', i, 'episodes']]]);
+}
+
 export const CodedRecord = obj({
   accountId: z.string().min(1),
   sourceSha256: z.string().regex(/^[0-9a-f]{64}$/), // must match the derived record, or the join fails loudly
@@ -1580,6 +1614,8 @@ export const CodedRecord = obj({
   background: Background,
   /** Area 1: stated conditions (flag resolved per episode at analysis time). */
   conditions: z.array(ConditionStatement),
+  /** Abuse or assault the experiencer reports (sensitive). */
+  abuseAndAssault: z.array(AbuseStatement),
   // Area 3
   encounters: z.array(Encounter),
   doctrinalStatements: z.array(DoctrinalStatement),
@@ -1604,6 +1640,7 @@ export const CodedRecord = obj({
       if (!ids.includes(id)) issue(`condition refers to unknown episode ${id}`, ['conditions', i, 'episodeIds', j]);
     }),
   );
+  for (const [message, path] of abuseTimingIssues(r.abuseAndAssault, ids)) issue(message, path);
   r.longingToReturn.forEach((l, i) =>
     l.episodeIds.forEach((id, j) => {
       if (!ids.includes(id)) issue(`longingToReturn refers to unknown episode ${id}`, ['longingToReturn', i, 'episodeIds', j]);

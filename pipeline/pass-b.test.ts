@@ -69,7 +69,7 @@ const encounter = (over: object = {}) => ({
   identity: [claim()], familiarity: { value: 'not_stated', words: null, evidence: [] }, vital: null,
   apparentSex: 'female', imageComparisons: [], evidence, ...over,
 });
-const answer = (encounters: object[]) => ({ encounters, missingEpisodes: [] });
+const answer = (encounters: object[]) => ({ encounters, missingEpisodes: [], withheld: [] });
 const check = (a: object) => {
   const { value, problems } = preparePassB(a, ACCOUNT, EPISODES);
   return problems.length === 0 && PassB.safeParse(value).success;

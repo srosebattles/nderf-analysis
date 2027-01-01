@@ -45,11 +45,11 @@ the event as reported, not its credibility.
   `threat_without_injury` is a threat to life with no injury (a fear-death experience).
 - `inducer`:
   - `recreational_drugs`: a drug taken for its effect, alcohol included, with the experience
-    beginning while the person was intoxicated. If the drug then caused an emergency, record
-    the emergency too;
+    beginning while the person was intoxicated, short of an overdose. If being intoxicated led to
+    some other emergency, such as a crash, record that emergency too;
   - `anesthesia_without_complication`: under anesthesia with no complication reported;
-  - an overdose, alcohol poisoning included, is never an inducer: it is `illness_or_injury` with
-    the `overdose` flag. A clinician's dosing error (too much anesthetic) is an overdose too,
+  - an overdose, alcohol poisoning included, is never an inducer, even of a drug taken for its
+    effect: it is `illness_or_injury` with the `overdose` flag, and `inducer` is `none`. A clinician's dosing error (too much anesthetic) is an overdose too,
     `accidental`.
 - `psychoactiveMedicationAtOnset`: a psychoactive medication given as the experience began,
   while an illness or injury was itself threatening life (a sedative given in an ambulance after
@@ -165,6 +165,43 @@ hallucination.
   separate entries. `basis` `self_identified` is "I'm pretty sure I have"; `when` is relative to
   the episodes listed.
 
+## Abuse and assault
+
+Record every statement that the person was sexually or physically abused or assaulted, or abused in a
+way the text doesn't name, even one made in passing. The study may compare accounts that mention this with accounts that don't. A case left out
+would be counted as an account without it, which would make that comparison wrong.
+
+It can turn up anywhere on the page, often inside an answer about something else. The text may name the
+act or only describe it. Give each event, or each stretch of abuse, its own entry in
+`abuseAndAssault`; one that was both sexual and physical gets an entry for each `type`.
+
+- `type`:
+  - `sexual` only when the text says so or describes a sexual act. Never guess it from "abused" or
+    "an abusive home";
+  - `physical` is violence to the body, and being held at knifepoint or gunpoint;
+  - `unspecified` is abuse whose kind the text doesn't say ("an abusive home"), which could have been
+    either.
+- `completion` is `attempted` when it was tried and didn't happen. A threat alone isn't recorded.
+- `episodes` gives a `when` for every episode on the page, including unrelated ones:
+  - `caused_it`: the experience came during the assault itself, or from its injuries;
+  - `ongoing`: the experience fell in the years or months of the abuse without being caused by it;
+  - `before`: the abuse ended earlier than the experience. `after`: it began later. Ages and dates can
+    show either;
+  - `not_stated`: the text doesn't place the two.
+  A single attack is one event, however many acts it held: its entries share the same `when`, even if
+  only one of the acts brought the experience on.
+- `lifeStage`: `childhood` is under eighteen; `both` is for a stretch that ran on into adulthood.
+- `by`: `family` includes a spouse, a partner, and step-relatives; `known` is anyone else the person
+  knew.
+- Rough play that wasn't meant to hurt (friends wrestling on a lawn) isn't recorded, whatever came of
+  it, unless the person calls it abuse or assault. When the text leaves the intent unclear, record it.
+  A sexual act against someone who didn't agree to it is never play.
+- Not recorded: verbal or emotional abuse, taunts, and neglect, when the text names them as that and
+  nothing more; bullying, unless the text describes it as physical or sexual.
+- Also not recorded: what was done to someone else, even in the same account; what the person did to
+  others; what a being did inside the experience; a claimed past life; accidents, medical treatment,
+  and fighting in a war. A real event the person saw again in a life review is recorded.
+
 ## Provenance
 
 One answer often holds several entries of different kinds (a telling, two reactions, and a
@@ -205,6 +242,8 @@ Explicit only, never inferred.
 - Calling Latter-day Saints, Jehovah's Witnesses, or Christian Science Christian.
 - Inferring a condition from strange content, a medication, or someone calling the experience a
   hallucination, or recording a physical illness as one.
+- Skipping abuse or assault because it is mentioned once, or far from the experience.
+- Calling abuse sexual when the text doesn't, or recording what was done to someone else.
 - Giving an age of thirteen or more and calling the person a child.
 - Making a telling from a bare Yes or No, or a longing to return from wanting to stay.
 - Taking a bare "I died" for a bodily crisis.

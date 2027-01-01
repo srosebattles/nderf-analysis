@@ -1,6 +1,6 @@
 // Pass A of the first run (DECISIONS.md, "How the coding runs"): parts and episodes,
 // eligibility, text that isn't the experiencer's, country and language in the text, religion
-// and heritage, conditions, provenance, and a longing to return.
+// and heritage, conditions, abuse and assault, provenance, and a longing to return.
 
 import { readFileSync } from 'node:fs';
 import type { ScrapedAccount } from '../derive/input.ts';
@@ -30,7 +30,7 @@ export function preparePassA(answer: unknown, account: ScrapedAccount): { value:
 
 export const PASS_A: PassDefinition<PassA> = {
   id: 'pass-a',
-  version: '0.5-draft',
+  version: '0.9-draft',
   systemPrompt: PASS_A_PROMPT,
   schema: PassA,
   jsonSchema: wireJsonSchema(PassA),

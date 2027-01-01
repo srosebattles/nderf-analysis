@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import type { ScrapedAccount } from '../derive/input.ts';
 import { PassA } from '../schema/first-run.ts';
 import { PASS_A, PASS_A_PROMPT, preparePassA } from './pass-a.ts';
+import { PASS_B_PROMPT, passB } from './pass-b.ts';
+import { PASS_C_PROMPT, passC } from './pass-c.ts';
 
 /** Every value and every field name in the schema the coder is shown. */
 function schemaNames(schema: unknown): Set<string> {
@@ -61,7 +63,7 @@ const ANSWER = {
   nonExperiencerText: [], textClaims: { countries: [], language: null },
   background: { religionStatements: [], heritageStatements: [] }, conditions: [],
   provenance: { exposures: [], priorDevotion: [], memory: [], priorTellings: [], tellingVaries: [], reactions: [], disclaimers: [], naturalExplanations: [], predispositions: [], influenceStatements: [] },
-  longingToReturn: [],
+  longingToReturn: [], abuseAndAssault: [], withheld: [],
 };
 
 test('a valid answer is prepared and passes', () => {
@@ -92,7 +94,39 @@ test('pass A\'s own rules', () => {
   assert.equal(check(aged([14, 16], 'unclear')), false);
 });
 
+test('abuse and assault: a timing for every episode, once, and an attempt kept apart from a completed act', () => {
+  const entry = (over: object = {}) => ({
+    type: 'sexual', completion: 'attempted', lifeStage: 'adulthood', by: 'stranger', words: 'the ferryman', evidence: evidence('cold water'),
+    episodes: [{ episodeId: '1example_x_nde#1', when: 'caused_it' }, { episodeId: '1example_x_nde#2', when: 'before' }], ...over,
+  });
+  const check = (over?: object) => PassA.safeParse(preparePassA({ ...ANSWER, episodes: [episode(1, 'a'), episode(2, 'b')], abuseAndAssault: [entry(over)] }, ACCOUNT).value).success;
+  assert.equal(check(), true);
+  assert.equal(check({ episodes: [{ episodeId: '1example_x_nde#1', when: 'caused_it' }] }), false); // an episode with no timing
+  assert.equal(check({ episodes: [1, 1].map((n) => ({ episodeId: `1example_x_nde#${n}`, when: 'before' })) }), false);
+  assert.equal(check({ evidence: [] }), false);
+});
+
+test("the coder is told why abuse and assault matter, but not which findings the study would compare", () => {
+  const section = PASS_A_PROMPT.split('## Abuse and assault')[1].split('\n## ')[0];
+  assert.match(section, /which would make that comparison wrong/);
+  assert.doesNotMatch(section, /beings? met|encounter|relative who|female/i);
+  for (const later of [PASS_B_PROMPT, PASS_C_PROMPT]) assert.doesNotMatch(later, /abuse|assault/i); // the passes that code beings aren't told at all
+});
+
 test('checks only the account can answer: every part once, IDs from this account', () => {
   assert.match(preparePassA({ ...ANSWER, parts: [] }, ACCOUNT).problems[0], /has 1 part/);
   assert.match(preparePassA({ ...ANSWER, episodes: [{ ...episode(1, 'x'), episodeId: '1other_nde#1' }] }, ACCOUNT).problems[0], /must begin with/);
+});
+
+test('every pass is told where its answer goes, that caution is no reason to omit anything, and how to report an omission', () => {
+  for (const prompt of [PASS_A_PROMPT, PASS_B_PROMPT, PASS_C_PROMPT]) {
+    assert.match(prompt, /saved in a private repository/);
+    assert.match(prompt, /separate decision that the project's author makes later/);
+    assert.match(prompt, /never reasons for you to leave something out/);
+    assert.match(prompt, /list it in `withheld`/);
+    assert.doesNotMatch(prompt, /so that nobody can be\s+identified/); // privacy isn't the coder's reason for anything
+  }
+  for (const pass of [PASS_A, passB('/nowhere', 'a'), passC('/nowhere', 'a', 'b')]) {
+    assert.ok((pass.jsonSchema as { required: string[] }).required.includes('withheld'), `${pass.id} must always give the list`);
+  }
 });

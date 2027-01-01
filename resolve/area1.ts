@@ -98,7 +98,7 @@ function setOf(e: Ep): Pick<ResolvedEpisode, 'firsthand' | 'analysisSet' | 'excl
 }
 
 /** The episodes of a part that its questionnaire answers describe. */
-const describedByQuestionnaire = (coded: EpisodeRuleInput, partIndex: number) => {
+export const describedByQuestionnaire = (coded: EpisodeRuleInput, partIndex: number) => {
   const ids = coded.parts.find((p) => p.index === partIndex)?.episodeIds ?? [];
   return coded.episodes.filter((e) => ids.includes(e.episodeId) && (e.questionnaireRefersTo === 'this_episode' || e.questionnaireRefersTo === 'several_episodes'));
 };

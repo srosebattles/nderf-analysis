@@ -5,7 +5,11 @@ Decisions behind [codebook-schema.ts](codebook-schema.ts) and
 decided from the data's structure and metadata (field coverage, questionnaire wording, menu
 values, editor tags) before any account text was read, then revised after trial-coding practice
 round 1 (fifty pages). Areas 3 and 4 were designed after that round was read. No account
-outside the practice set has been read.
+outside the practice set has been read. **The practice pages were coded by Claude, not by the
+project's author:** every comparison below with the "practice coding" sets Claude's runs beside
+Claude's own earlier reading, so it shows consistency, not accuracy. The author's coding of the
+holdout is the first check by a person. (Corrected December 31, 2026; some passages had called it hand
+coding, and two READMEs had called it the author's.)
 
 ## Conventions
 
@@ -44,6 +48,12 @@ outside the practice set has been read.
   NDERF's AI-inferred country and age band among them are kept separate and marked as NDERF's.
   NDERF's terms allow the accounts to be used for research but not redistributed, so no account
   text is published in full; very short quotations of six words or fewer are permitted.
+- **The whole page is read** (December 31, 2026). On seven accounts the scraper found text under a
+  heading it couldn't tie to a question and kept it in a field of its own (`other_text`), which
+  nothing here read: from twenty characters of an account to more than 41,000. It now follows the
+  narrative, under its heading, as soon as the accounts are loaded (`derive/load.ts`), so the
+  coder, the word counts, the keyword counts, and the overlap check all see it. None of the seven is in
+  the practice set, the holdout, or the reserve, and the text itself hasn't been read.
 - **No account text in this repository.** The LLM's quotes are converted to offsets and dropped;
   raw responses stay in the private data repository. Strings copied from accounts are capped
   at six words. The cap is a limit, not a target: copy the term, name, or title as written,
@@ -65,7 +75,8 @@ outside the practice set has been read.
   recreational drugs, conditions that can produce hallucinations, other mental health
   conditions, psychiatric medication, and a longing to return after the experience, including
   suicidal thoughts tied to it). It describes accounts that are already public, in
-  our words, not theirs.
+  our words, not theirs. The coder writes to the private repository, and publishing is a separate
+  step the author decides on later (December 31, 2026).
 
 ## Area 1: eligibility and provenance
 
@@ -117,7 +128,9 @@ outside the practice set has been read.
   reported event, not its credibility: a complication the experiencer reports counts.
 - **Flagged, not excluded:** overdoses (alcohol counts as a drug, so alcohol poisoning is an
   overdose, and so is a clinician's dosing error such as too much anesthetic, since a drug in
-  excess is the same confound), suicide attempts, and a psychoactive medication given as the
+  excess is the same confound; this holds for a drug taken for its effect too, so an experience during
+  such an overdose qualifies, flagged, and isn't a drug experience: decided by the author January 1,
+  2027, after the prompt had said both and the two coders split on it), suicide attempts, and a psychoactive medication given as the
   experience began during a real illness or injury (e.g. ketamine for a procedure).
   Sensitivity analyses drop flagged episodes. Where anesthesia ends and that flag begins
   (decided in the final practice runs, November 2026, when a procedure's ketamine after an
@@ -378,8 +391,9 @@ outside the practice set has been read.
   - A resolution is flagged when a statement offered to explain the experience decided it, and
     the resolver can run without such statements for the sensitivity analysis.
 
-  On the practice record, prior religion matches the hand resolution on all forty-eight pages
-  where the hand coding settled one, with one conflict flagged.
+  On the practice record, prior religion matches the practice coding's resolution on all forty-eight
+  pages where it settled one, with one conflict flagged. Both are Claude's work, so this shows that the
+  rule does what was meant, not that it answers correctly.
 
 ## Area 3: encounters
 
@@ -637,21 +651,39 @@ trial-coded on that round and revised. Everything below is in the schema (v4 dra
 
 ### People in detail: vital status and what the experiencer knew
 
-- **Vital status,** for people and animals, at the time of the experience, as the experiencer
-  reports it (including what they learned afterward): alive; dead; died before birth
-  (miscarriage, stillbirth, or abortion, which one if stated); in the womb at the time; not
-  yet conceived; not yet born, timing unclear; or not stated. "Died before birth" rather than
-  "never born," and "not yet conceived" rather than a label such as "pre-existing soul":
-  vital status records a timing the text reports, not a belief about what the being is, and a
-  child already in the womb is kept apart from one conceived later. The experiencer's own
-  framing (a soul waiting to come) stays in the words.
-- **What the experiencer knew at the time:** "knew" when the text says so, or when the death
-  plainly comes earlier in their own story; "didn't know" only when the text says so (they
-  learned afterward, or were surprised because they believed the person alive); otherwise "not
-  stated." Dead and not known to be dead is the Peak in Darien case. For it, how the death was
-  learned (told by family, news or an obituary, records or genealogy, or other) and when it
-  happened relative to the experience, as reported. A flag marks a person alive at the time
-  who, as reported, died soon after.
+- **Vital status** records whether a person or animal was living when the experience happened. Everything
+  the experiencer reports counts, including what they found out later. So if they met a friend they
+  believed was alive, and then learned the friend had already died, the friend's status is dead.
+
+  | Status | Used for |
+  |---|---|
+  | Alive | Someone living at the time. |
+  | Dead | Someone who had been born and had died by then. |
+  | Died before birth | A child who died by miscarriage, stillbirth, or abortion. Which of these it was is recorded if the account says. |
+  | In the womb | A child whose mother was already pregnant then. |
+  | Not yet conceived | A child conceived after the experience. |
+  | Not yet born, timing unclear | A child born later, when the account doesn't say whether the pregnancy had begun. |
+  | Not stated | The account doesn't say. |
+
+  The names describe timing only. They don't say what the being is. That is why the codebook uses "died
+  before birth" and not "never born," and "not yet conceived" and not "pre-existing soul." If the
+  experiencer calls the child something like "a soul waiting to come," those words are kept with the
+  encounter, and the status still records only the timing.
+- **Peak in Darien cases: what the experiencer knew.** In a Peak in Darien case, the experiencer meets
+  someone who has died, doesn't know about the death, and finds out only afterward. Such cases are much
+  discussed because the experiencer had no reason to expect that person among the dead. To find them, the
+  codebook records whether the experiencer knew of the death when the experience happened:
+  - **Knew:** the account says so, or the death plainly comes earlier in their story.
+  - **Didn't know:** only when the account says so. They learned of the death afterward, or were surprised
+    to see the person because they believed them alive.
+  - **Not stated:** anything else.
+
+  For each Peak in Darien case, two more things are recorded as the account gives them: how the
+  experiencer learned of the death (from family, from news or an obituary, from records or genealogy, or
+  some other way), and whether the person died close to the experience or earlier.
+
+  A similar case is kept separate: someone who was alive during the experience and died soon after. It has
+  its own flag.
 - **Future children:** whether the text reports that the child was later born, and whether
   anything foretold matched (a name, the sex).
 
@@ -1126,6 +1158,52 @@ were reviewed and approved in November 2026, after trial coding.
   aftereffect rather than part of the encounter question, kept because it's cheap and
   rarely recorded elsewhere.
 
+### Abuse and assault (sensitive)
+
+Decided by the author December 31, 2026, after an audit found that the codebook had no place for
+sexual violence and that runs noted it unevenly. Two of the fifty practice pages report it, on one
+as what caused the experience and on the other in passing, and two more report abuse of another or unstated kind.
+
+- **What is recorded:** abuse or assault another person did to the experiencer in life, one entry for
+  each event or stretch of abuse: its type (sexual, physical, or unspecified); whether it was
+  completed or attempted; its timing against every episode on the page (caused it, ongoing, before,
+  after, or not stated); childhood or adulthood; and who did it (family, someone known, a stranger, or not
+  stated), with the words and evidence.
+- **Physical abuse and assault are recorded too,** not only sexual violence. Without them, an effect of
+  sexual violence couldn't be told from an effect of being attacked.
+- **Abuse of an unstated kind is recorded as that** ("an abusive home"). It could have been sexual or
+  physical, so it belongs in neither group, and not among people who mention nothing either.
+- **Verbal and emotional abuse, neglect, and bullying not described as physical or sexual aren't recorded**
+  (decided by the author, January 1, 2027). The question is who people meet, and whether sexual violence
+  differs from other violence. Milder and commoner experiences would dilute that small comparison group and
+  make sexual violence look more distinctive than it is, while the few people left out change little
+  among the thousands who mention no abuse. They also proved hard to code the same way twice. The cost: this
+  study can't speak to them. Ring and Rosing (1990) found more childhood abuse of every kind they asked
+  about, psychological abuse and neglect included, among people who had had NDEs; that concerns who has
+  an NDE, not who is met in one.
+- **Explicit only.** "Abusive" with no kind given is never taken as sexual.
+- **The coder is told why it matters, not what we expect.** Pass A's prompt says that the study may
+  compare accounts that mention abuse with accounts that don't, so that a case left out would count as
+  an account without it. It doesn't say that beings are what would be compared, and passes B and C,
+  which code beings, aren't told of the field at all: a coder who knew might see what it expected.
+- **An independent check.** No questionnaire box covers this, so a fixed list of words is searched for in
+  every coded page's own text, and a page that has one where the coder recorded nothing is read
+  (`npm run check:omissions`; the list is `ABUSE_WORDS` in `pipeline/omissions.ts`). Before the freeze
+  the search runs only on practice pages. There it finds the four pages above and no others. It can't
+  find a case told in other words or another language.
+- **Details drafted by Claude, for the author's review:** one event of two types gets two entries, which share
+  one timing, since the attack as a whole is what the experience followed (Sol had split a rape from the
+  strangling in the same attack);
+  being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; rough play not
+  meant to hurt isn't recorded unless the person calls it abuse or assault, but it is when the intent is
+  unclear (decided by the author, January 1, 2027);
+  childhood is
+  under eighteen, and a stretch that ran on into adulthood is "both"; a spouse or partner is family; and
+  war, accidents, medical treatment, past lives, and what a being did inside the experience are left
+  out.
+- **How it is analyzed** is in the exploratory tier, below. Whether this field is published along with
+  the other coded data is the author's decision, not yet made.
+
 ## Area 4: influence from widely read accounts
 
 Whether idiosyncratic details from widely read accounts turn up in later ones. Designed one
@@ -1268,13 +1346,14 @@ come (see Open).
   - whether it's the person's own experience or a mention of someone else's account. Only their
     own counts; mentions belong to the direct measure;
   - its episode: the pass runs after the main passes and receives their episode list, so hits
-    can be checked against the qualifying rules. The main coder never sees area 4's list;
+    can be checked against the qualifying rules. Passes A to C never see area 4's list;
   - evidence.
 - **Decoys:** made-up details of the same kinds and specificity, each searched on the web first
   so that no known source has it, and pre-registered with the rest: five, against sixteen
   checklist details (planned at about one for every two; two were dropped, November 21, 2026). In the checklist only: that's where a coder's false positives arise, and an
   invented word would never turn up.
-- **A hit counts when both coding models find it,** with "either model" as a sensitivity check.
+- **A hit counts when both coders find it,** for the same person and detail, each working from its own
+  episodes, with "either coder" as a sensitivity check.
   Hits aren't reviewed by hand as part of the test.
 - **Explicit mentions of media.** The main pass already codes exposures, comparisons to a named
   work, identities worked out from reading or media, and the person's own view of influence,
@@ -1330,7 +1409,7 @@ project wants to know; it is not all coded at once. The field list is in
   whatever else needs every account.** It codes:
   - area 1: episodes, reporter, circumstance and its flags, child and age, dates, tone, the
     experiencer's own labels, whether the surroundings are reported as alive, every stated
-    condition, and psychiatric medication;
+    condition, abuse and assault, and psychiatric medication;
   - area 2: religion and heritage statements, and country and language claims;
   - encounters as a census: how each being was perceived, physical presence, count, every
     identity claim in full (with the relationship and any religious role), vital status and
@@ -1348,7 +1427,8 @@ project wants to know; it is not all coded at once. The field list is in
   Area 4's pass (D) also runs on every account, but as a follow-on study after areas 1 to 3 are
   analyzed, with its table frozen now (area 4, above).
 - **Everything else waits for a later pass, and every later pass runs only on the accounts the
-  first run flags.** An account is flagged when either coding model's first run flags it. That
+  first run flags.** Each coder's later passes run on the accounts its own first run flags, since they
+  add detail to its own encounters (December 31, 2026; until then either model's flag would do). That
   is the test for waiting: detail that can be coded on a fraction of the accounts waits, and
   anything that needs every account is in the first run.
 
@@ -1360,7 +1440,7 @@ project wants to know; it is not all coded at once. The field list is in
   | What beings do | disposition, actions, communication, response, Christ-specific content, denials | any encounter |
   | Hostile beings and distress | hostile iconography, names invoked, distressing content | a hostile-being claim, or an episode whose tone is distressing or mixed |
 
-- **Why.** Every pass in the first run needs a prompt, a pilot, and a check against hand coding
+- **Why.** Every pass in the first run needs a prompt, a pilot, and a check on the practice pages
   before the freeze, so each field kept out of it is less to get right before anything can
   run. On the five full trial records, the fields that wait came to about 30% of
   the output, and they carry most of the encounter's cross-field rules. Token cost is the
@@ -1393,8 +1473,9 @@ project wants to know; it is not all coded at once. The field list is in
 Decided in November 2026, after a prototype and a probe on the practice pages
 ([pipeline/](../pipeline/README.md)).
 
-- **In-session, through Claude Code, on the project author's own subscription,** not through the
-  paid API. One fresh Claude Code process codes one account for one pass, so nothing carries
+- **On the project author's own subscriptions,** Claude models through Claude Code and, since December
+  31, 2026, an OpenAI model through Codex (the last item in this section), not through the
+  paid API. What follows was decided for Claude Code. One fresh Claude Code process codes one account for one pass, so nothing carries
   over between accounts. The coding prompt replaces Claude Code's own; tools, settings, and
   customizations are off, and nothing is saved by Claude Code. The model is pinned, and a call
   any other model served is rejected. The answer is constrained to the pass's JSON Schema and
@@ -1402,14 +1483,15 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   controlled (decided November 20, 2026): a cloud session gets whatever version its image has,
   so a run of several weeks can't hold one. What decides the coding (prompt, schema, model,
   effort) is fixed for a run, and the write-up says which versions coded what, as it does for
-  models. The API would be added only if the run's length, a usage cap, or a Claude Code
-  change forced it.
+  models. A usage limit pauses a run, to be resumed when the plan resets; it never moves it to the paid
+  API (January 1, 2027). Each tool's login is checked before a run starts, and nothing is sent unless
+  it is a subscription. Using the API would take a decision by the author, recorded as an amendment.
 - **The first run is three passes, A to C, and area 4's pass D follows later** (area 4,
   above), each one fresh call per account, in this order:
 
   | Pass | Codes | Given |
   |---|---|---|
-  | A | parts and episodes; eligibility (reporter, circumstance, child and age, dates, tone, the experiencer's own labels, surroundings reported as alive, psychiatric medication); text that isn't the experiencer's; country and language in the text; religion and heritage statements; stated conditions; all of provenance; a longing to return | the account |
+  | A | parts and episodes; eligibility (reporter, circumstance, child and age, dates, tone, the experiencer's own labels, surroundings reported as alive, psychiatric medication); text that isn't the experiencer's; country and language in the text; religion and heritage statements; stated conditions; abuse and assault; all of provenance; a longing to return | the account |
   | B | the encounters, as a census | the account and A's episodes |
   | C | doctrinal statements and every mention of Jesus | the account, A's episodes, and B's encounters |
   | D | area 4's checklist and list of media, after areas 1 to 3 are analyzed | the account and A's episodes |
@@ -1425,17 +1507,17 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   the coding doesn't decide it; and the pages that could be skipped are few (going by NDERF's
   own labels, under 2%), so a second rule for which pages get the later passes isn't
   worth it.
-- **Pass B is given the main coder's episodes** (November 2026). Both coding models code
-  encounters in the episodes the main coder's pass A found, so encounter agreement isn't
-  muddied by the two models splitting episodes differently, and the joined record has one
-  episode list; episode agreement is measured from the second model's own pass A on its sample.
+- **Pass B is given the same coder's episodes** from its own pass A. Through December 2026 the plan
+  gave the second model the main coder's episodes, so that encounters could be compared one by one.
+  Now that both coders code everything on their own (December 31, 2026), each uses its own, and the two
+  are compared person by person instead.
   Pass B can't add an episode: a being in an experience pass A left out is noted, with its
   evidence, and the page goes on a list to rerun pass A. The first-run encounter leaves out the
   fields that wait (passes.ts) and the cross-field rules that read them; the rules it keeps
   (credited only stands alone, one claim per referent per timing, vital status for people known
   in life and animals, the identity claim's own rules) are shared code with the full schema.
-- **Pass C is given the main coder's episodes and encounters** (November 2026), for both coding
-  models, for the same reason: each episode's ID and label, and each encounter's ID, label, and
+- **Pass C is given the same coder's episodes and encounters** (November 2026; its own since December
+  31, 2026): each episode's ID and label, and each encounter's ID, label, and
   the categories of its identity claims, so the coder can link a title such as "the Lord" to the
   right being and knows which encounters carry a Jesus claim, each of which needs a linked
   mention. It runs on every page, since most doctrine is the experiencer's own view and many
@@ -1460,16 +1542,18 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   every encounter with a Jesus claim has an affirmative mention of kind encounter linked to it.
   The later passes attach to it by episode or encounter ID; the rest of the full schema stays
   the specification that is frozen and pre-registered, and supplies the building blocks.
-  - It is built for the main coder only. The second model's pass B codes encounters in the main
-    coder's episodes while its own pass A has its own, so a joined record of its own would mix
-    two episode lists; its work is compared with the main coder's pass by pass instead.
+  - Each coder has its own, built from its own three passes (December 31, 2026). The two are never
+    merged.
   - It is private, since it holds the episode and encounter labels; publishing coded data is a
     later export that drops them.
   - A page that lacks a pass, or fails the checks, isn't joined and goes on a rerun list. A page
     where a later pass found something an earlier pass left out (an experience, a being, or a
     being called Jesus with no Jesus claim from pass B) is joined, flagged, and listed for a rerun
-    of the earlier pass, and every pass after it reruns too. A run whose episodes or encounters
-    came from other runs than the ones joined is refused outright.
+    of the earlier pass, and every pass after it reruns too. Whether a later pass's record fits the
+    earlier one's is judged page by page (January 1, 2027): a page whose earlier pass was rerun is
+    listed until its later passes are rerun too, and the pages the rerun didn't touch stay joined. Runs
+    by two different coders are refused, even when their run IDs agree, before any page is sent and again
+    at the join.
 - **A rerun can cover only some pages** (November 22, 2026, after a pass A prompt change in the
   final practice runs touched four pages). It is a run of its own; a later pass and the join take
   it and the run it patches as a list, each page from the newest run that attempted it, and each
@@ -1487,10 +1571,43 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   schema can't: what counts, what doesn't, and values whose meaning isn't plain from their
   names, with invented examples. A test checks that every field and value a prompt names
   exists in the schema, so a prompt can't go stale silently. Prompts are drafted by Claude, reviewed
-  by the author, piloted on the practice pages against the hand coding, and frozen with the
+  by the author, piloted on the practice pages against Claude's own practice coding, and frozen with the
   codebook. A skill (Claude Code's packaged instructions) was considered and set aside: it is
   loaded through Claude Code's own machinery, so the exact text the coder received couldn't be
   stated, and it would mean turning customizations back on.
+- **Sensitive content is coded in full** (December 31, 2026). The author's concern was that a coder
+  might decide for itself that privacy outranks accuracy on some account, and say nothing. Until then
+  no prompt told it otherwise, and pass B's rule on personal names gave "so that nobody can be
+  identified" as its reason. Now:
+  - the shared prompt says that the answer goes to a private repository, that publishing any of it is
+    a separate decision the author makes later, and that privacy, sensitivity, and who might be upset
+    are never the coder's reasons to leave something out or word it vaguely;
+  - the rule on personal names stays, with its real use stated: the study asks who someone was to the
+    person, not what they were called. It covers names and nothing else;
+  - each pass must give a list, `withheld`, of anything it left out or softened for a reason other
+    than a rule: what, where, and why. It is joined with the record, private like the labels. A run
+    from before the field existed has null there, not an empty list;
+  - the coder's suicide and overdose codes are compared with the questionnaire's own boxes, which it
+    doesn't decide (`npm run check:omissions`), and both models are tried on invented accounts with
+    painful content after any prompt change (`npm run check:coder`).
+- **A refusal is recorded as a refusal** (December 31, 2026). Claude Code by default answers a declined
+  request with another model, which the pipeline would have logged as the wrong model's answer. That
+  switch is off. A declined call is counted in the log and in the joined record even when the retry is
+  accepted, and a page no call would code is listed by the join as declined, with its reason.
+- **Pages that never get coded** (December 31, 2026; drafted by Claude, for the author's review). A page
+  with no record from some pass is rerun once. If it still has none, it can't count in any rate, so
+  the write-up reports how many such pages there are, by reason, and how many of them have the
+  questionnaire's suicide or overdose box ticked. No page is dropped without being counted there. Beside
+  each coder's own results, the tests are repeated on the pages both coders coded, each still applying
+  its own eligibility codes, so that a difference in which pages were coded can be told from a difference
+  in how they were read (suggested in review, January 1, 2027).
+- **The OpenAI coder gets what Claude gets, and nothing else** (December 31, 2026). Codex adds a good deal
+  to a prompt by default: its own instructions, skills, permission rules, the machine's folder and time
+  zone, and tools. `pipeline/codex.ts` takes all of it out. This was checked by pointing Codex 0.180.0
+  at a stand-in server with the real prompts and reading what it sent: our prompt without its final line
+  break, the account text exactly, no tools, and the same answer shape (with one JSON Schema keyword
+  written another way). Codex says when OpenAI sends a call to another model; such a call is rejected and
+  counted as declined, like a refusal. API keys are kept out of its reach, so the plan pays.
 - **Copied text over the cap is cut on the retry** (pass A pilot, November 2026). A first
   answer with a copy over six words is retried with the problem listed, as before. If the
   retry's only remaining problem is copies over the cap, the pipeline keeps each one's first six
@@ -1514,40 +1631,68 @@ Decided November 22, 2026, before the hypotheses.
   exploratory work, it links to the registration and says plainly where the analysis departed
   from the plan, and why. It quotes no account.
 - **The holdout is the coding's accuracy check on pages nobody tuned the prompts on,** run
-  before the full run as a go/no-go check. After the freeze, both models code the holdout, and
+  before the full run as a go/no-go check. After the freeze, both coders code the holdout, and
   the project's author hand-codes its main outcomes without seeing any model's codes for those
   pages: which episodes qualify, prior religion, who was met with any Jesus claims, and the Jesus
-  mentions. Agreement with the main coder is reported as the coding's accuracy. If the main coder
-  falls short of a bar stated in the registration on a main outcome, the prompt is fixed, the
+  mentions. Each coder's agreement with the author is reported as its accuracy. One rule holds for
+  both coders (decided by the author, January 1, 2027): if either falls short of a bar stated in the
+  registration on a main outcome, the prompt they share is fixed once, for both, the
   change is recorded as a dated amendment before any analysis is run, and a fresh practice round
   checks the fix. The holdout pages are then coded and analyzed with every other page. The bar,
   and how many of the two hundred pages are hand-coded, are set with the analysis plan.
 - **A reserve for a failed holdout check** (December 6, 2026). The 100 pages just above the
   holdout in ranking.json are set aside now, unread. They are used only if the holdout
   check fails: after the prompt is fixed and a practice round checks the fix, the author
-  hand-codes the reserve's main outcomes without seeing any model's codes, and the fixed
-  prompt must clear the same bar there. If it does, the full run goes ahead. If it doesn't,
-  the run still goes ahead with the fixed prompt, and the accuracy reported is the
-  reserve's, stated as falling short of the bar. If the reserve isn't needed, its pages are
+  hand-codes the reserve's main outcomes without seeing any model's codes, and both coders code it on
+  the fixed prompt and are held to the same bar. Both full runs then go ahead whatever the reserve
+  shows. Each coder's accuracy is the reserve's, reported beside its results, and a coder that still
+  falls short is said to. If the reserve isn't needed, its pages are
   coded and analyzed with every other page. Since the holdout will hold only a few dozen
   pages with a Jesus claim, every agreement figure is reported with its 95% Wilson
   interval; the bar applies to the figure itself.
-- **The coding models** (December 6, 2026). The main coder is the larger of the two models
-  piloted, at high effort; the second coder, which codes the random tenth, is the smaller one,
-  also at high effort. If a newer model is released before the holdout check, the author may
+- **Two coders, each coding every account** (decided by the author, December 31, 2026). One is a Claude
+  model run through Claude Code, the larger of the two piloted in November. The other is OpenAI's GPT
+  Sol, run through Codex. Both work at high effort, with the same prompts, schema, and checks. The exact
+  models are named in the registration, after both have done the practice pages. This replaces the plan
+  of December 6, 2026, in which a smaller Claude model coded a random tenth.
+  - **Why:** two models from one company may share blind spots, so their agreement says less. And a tenth
+    is too few for rare outcomes: if one person in a hundred reports Mary, a tenth of the accounts holds
+    about four of them.
+  - **Neither coder is primary.** Every registered test is run on each coder's data and both results
+    are reported, side by side. The two datasets are never merged or averaged, and where the results
+    differ the write-up says so.
+  - **Each works alone,** from its own episodes through its own joined record, on its own schedule.
+    Neither is shown the other's work.
+  - **What it can't show:** Claude drafted the codebook and the prompts, so the two coders are
+    independent in reading the accounts, not in what they were told to look for. The author's coding
+    of the holdout stays the only check by a person, and both coders are graded on it.
+- **Results wait for both** (decided by the author, December 31, 2026). Until both coders have finished
+  every account, nobody looks at outcomes, in either dataset. Only what keeps a run going is read: the
+  logs, refusals, and rerun lists. The holdout comparison is the exception, since it decides whether
+  the runs start.
+- **The order of coding** (December 31, 2026; drafted by Claude, for the author's review). After the
+  holdout, each coder takes the accounts in the order of `samples/ranking.json`, which is random. If a
+  plan's limits or a retired model ever ends a run early, the pages it reached are a random sample. The
+  pages it coded may not be: whether a page gets coded could depend on its length, its content, or a
+  refusal. So the write-up reports both, the pages reached and the pages coded, and why the rest have no
+  record (suggested in review, January 1, 2027).
+- **If a model changes.** If a newer model is released before the holdout check, the author may
   switch to it, recorded as a dated amendment before the check, and the check then runs on the
   new model; any prompt change that the switch needs goes through a practice round first. After
   the holdout check, the models don't change, since the check measures these models with these
-  prompts. If a model is retired before the run finishes, its replacement codes the holdout with
+  prompts. If a model is retired before its run finishes, its replacement codes the holdout with
   the same prompts and is checked against the author's hand codes there, and the switch is
-  reported as a departure from the registration. Each run's private manifest records the exact
+  reported as a departure from the registration. OpenAI took older models off ChatGPT plans in
+  both October and December 2026, so this may well happen to the Sol run. Each run's private manifest records the exact
   model and usage.
-- **The two models' disagreements are measured, not settled.** The main coder's codes are the
-  data. The second model's random tenth gives agreement on the main fields, reported field by
-  field; nothing is adjudicated or recoded from it, nor from the holdout comparison. Settling the
-  tenth by hand would leave it unlike the other nine tenths, would miss errors both models share,
-  and would happen after coded results exist. Area 4 is unchanged: a hit counts only when both
-  models find it.
+- **The two coders' disagreements are measured, not settled.** Agreement is reported for every
+  account, field by field, comparing what each says of the person: which experiences qualify, prior
+  religion, who was met. Nothing is adjudicated or recoded from it, nor from the holdout comparison.
+  Settling disagreements by hand would happen after coded results exist, and would miss errors both
+  coders share. Pages where only one coder recorded a suicide attempt, an overdose, abuse, or a
+  condition are listed (`npm run check:omissions -- <data> --records <one> --against <other>`): they
+  show where a coder may have left something out, and change no code. In area 4 a hit counts only when
+  both coders find it.
 - **Three tiers of questions** (November 29, 2026). Primary questions are few and fixed exactly
   in the registration, at the freeze. Secondary questions are stated predictions, reported whatever the
   result. Exploratory questions are described with no prediction. Each is labelled in the
@@ -1735,14 +1880,14 @@ Decided November 22, 2026, before the hypotheses.
     questionnaire form is adjusted for, since the named-figures item that arrived in 2011 names
     Jesus.
   - The holdout check: the author hand-codes all 200 holdout pages' main outcomes. The full run
-    goes ahead if, for Jesus claims, the main coder finds at least 9 in 10 of the author's and at
+    goes ahead if, for Jesus claims, each coder finds at least 9 in 10 of the author's and at
     least 9 in 10 of its own are ones the author accepts; and if it agrees with the author on at
     least 90% of pages for which episodes qualify and for prior religion. Cohen's kappa is
     reported alongside, not used as the bar.
   - Every rate gets a 95% Wilson interval.
   - The tested comparisons are logistic regressions of whether each person reports the
     encounter on their group, adjusted for account length (the logarithm of one plus the number
-    of words in the narrative, since six accounts have none), the year the account was first
+    of words in the narrative, since four accounts have none), the year the account was first
     posted (as a number), questionnaire form, and translation (flagged or not). Year and form
     overlap, since the forms followed one another in time; that makes their own coefficients
     imprecise but doesn't affect the comparison between groups, and their coefficients aren't
@@ -1764,6 +1909,29 @@ Decided November 22, 2026, before the hypotheses.
   Jesus rates by posting year. Anything needing the appearance, conduct, or hostile-and-distress
   passes (how beings look, what they do, the kinds of distressing content) goes to a second
   write-up.
+- **Abuse, assault, and who is met** (exploratory; December 31, 2026). Two questions from the author,
+  with no prediction registered, since how many accounts report abuse isn't known: are people who report
+  sexual violence less likely to meet any being, and more likely to meet a female relative?
+  - The group is people with a qualifying experience that the sexual violence caused, came before, or
+    was ongoing during. Violence that came later, or whose timing isn't stated, is counted apart.
+  - Attempted and completed assaults are counted together, and the result is also given without the
+    attempts. Assault that caused the experience is also reported apart from earlier abuse, and abuse by
+    family apart from the rest.
+  - The comparisons are with people who report physical abuse or assault and no sexual violence, and with
+    people who mention no abuse at all. People who report abuse of an unstated kind and no sexual violence
+    are left out of both, and counted. So nobody is on both sides, even when one attack was coded under two
+    types. The second group includes people who had such a history and didn't say so.
+  - For someone in the group, only beings met in qualifying experiences during or after the violence
+    count. Someone may also describe an earlier experience, and who they met then can't be an effect
+    of what came later. (This and the rule before it were corrected in review, January 1, 2027.)
+  - Women are compared with women and men with men, since both the violence and the relatives met may
+    differ by gender.
+  - A being counts only as part of the experience. People physically present, an attacker among them,
+    don't count.
+  - Every figure is given with its count and its 95% Wilson interval. Two in fifty practice pages would
+    mean about 170 people, but anything from about 50 to 570 fits, and even at 170 only gaps of about
+    eleven points or more could be seen reliably.
+  - The rules for the group and the comparisons are written as code before the freeze.
 - **Miller's figures, matched** (November 30, 2026). Miller read 141 consecutive NDERF cases, a
   fifth of which brought up Jesus; after setting aside drug experiences, dreams and visions,
   attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
@@ -1986,9 +2154,9 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.5-draft, pass B 0.3-draft, pass C
-0.2-draft), piloted with both coding models on the fifty practice pages and given a final
-practice run; the first-run record that joins them; and the resolvers for areas 1 and 2 (which
+details). Built since: the prompts for passes A to C (pass A 0.9-draft, pass B 0.4-draft, pass C
+0.3-draft), piloted with both coding models on the fifty practice pages and given a final
+practice run on the versions before these (the December 31, 2026 changes need another); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);
 and, on December 7, 2026, the country table and the power estimate's draft (both above).
 Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as full JSON
@@ -2018,8 +2186,9 @@ Not built yet:
 
 To settle before the freeze:
 
-- Which models code: settled December 6, 2026 (see "The coding models," in the
-  pre-registration section above).
+- The exact models: one Claude model and one GPT Sol model, each coding every account (see "Two
+  coders," in the pre-registration section above), named after both have done the practice pages.
+- The option that runs every account, in ranking order. Only the practice pages can be run now.
 - Living status in the named-figures table was rechecked December 7, 2026: the six living
   figures (the Dalai Lama, Mata Amritanandamayi, Leo XIV, Bartholomew I, Kirill, and Tawadros
   II) are all alive. It's checked once more when the codebook is frozen, and names added after it

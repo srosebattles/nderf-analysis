@@ -311,6 +311,7 @@ const coded: CodedRecordType = {
     influenceStatements: [],
   },
   longingToReturn: [],
+  abuseAndAssault: [],
 };
 
 /** A deep copy with one change applied. */

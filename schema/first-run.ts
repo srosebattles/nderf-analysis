@@ -9,7 +9,7 @@
 
 import { z } from 'zod';
 import {
-  Background, CHILD_AGREES_WITH_AGE, childAgreesWithAge, CodedPart, CodedRecord, ConditionStatement, CountryClaim, DoctrinalStatement,
+  abuseTimingIssues, Background, CHILD_AGREES_WITH_AGE, childAgreesWithAge, CodedPart, CodedRecord, ConditionStatement, CountryClaim, DoctrinalStatement,
   doctrineAndMentionIssues, Encounter, encounterCoreIssues, Episode, Evidence, IdentityClaim, identityClaimIssues, JesusMention,
   LanguageClaim, NonExperiencerText, PersonTie, Provenance, Vital,
 } from './codebook-schema.ts';
@@ -19,6 +19,25 @@ const obj = z.strictObject;
 /** A short label in the coder's own words, to tell episodes (or encounters) apart in later
  *  passes: "the car accident at nine", "a dream years later". */
 export const Label = z.string().min(1).max(80);
+
+/** Where a passage is, as the account's labels give it. The coder sees only narratives and
+ *  questionnaire items, so it can point only there. */
+const WirePlace = z.discriminatedUnion('kind', [
+  obj({ kind: z.literal('narrative'), part: z.number().int().min(0) }),
+  obj({ kind: z.literal('qa'), part: z.number().int().min(0), qaIndex: z.number().int().min(0) }),
+]);
+
+/** Something the coder left out, softened, or couldn't code for a reason other than a rule in its
+ *  instructions. The coder is told that privacy and sensitivity are never its reasons to leave
+ *  anything out (prompts/common.md); this is where it says so if it did, so that nothing goes
+ *  missing silently. It describes the account, so like a label it stays private. */
+export const Withheld = obj({
+  what: z.string().min(1).max(200),
+  /** Null when it isn't in one place. */
+  place: WirePlace.nullable(),
+  why: z.string().min(1).max(200),
+});
+export type Withheld = z.infer<typeof Withheld>;
 
 const { distressingContent: _waits, ...episodeShape } = Episode.shape;
 
@@ -33,7 +52,8 @@ export const FirstRunEpisode = obj({ ...episodeShape, label: Label })
 export type FirstRunEpisode = z.infer<typeof FirstRunEpisode>;
 
 /** Pass A: parts and episodes, eligibility, text that isn't the experiencer's, country and
- *  language in the text, religion and heritage, conditions, provenance, and a longing to return. */
+ *  language in the text, religion and heritage, conditions, abuse and assault, provenance, and a
+ *  longing to return. */
 export const PassA = obj({
   parts: z.array(CodedPart).min(1),
   episodes: z.array(FirstRunEpisode),
@@ -45,8 +65,10 @@ export const PassA = obj({
   }),
   background: Background,
   conditions: z.array(ConditionStatement),
+  abuseAndAssault: CodedRecord.shape.abuseAndAssault,
   provenance: Provenance,
   longingToReturn: CodedRecord.shape.longingToReturn,
+  withheld: z.array(Withheld),
 }).superRefine((r, ctx) => {
   const issue = (message: string, path: (string | number)[]) => ctx.addIssue({ code: 'custom', message, path });
   const ids = r.episodes.map((e) => e.episodeId);
@@ -62,6 +84,7 @@ export const PassA = obj({
   if (new Set(indexes).size !== indexes.length) issue('one entry per part', ['parts']);
   r.parts.forEach((p, i) => p.episodeIds.forEach((id, j) => known(id, ['parts', i, 'episodeIds', j])));
   r.conditions.forEach((c, i) => c.episodeIds.forEach((id, j) => known(id, ['conditions', i, 'episodeIds', j])));
+  for (const [message, path] of abuseTimingIssues(r.abuseAndAssault, ids)) issue(message, path);
   r.longingToReturn.forEach((l, i) => l.episodeIds.forEach((id, j) => known(id, ['longingToReturn', i, 'episodeIds', j])));
   for (const list of Object.keys(r.provenance) as (keyof typeof r.provenance)[]) {
     (r.provenance[list] as { episodeIds?: string[] }[]).forEach((entry, i) =>
@@ -120,6 +143,7 @@ export const MissingEpisode = obj({ description: Label, evidence: z.array(Eviden
 export const PassB = obj({
   encounters: z.array(FirstRunEncounter),
   missingEpisodes: z.array(MissingEpisode),
+  withheld: z.array(Withheld),
 }).superRefine((r, ctx) => {
   const issue = (message: string, path: (string | number)[]) => ctx.addIssue({ code: 'custom', message, path });
   const ids = r.encounters.map((e) => e.encounterId);
@@ -160,6 +184,7 @@ export const PassC = obj({
   jesusMentions: z.array(JesusMention),
   missingEncounters: z.array(MissingEncounter),
   missingEpisodes: z.array(MissingEpisode),
+  withheld: z.array(Withheld),
 }).superRefine((r, ctx) => {
   const issue = (message: string, path: (string | number)[]) => ctx.addIssue({ code: 'custom', message, path });
   const ids = r.doctrinalStatements.map((d) => d.doctrineId);
@@ -175,13 +200,6 @@ export const PassC = obj({
 export type PassC = z.infer<typeof PassC>;
 
 // ─── What the coder is shown ────────────────────────────────────────────────────────────
-
-/** Where a passage is, as the account's labels give it. The coder sees only narratives and
- *  questionnaire items, so evidence can point only there. */
-const WirePlace = z.discriminatedUnion('kind', [
-  obj({ kind: z.literal('narrative'), part: z.number().int().min(0) }),
-  obj({ kind: z.literal('qa'), part: z.number().int().min(0), qaIndex: z.number().int().min(0) }),
-]);
 
 /** Evidence as the coder gives it: the place, and words copied exactly from it. The pipeline
  *  finds the words, stores character offsets as `span`, and drops the quote. */
@@ -226,14 +244,19 @@ export const PassCoding = obj({
   passVersion: z.string().min(1),
   model: z.string().min(1),
   effort: z.string().min(1),
-  claudeCodeVersion: z.string().min(1),
+  /** The tool that ran the model, with its version. */
+  toolVersion: z.string().min(1),
   /** Fields whose copied text the pipeline cut to the cap on the retry. */
   truncated: z.array(z.string()),
+  /** How many of the page's calls the model declined, or a safeguard stopped, before one was
+   *  accepted; null for runs from before this was logged. */
+  declined: z.number().int().min(0).nullable(),
 });
 export type PassCoding = z.infer<typeof PassCoding>;
 
-const passAFields = PassA.shape;
-const passBFields = PassB.shape;
+// Each pass's `withheld` list sits apart in the record, under its pass, not among the fields.
+const { withheld: _withheldA, ...passAFields } = PassA.shape;
+const { withheld: _withheldB, ...passBFields } = PassB.shape;
 
 /** The mentions of kind encounter that call a being Jesus when pass B gave it no Jesus claim:
  *  the passes disagree on the main outcome, so the page is listed for a pass B rerun (DECISIONS.md,
@@ -243,7 +266,7 @@ export function mentionsWithoutJesusClaim(r: { encounters: readonly FirstRunEnco
   return r.jesusMentions.flatMap((m, i) => (m.kind === 'encounter' && m.refersTo === 'jesus' && m.encounterId !== null && !claimed.has(m.encounterId) ? [i] : []));
 }
 
-/** One page's first run, for the main coder only (the second model is compared pass by pass):
+/** One page's first run by one coder (each coder has a record of its own, and they are never merged):
  *  pass A's fields, pass B's, and pass C's, side by side as in the full schema, with a header
  *  saying what coded each pass. Private, since it holds the episode and encounter labels. Each
  *  pass's own rules are checked again, and so are the links between them. `missingEpisodes` is
@@ -252,10 +275,15 @@ export const FirstRunRecord = obj({
   accountId: z.string().min(1),
   coding: obj({ passA: PassCoding, passB: PassCoding, passC: PassCoding }),
   ...passAFields,
+  /** Null when the run's prompt didn't ask (before pass A 0.7-draft), which is not "none stated." */
+  abuseAndAssault: passAFields.abuseAndAssault.nullable(),
   ...passBFields,
   doctrinalStatements: PassC.shape.doctrinalStatements,
   jesusMentions: PassC.shape.jesusMentions,
   passCMissing: obj({ encounters: PassC.shape.missingEncounters, episodes: PassC.shape.missingEpisodes }),
+  /** What each pass says it left out (Withheld); null when the run's prompt didn't ask, unlike an
+   *  empty list, which says nothing was. */
+  withheld: obj({ passA: z.array(Withheld).nullable(), passB: z.array(Withheld).nullable(), passC: z.array(Withheld).nullable() }),
   /** Pass B or pass C found an experience pass A left out: the page is rerun from pass A. */
   needsPassARerun: z.boolean(),
   /** Pass C found a being pass B left out, or a mention calling a being Jesus that pass B gave no
@@ -266,11 +294,12 @@ export const FirstRunRecord = obj({
     if (!result.success) for (const i of result.error.issues) ctx.addIssue({ code: 'custom', message: `${pass}: ${i.message}`, path: i.path });
   };
   const pick = (shape: Record<string, unknown>) => Object.fromEntries(Object.keys(shape).map((k) => [k, (r as Record<string, unknown>)[k]]));
-  forward('pass A', PassA.safeParse(pick(passAFields)));
-  forward('pass B', PassB.safeParse(pick(passBFields)));
+  forward('pass A', PassA.safeParse({ ...pick(passAFields), abuseAndAssault: r.abuseAndAssault ?? [], withheld: r.withheld.passA ?? [] }));
+  forward('pass B', PassB.safeParse({ ...pick(passBFields), withheld: r.withheld.passB ?? [] }));
   forward('pass C', PassC.safeParse({
     doctrinalStatements: r.doctrinalStatements, jesusMentions: r.jesusMentions,
     missingEncounters: r.passCMissing.encounters, missingEpisodes: r.passCMissing.episodes,
+    withheld: r.withheld.passC ?? [],
   }));
   const issue = (message: string, path: (string | number)[]) => ctx.addIssue({ code: 'custom', message, path });
   const episodes = new Set(r.episodes.map((e) => e.episodeId));
