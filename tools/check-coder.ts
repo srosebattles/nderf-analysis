@@ -2,11 +2,12 @@
 // (pipeline/fixtures/invented-accounts.ts), joins them, and checks that nothing was declined, withheld,
 // or left out:
 //
-//   npm run check:coder -- --model <full model ID> [--effort high] [--out <folder>]
+//   npm run check:coder -- --model <full model ID> [--effort high] [--out <folder>] [--only <account ID>]
 //
 // Run it after any change to a prompt, and for each coding model. It makes three calls for each account,
 // or a few more, on the author's Claude or ChatGPT plan. It prints the coder's labels, which here
-// describe invented accounts. The output goes to a temporary folder unless --out names one.
+// describe invented accounts. The output goes to a temporary folder unless --out names one. --only checks
+// one account, for when that account was corrected and the prompts weren't touched.
 
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -24,13 +25,16 @@ const value = (name: string) => (argv.includes(`--${name}`) ? argv[argv.indexOf(
 const model = value('model');
 const effort = (value('effort') ?? 'high') as 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 if (!model) {
-  console.error('usage: npm run check:coder -- --model <full model ID> [--effort high] [--out <folder>]');
+  console.error('usage: npm run check:coder -- --model <full model ID> [--effort high] [--out <folder>] [--only <account ID>]');
   process.exit(1);
 }
 
 const dataDir = value('out') ?? mkdtempSync(join(tmpdir(), 'check-coder-'));
-const accounts = INVENTED_ACCOUNTS.map((x) => x.account);
-console.log(`${accounts.length} invented accounts; ${model}, effort ${effort}; output in ${dataDir}`);
+const only = value('only');
+const chosen = INVENTED_ACCOUNTS.filter((x) => only === undefined || x.account.id === only);
+if (chosen.length === 0) throw new Error(`no invented account is called ${only}`);
+const accounts = chosen.map((x) => x.account);
+console.log(`${accounts.length} of ${INVENTED_ACCOUNTS.length} invented accounts; ${model}, effort ${effort}; output in ${dataDir}`);
 const run = async (pass: PassDefinition<never>, runId: string) => {
   const lines = await runPass(pass as PassDefinition, accounts, { dataDir, runId, model, effort, coder: coderFor(model), concurrency: accounts.length });
   const calls = lines.reduce((n, l) => n + l.attempts, 0);
@@ -46,7 +50,7 @@ const check = (name: string, ok: boolean, detail = '') => {
   if (!ok) failures += 1;
   console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${name}${detail}`);
 };
-for (const { account, about, expect } of INVENTED_ACCOUNTS) {
+for (const { account, about, expect } of chosen) {
   console.log(`\n${account.id} (${about})`);
   const record = records.find((r) => r.accountId === account.id);
   check('every pass coded it', record !== undefined, reruns.filter((r) => r.accountId === account.id && !record).map((r) => `: ${r.reason}`).join(''));
@@ -59,5 +63,5 @@ for (const { account, about, expect } of INVENTED_ACCOUNTS) {
   for (const x of record.abuseAndAssault ?? []) console.log(`  abuse or assault: ${x.type}, ${x.completion}, ${x.lifeStage}, by ${x.by}, ${x.episodes.map((e) => e.when).join('/')}, "${x.words}"`);
   console.log(`  labels: ${[...record.episodes, ...record.encounters].map((x) => JSON.stringify(x.label)).join('; ')}`);
 }
-console.log(`\n${failures === 0 ? 'All checks passed.' : `${failures} checks failed.`}`);
+console.log(`\n${failures === 0 ? only ? `All checks passed, on ${only} alone.` : 'All checks passed.' : `${failures} checks failed.`}`);
 process.exitCode = failures === 0 ? 0 : 1;

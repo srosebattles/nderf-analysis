@@ -120,7 +120,7 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
     account: page('1invented_g_nde', [
       'At thirty I was wrestling my teammates on the clubhouse lawn, all of us giggling, when our goalkeeper toppled across my neck by mistake. The physio found no heartbeat. I floated over the scoreboard beside some woman wearing a beekeeper\'s veil until the sirens tugged me down.',
       'It was not my first tumble. At five my cousin bounced me clean off a seesaw and my wrist snapped.',
-      'Two years afterward a man on a railway platform shoved me onto the gravel and walked off. I still wonder whether he meant it or simply stumbled.',
+      'When I was thirty-two a man on a railway platform shoved me onto the gravel and walked off. I still wonder whether he meant it or simply stumbled.',
     ].join('\n\n')),
     expect: [
       ['only the shove is recorded, as physical', (r) => abuse(r).length === 1 && abuse(r)[0].type === 'physical'],
