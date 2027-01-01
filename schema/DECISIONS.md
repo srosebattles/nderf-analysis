@@ -649,8 +649,8 @@ trial-coded on that round and revised. Everything below is in the schema (v4 dra
 
 ### People in detail: vital status and what the experiencer knew
 
-- **Vital status** records whether a person or animal was living when the experience happened. It goes by
-  everything the experiencer reports, including what they found out later. So if they met a friend they
+- **Vital status** records whether a person or animal was living when the experience happened. Everything
+  the experiencer reports counts, including what they found out later. So if they met a friend they
   believed was alive, and then learned the friend had already died, the friend's status is dead.
 
   | Status | Used for |
