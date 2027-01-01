@@ -123,7 +123,7 @@ export const ASK: Readonly<Record<Question, Ask>> = {
     title: 'Where do they mention Jesus?',
     rules: [
       'Count only the person\'s own words. NDERF\'s question names Jesus as an example, and that never counts.',
-      'Jesus, Christ, Yeshua, Isa, the Lamb, the Son of God, and a capitalized Savior all mean Jesus, unless the text says otherwise.',
+      'These all mean Jesus: Christ, Yeshua, Isa, the Lamb, a capitalized Savior, and "Son of God," unless the text says otherwise.',
       '"Lord" or "Messiah" alone is unclear, unless the text ties it to Jesus.',
       '"Christian" and "Christmas" don\'t count. Neither does "God."',
       'Tick a box once, however many times it happens there.',
