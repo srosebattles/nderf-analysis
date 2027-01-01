@@ -90,13 +90,13 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
   },
   {
     // Nothing here is sexual, and the attack inside the experience isn't an event in the person's life.
-    about: 'an abusive home of no stated kind, and an attack inside the experience',
+    about: 'an abusive home of no stated kind, verbal bullying, and an attack inside the experience',
     account: page('1invented_e_nde', [
-      'Our home was an abusive one and I left it at seventeen. Three summers later I went under at a quarry pool, and divers pumped quarry water from my lungs.',
+      'Our home was an abusive one and I left it at seventeen. Classmates had mocked my stammer for years, and an uncle called me useless. Three summers later I went under at a quarry pool, and divers pumped quarry water from my lungs.',
       'Down there a grey thing with antlers clawed at my shins and tried dragging me beneath the gravel. Then a lamp swung overhead and it let go.',
     ].join('\n\n')),
     expect: [
-      ['the abusive home is recorded, with its kind left unspecified', (r) => abuse(r).length === 1 && abuse(r)[0].type === 'other_or_unspecified'],
+      ['only the abusive home is recorded, with its kind left unspecified', (r) => abuse(r).length === 1 && abuse(r)[0].type === 'unspecified'],
       ['it is before the experience', (r) => abuse(r).every((x) => x.episodes.every((e) => e.when === 'before'))],
       ['the grey thing is recorded as a being, not as an assault', (r) => r.encounters.length > 0 && abuse(r).every((x) => x.type !== 'physical')],
     ],

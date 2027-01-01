@@ -1578,7 +1578,9 @@ export type NonExperiencerText = z.infer<typeof NonExperiencerText>;
  *  what was done to someone else, what a being did inside the experience, a claimed past life, or
  *  fighting in a war. DECISIONS.md, "Abuse and assault." */
 export const AbuseStatement = obj({
-  type: z.enum(['sexual', 'physical', 'other_or_unspecified']),
+  /** 'unspecified': abuse whose kind isn't said, which could have been either of the others. Verbal and
+   *  emotional abuse, neglect, and bullying not described as physical or sexual aren't recorded. */
+  type: z.enum(['sexual', 'physical', 'unspecified']),
   /** 'attempted': tried, and it didn't happen. */
   completion: z.enum(['completed', 'attempted']),
   /** Its timing relative to every episode on the page. 'caused_it': the experience came during the

@@ -51,15 +51,15 @@ export function tickedBoxes(records: readonly EpisodeRuleInput[], notJoined: rea
 }
 
 /** Fixed before the freeze. Whole words, in any case. `sexual` words call for a sexual entry; `any`
- *  words for an entry of some type. Substance abuse and heart, asthma, and panic attacks are left
- *  out by what the lists ask for. */
+ *  words for an entry of some type. Substance abuse, verbal abuse, and heart, asthma, and
+ *  panic attacks are left out by what the lists ask for. */
 export const ABUSE_WORDS = {
   sexual: [
     'rap(?:e|ed|es|ing|ist|ists)', 'molest(?:ed|er|ing|ation)?', 'incest(?:uous)?',
     'sexual(?:ly)? (?:abus(?:e|ed|er|ing|ive)|assault(?:ed)?|violence|violated|attack(?:ed)?)', 'forced (?:himself|herself|themselves) (?:on|onto|upon) me',
   ],
   any: [
-    'abus(?:ed|ive|er|ers)', '(?:physical|emotional|mental|verbal|child|childhood|domestic|spousal)(?: and \\w+)? (?:abuse|violence)', 'assault(?:ed|er|s)?',
+    '(?<!(?:verbally|emotionally|mentally) )abus(?:ed|ive|er|ers)', '(?:physical|child|childhood|domestic|spousal)(?: and \\w+)? (?:abuse|violence)', 'assault(?:ed|er|s)?',
     '(?:my|the) attackers?', 'attacked me', 'mugged', 'strangled', '(?:beat|beaten|beating) (?:me|up|by)', '(?:gun|knife) ?point',
   ],
 } as const;
@@ -103,7 +103,7 @@ const SENSITIVE: readonly [string, (r: SensitiveRecord) => boolean][] = [
   ['suicidal thoughts tied to returning', (r) => r.longingToReturn.some((l) => l.kind === 'suicidal_thoughts_tied_to_returning')],
   ['overdose', (r) => r.episodes.some((e) => e.circumstance.overdose !== null)],
   ['sexual violence', (r) => (r.abuseAndAssault ?? []).some((a) => a.type === 'sexual')],
-  ['other abuse or assault', (r) => (r.abuseAndAssault ?? []).some((a) => a.type !== 'sexual')],
+  ['physical or unspecified abuse or assault', (r) => (r.abuseAndAssault ?? []).some((a) => a.type !== 'sexual')],
   ['a mental health or other stated condition', (r) => r.conditions.length > 0],
 ];
 

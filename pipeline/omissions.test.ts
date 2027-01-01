@@ -33,6 +33,7 @@ const page = (narrative: string, answer = ''): ScrapedAccount => ({
 
 test('the words for abuse and assault: whole words, in the person\'s text only', () => {
   assert.deepEqual(abuseWords(page('The rapeseed field, a panic attack, and a drug abuse clinic.')), { sexual: 0, any: 0 }); // nor NDERF's question
+  assert.deepEqual(abuseWords(page('She was verbally abusive, and there was emotional abuse.')), { sexual: 0, any: 0 }); // not recorded, so not looked for
   assert.deepEqual(abuseWords(page('A cousin molested me.', 'Raped, at the ferry.')), { sexual: 2, any: 0 });
   assert.deepEqual(abuseWords(page('He was sexually\nabusive; it was physical and verbal abuse at knifepoint.')), { sexual: 1, any: 3 });
 });

@@ -167,8 +167,8 @@ hallucination.
 
 ## Abuse and assault
 
-Record every statement that the person was abused or assaulted, sexually or otherwise, even one made
-in passing. The study may compare accounts that mention this with accounts that don't. A case left out
+Record every statement that the person was sexually or physically abused or assaulted, or abused in a
+way the text doesn't name, even one made in passing. The study may compare accounts that mention this with accounts that don't. A case left out
 would be counted as an account without it, which would make that comparison wrong.
 
 It can turn up anywhere on the page, often inside an answer about something else. The text may name the
@@ -179,8 +179,8 @@ act or only describe it. Give each event, or each stretch of abuse, its own entr
   - `sexual` only when the text says so or describes a sexual act. Never guess it from "abused" or
     "an abusive home";
   - `physical` is violence to the body, and being held at knifepoint or gunpoint;
-  - `other_or_unspecified` is neglect, emotional abuse, and any abuse whose kind the text doesn't say.
-    Taunts, ridicule, and quarrels aren't recorded unless the person calls them abuse.
+  - `unspecified` is abuse whose kind the text doesn't say ("an abusive home"), which could have been
+    either.
 - `completion` is `attempted` when it was tried and didn't happen. A threat alone isn't recorded.
 - `episodes` gives a `when` for every episode on the page, including unrelated ones:
   - `caused_it`: the experience came during the assault itself, or from its injuries;
@@ -196,7 +196,9 @@ act or only describe it. Give each event, or each stretch of abuse, its own entr
 - Rough play that wasn't meant to hurt (friends wrestling on a lawn) isn't recorded, whatever came of
   it, unless the person calls it abuse or assault. When the text leaves the intent unclear, record it.
   A sexual act against someone who didn't agree to it is never play.
-- Not recorded: what was done to someone else, even in the same account; what the person did to
+- Not recorded: verbal or emotional abuse, taunts, and neglect, when the text names them as that and
+  nothing more; bullying, unless the text describes it as physical or sexual.
+- Also not recorded: what was done to someone else, even in the same account; what the person did to
   others; what a being did inside the experience; a claimed past life; accidents, medical treatment,
   and fighting in a war. A real event the person saw again in a life review is recorded.
 

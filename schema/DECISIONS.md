@@ -1165,12 +1165,22 @@ sexual violence and that runs noted it unevenly. Two of the fifty practice pages
 as what caused the experience and on the other in passing, and two more report abuse of another or unstated kind.
 
 - **What is recorded:** abuse or assault another person did to the experiencer in life, one entry for
-  each event or stretch of abuse: its type (sexual, physical, or other or unspecified); whether it was
+  each event or stretch of abuse: its type (sexual, physical, or unspecified); whether it was
   completed or attempted; its timing against every episode on the page (caused it, ongoing, before,
   after, or not stated); childhood or adulthood; and who did it (family, someone known, a stranger, or not
   stated), with the words and evidence.
-- **Other abuse and assault are recorded too,** not only sexual violence. Without them, an effect of
+- **Physical abuse and assault are recorded too,** not only sexual violence. Without them, an effect of
   sexual violence couldn't be told from an effect of being attacked.
+- **Abuse of an unstated kind is recorded as that** ("an abusive home"). It could have been sexual or
+  physical, so it belongs in neither group, and not among people who mention nothing either.
+- **Verbal and emotional abuse, neglect, and bullying not described as physical or sexual aren't recorded**
+  (decided by the author, January 1, 2027). The question is who people meet, and whether sexual violence
+  differs from other violence. Milder and commoner experiences would dilute that small comparison group and
+  make sexual violence look more distinctive than it is, while the few people left out change little
+  among the thousands who mention no abuse. They also proved hard to code the same way twice. The cost: this
+  study can't speak to them. Ring and Rosing (1990) found more childhood abuse of every kind they asked
+  about, psychological abuse and neglect included, among people who had had NDEs; that concerns who has
+  an NDE, not who is met in one.
 - **Explicit only.** "Abusive" with no kind given is never taken as sexual.
 - **The coder is told why it matters, not what we expect.** Pass A's prompt says that the study may
   compare accounts that mention abuse with accounts that don't, so that a case left out would count as
@@ -1186,8 +1196,7 @@ as what caused the experience and on the other in passing, and two more report a
   strangling in the same attack);
   being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; rough play not
   meant to hurt isn't recorded unless the person calls it abuse or assault, but it is when the intent is
-  unclear (decided by the author, January 1, 2027); taunts and
-  ridicule count only when the person calls them abuse (one test run of three had recorded a taunt);
+  unclear (decided by the author, January 1, 2027);
   childhood is
   under eighteen, and a stretch that ran on into adulthood is "both"; a spouse or partner is family; and
   war, accidents, medical treatment, past lives, and what a being did inside the experience are left
@@ -1908,8 +1917,9 @@ Decided November 22, 2026, before the hypotheses.
   - Attempted and completed assaults are counted together, and the result is also given without the
     attempts. Assault that caused the experience is also reported apart from earlier abuse, and abuse by
     family apart from the rest.
-  - The comparisons are with people who report other abuse or assault and no sexual violence, and with
-    people who mention neither. So nobody is on both sides, even when one attack was coded under two
+  - The comparisons are with people who report physical abuse or assault and no sexual violence, and with
+    people who mention no abuse at all. People who report abuse of an unstated kind and no sexual violence
+    are left out of both, and counted. So nobody is on both sides, even when one attack was coded under two
     types. The second group includes people who had such a history and didn't say so.
   - For someone in the group, only beings met in qualifying experiences during or after the violence
     count. Someone may also describe an earlier experience, and who they met then can't be an effect
@@ -2144,7 +2154,7 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.8-draft, pass B 0.4-draft, pass C
+details). Built since: the prompts for passes A to C (pass A 0.9-draft, pass B 0.4-draft, pass C
 0.3-draft), piloted with both coding models on the fifty practice pages and given a final
 practice run on the versions before these (the December 31, 2026 changes need another); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);
