@@ -1174,8 +1174,10 @@ were reviewed and approved in November 2026, after trial coding.
 ### Abuse and assault (sensitive)
 
 Decided by the author December 31, 2026, after an audit found that the codebook had no place for
-sexual violence and that runs noted it unevenly. Two of the fifty practice pages report it, on one
-as what caused the experience and on the other in passing, and two more report abuse of another or unstated kind.
+sexual violence and that runs noted it unevenly. Three of the fifty practice pages report it, only
+one of them as what caused the experience, and three more report only abuse of another or unstated
+kind. (Until January 1, 2027, this said two and two, from a search for words that missed a page of
+each.)
 
 - **What is recorded:** abuse or assault another person did to the experiencer in life, one entry for
   each event or stretch of abuse: its type (sexual, physical, or unspecified); whether it was
@@ -1202,8 +1204,9 @@ as what caused the experience and on the other in passing, and two more report a
 - **An independent check.** No questionnaire box covers this, so a fixed list of words is searched for in
   every coded page's own text, and a page that has one where the coder recorded nothing is read
   (`npm run check:omissions`; the list is `ABUSE_WORDS` in `pipeline/omissions.ts`). Before the freeze
-  the search runs only on practice pages. There it finds the four pages above and no others. It can't
-  find a case told in other words or another language.
+  the search runs only on practice pages. There it finds four of the six pages above and no others. It can't
+  find a case told in other words or another language, which is why it misses the other two; comparing
+  the two coders' records can catch what only one of them left out.
 - **Details drafted by Claude, for the author's review:** one event of two types gets two entries, which share
   one timing, since the attack as a whole is what the experience followed (Sol had split a rape from the
   strangling in the same attack);
@@ -1972,7 +1975,7 @@ Decided November 22, 2026, before the hypotheses.
     differ by gender.
   - A being counts only as part of the experience. People physically present, an attacker among them,
     don't count.
-  - Every figure is given with its count and its 95% Wilson interval. Two in fifty practice pages would
+  - Every figure is given with its count and its 95% Wilson interval. Two of the fifty practice pages fall in the group, which would
     mean about 170 people, but anything from about 50 to 570 fits, and even at 170 only gaps of about
     eleven points or more could be seen reliably.
   - The rules for the group and the comparisons are written as code before the freeze.
