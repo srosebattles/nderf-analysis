@@ -37,6 +37,9 @@ export interface Coder {
   id: 'claude-code' | 'codex';
   /** The tool's version, naming the tool: "2.1.330 (Claude Code)", "codex-cli 0.180.0". */
   version: (executable?: string) => string;
+  /** Throws unless the tool is signed in with a subscription. Runs are meant to use the author's plans, so
+   *  none starts on an API key, or on a login the tool can't name. */
+  requireSubscription: (executable?: string) => void;
   run: (call: CoderCall) => Promise<CoderResult>;
 }
 

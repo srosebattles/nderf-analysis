@@ -1,6 +1,6 @@
 // Checks a joined first run for anything the coder may have left out (pipeline/omissions.ts):
 //
-//   npm run check:omissions -- <path to nderf-raw-data> --records <name> [--against <name>] [--derived practice]
+//   npm run check:omissions -- <path to nderf-raw-data> --records <name> [--against <name>] [--derived accounts]
 //
 // Reads <data>/first-run/<name>.jsonl and <name>.reruns.json (npm run join) and
 // <data>/derived/<practice or accounts>.jsonl, and searches the coded pages' own text for words for abuse
@@ -11,6 +11,9 @@
 // With --against, the other coder's joined run, it also lists the pages where only one of the two recorded
 // something sensitive. It prints account IDs and counts, never account text, and changes nothing.
 //
+// --derived names the derived file: practice (the default) for a practice run, accounts for a run of the
+// whole archive. Every page the run covered must be in it, or the check stops before counting anything.
+//
 // It searches only pages a run has coded, and until the codebook is frozen only practice pages, so it
 // can't show anything about accounts that are meant to stay unread.
 
@@ -18,7 +21,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readAccounts } from '../derive/load.ts';
 import type { Rerun, WithheldPage } from '../pipeline/join.ts';
-import { abuseWordPages, sensitiveDifferences, tickedBoxes } from '../pipeline/omissions.ts';
+import { abuseWordPages, sensitiveDifferences, tickedBoxes, withoutDerived } from '../pipeline/omissions.ts';
 import { type DerivedRecord, SCHEMA_VERSION } from '../schema/codebook-schema.ts';
 import type { FirstRunRecord } from '../schema/first-run.ts';
 
@@ -45,6 +48,13 @@ if (SCHEMA_VERSION.endsWith('-draft')) {
     console.error(`${others} of these pages aren't practice pages, and the codebook isn't frozen (${SCHEMA_VERSION}): not searched.`);
     process.exit(1);
   }
+}
+
+const missing = withoutDerived(covered, derived);
+if (missing.length > 0) {
+  console.error(`${missing.length} of the ${covered.length} pages this run covered aren't in derived/${value('derived') ?? 'practice'}.jsonl, so their questionnaire boxes can't be read. For a run of the whole archive, use --derived accounts.`);
+  for (const id of missing.slice(0, 10)) console.error(`  ${id}`);
+  process.exit(1);
 }
 
 const list = (title: string, items: string[]) => {

@@ -4,14 +4,13 @@
 // of its identity claims, so the coder can link a title such as "the Lord" to the right being and
 // knows which encounters carry a Jesus claim, each of which needs a linked mention.
 
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import type { ScrapedAccount } from '../derive/input.ts';
 import { PassC, wireJsonSchema } from '../schema/first-run.ts';
 import { locateQuotes } from './locate.ts';
 import { episodesFrom, renderEpisodes } from './pass-b.ts';
 import { NoInput, type PassDefinition } from './run-pass.ts';
-import { codedFrom, runIdsOf } from './runs.ts';
+import { answeringRun, codedFrom, manifestOf, staleInput } from './runs.ts';
 
 const prompt = (name: string) => readFileSync(new URL(`../prompts/${name}`, import.meta.url), 'utf8');
 
@@ -77,27 +76,21 @@ export function preparePassC(
   return { value: located.value, problems: [...problems, ...located.problems] };
 }
 
-/** Every pass B run must have coded its encounters in the same pass A run's (or list's) episodes. */
-function checkInputs(dataDir: string, episodesRunId: string, encountersRunId: string): void {
-  for (const runId of runIdsOf(encountersRunId)) {
-    const manifest = join(dataDir, 'llm-raw', runId, 'run.json');
-    if (!existsSync(manifest)) throw new Error(`no run ${runId} in ${dataDir}`);
-    const held = JSON.parse(readFileSync(manifest, 'utf8')) as { pass: string; inputs?: Record<string, string> };
-    if (held.pass !== 'pass-b') throw new Error(`${runId} is a ${held.pass} run, not pass B`);
-    if (held.inputs?.episodesFrom !== episodesRunId) {
-      throw new Error(`pass B run ${runId} took its episodes from ${held.inputs?.episodesFrom ?? 'nowhere'}, not ${episodesRunId}`);
-    }
-  }
+/** The encounters a page's pass B record found, if it found them in the episodes now given for that page.
+ *  A rerun of some pages leaves the others usable (runs.ts, staleInput). */
+function checkInputs(dataDir: string, episodesRunId: string, encountersRunId: string, accountId: string): void {
+  const runId = answeringRun(dataDir, encountersRunId, accountId);
+  if (runId === null) throw new NoInput(`no pass B run in ${encountersRunId} attempted it`);
+  const held = manifestOf(dataDir, runId);
+  if (held.pass !== 'pass-b') throw new Error(`${runId} is a ${held.pass} run, not pass B`);
+  const stale = staleInput(dataDir, held.inputs?.episodesFrom, episodesRunId, accountId, 'episodes');
+  if (stale) throw new NoInput(`its pass B record in ${runId} is out of date: ${stale}`);
 }
 
 /** Pass C, given the pass A run whose episodes, and the pass B run whose encounters, it links to. */
 export function passC(dataDir: string, episodesRunId: string, encountersRunId: string): PassDefinition<PassC> {
-  let checked = false;
   const lists = (account: ScrapedAccount) => {
-    if (!checked) {
-      checkInputs(dataDir, episodesRunId, encountersRunId);
-      checked = true;
-    }
+    checkInputs(dataDir, episodesRunId, encountersRunId, account.id);
     const episodes = episodesFrom(dataDir, episodesRunId, account.id);
     if (!episodes) throw new NoInput(`pass A run ${episodesRunId} has no coded record for ${account.id}`);
     const encounters = encountersFrom(dataDir, encountersRunId, account.id);

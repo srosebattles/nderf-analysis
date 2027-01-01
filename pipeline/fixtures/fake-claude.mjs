@@ -6,6 +6,10 @@ if (process.argv[2] === '--version') {
   process.stdout.write(`${process.env.FAKE_CLAUDE_VERSION ?? '9.9.9'} (Claude Code)\n`);
   process.exit(0);
 }
+if (process.argv[2] === 'auth') {
+  process.stdout.write(process.env.FAKE_CLAUDE_LOGIN ?? '{"loggedIn":true,"authMethod":"claude.ai","apiProvider":"firstParty"}');
+  process.exit(0);
+}
 const script = JSON.parse(process.env.FAKE_CLAUDE_SCRIPT ?? '[]');
 const counter = process.env.FAKE_CLAUDE_COUNTER;
 const n = counter && existsSync(counter) ? Number(readFileSync(counter, 'utf8')) : 0;

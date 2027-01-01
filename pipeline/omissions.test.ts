@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { EpisodeRuleInput } from '../resolve/area1.ts';
 import type { ScrapedAccount } from '../derive/input.ts';
-import { abuseWordPages, abuseWords, sensitiveDifferences, tickedBoxes } from './omissions.ts';
+import { abuseWordPages, abuseWords, sensitiveDifferences, tickedBoxes, withoutDerived } from './omissions.ts';
 
 // Invented records, with only the fields the check reads.
 const ID = '1example_x_nde';
@@ -53,4 +53,9 @@ test('two coders: what only one of them recorded is listed, on accounts both cod
   const found = sensitiveDifferences([coded('a', { suicideAttempt: true }), coded('b', { suicideAttempt: true }), coded('c', { suicideAttempt: true })], [coded('a', { suicideAttempt: true }), coded('b', { overdose: 'unclear' })]);
   assert.deepEqual(found.find((f) => f.kind === 'suicide attempt'), { kind: 'suicide attempt', both: 1, onlyFirst: ['b'], onlySecond: [] });
   assert.deepEqual(found.find((f) => f.kind === 'overdose')?.onlySecond, ['b']);
+});
+
+test('a covered page with no derived record is reported, not skipped', () => {
+  assert.deepEqual(withoutDerived(['a', 'b'], [{ accountId: 'a' }]), ['b']);
+  assert.deepEqual(withoutDerived(['a'], [{ accountId: 'a' }, { accountId: 'c' }]), []);
 });

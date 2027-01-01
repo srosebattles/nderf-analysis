@@ -1452,8 +1452,9 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   controlled (decided November 20, 2026): a cloud session gets whatever version its image has,
   so a run of several weeks can't hold one. What decides the coding (prompt, schema, model,
   effort) is fixed for a run, and the write-up says which versions coded what, as it does for
-  models. The API would be added only if the run's length, a usage cap, or a change in one of the
-  tools forced it.
+  models. A usage limit pauses a run, to be resumed when the plan resets; it never moves it to the paid
+  API (January 1, 2027). Each tool's login is checked before a run starts, and nothing is sent unless
+  it is a subscription. Using the API would take a decision by the author, recorded as an amendment.
 - **The first run is three passes, A to C, and area 4's pass D follows later** (area 4,
   above), each one fresh call per account, in this order:
 
@@ -1517,8 +1518,11 @@ Decided in November 2026, after a prototype and a probe on the practice pages
   - A page that lacks a pass, or fails the checks, isn't joined and goes on a rerun list. A page
     where a later pass found something an earlier pass left out (an experience, a being, or a
     being called Jesus with no Jesus claim from pass B) is joined, flagged, and listed for a rerun
-    of the earlier pass, and every pass after it reruns too. A run whose episodes or encounters
-    came from other runs than the ones joined is refused outright.
+    of the earlier pass, and every pass after it reruns too. Whether a later pass's record fits the
+    earlier one's is judged page by page (January 1, 2027): a page whose earlier pass was rerun is
+    listed until its later passes are rerun too, and the pages the rerun didn't touch stay joined. Runs
+    by two different coders are refused, even when their run IDs agree, before any page is sent and again
+    at the join.
 - **A rerun can cover only some pages** (November 22, 2026, after a pass A prompt change in the
   final practice runs touched four pages). It is a run of its own; a later pass and the join take
   it and the run it patches as a list, each page from the newest run that attempted it, and each
@@ -1562,7 +1566,10 @@ Decided in November 2026, after a prototype and a probe on the practice pages
 - **Pages that never get coded** (December 31, 2026; drafted by Claude, for the author's review). A page
   with no record from some pass is rerun once. If it still has none, it can't count in any rate, so
   the write-up reports how many such pages there are, by reason, and how many of them have the
-  questionnaire's suicide or overdose box ticked. No page is dropped without being counted there.
+  questionnaire's suicide or overdose box ticked. No page is dropped without being counted there. Beside
+  each coder's own results, the tests are repeated on the pages both coders coded, each still applying
+  its own eligibility codes, so that a difference in which pages were coded can be told from a difference
+  in how they were read (suggested in review, January 1, 2027).
 - **The OpenAI coder gets what Claude gets, and nothing else** (December 31, 2026). Codex adds a good deal
   to a prompt by default: its own instructions, skills, permission rules, the machine's folder and time
   zone, and tools. `pipeline/codex.ts` takes all of it out. This was checked by pointing Codex 0.180.0
@@ -1635,7 +1642,10 @@ Decided November 22, 2026, before the hypotheses.
   the runs start.
 - **The order of coding** (December 31, 2026; drafted by Claude, for the author's review). After the
   holdout, each coder takes the accounts in the order of `samples/ranking.json`, which is random. If a
-  plan's limits or a retired model ever ends a run early, what it finished is a random sample.
+  plan's limits or a retired model ever ends a run early, the pages it reached are a random sample. The
+  pages it coded may not be: whether a page gets coded could depend on its length, its content, or a
+  refusal. So the write-up reports both, the pages reached and the pages coded, and why the rest have no
+  record (suggested in review, January 1, 2027).
 - **If a model changes.** If a newer model is released before the holdout check, the author may
   switch to it, recorded as a dated amendment before the check, and the check then runs on the
   new model; any prompt change that the switch needs goes through a practice round first. After
@@ -1877,8 +1887,12 @@ Decided November 22, 2026, before the hypotheses.
   - Attempted and completed assaults are counted together, and the result is also given without the
     attempts. Assault that caused the experience is also reported apart from earlier abuse, and abuse by
     family apart from the rest.
-  - The comparisons are with people who report other abuse or assault, and with people who mention none.
-    The second group includes people who had such a history and didn't say so.
+  - The comparisons are with people who report other abuse or assault and no sexual violence, and with
+    people who mention neither. So nobody is on both sides, even when one attack was coded under two
+    types. The second group includes people who had such a history and didn't say so.
+  - For someone in the group, only beings met in qualifying experiences during or after the violence
+    count. Someone may also describe an earlier experience, and who they met then can't be an effect
+    of what came later. (This and the rule before it were corrected in review, January 1, 2027.)
   - Women are compared with women and men with men, since both the violence and the relatives met may
     differ by gender.
   - A being counts only as part of the experience. People physically present, an attacker among them,

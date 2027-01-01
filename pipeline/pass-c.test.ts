@@ -143,6 +143,7 @@ test('the pass B run must have used the same pass A run, and every page needs bo
     const run = (id: string, manifest: object, coded?: object) => {
       mkdirSync(join(dir, 'llm-raw', id), { recursive: true });
       writeFileSync(join(dir, 'llm-raw', id, 'run.json'), JSON.stringify(manifest));
+      writeFileSync(join(dir, 'llm-raw', id, 'log.jsonl'), JSON.stringify({ accountId: ACCOUNT.id }) + '\n');
       if (coded) writeFileSync(join(dir, 'llm-raw', id, `${ACCOUNT.id}.coded.json`), JSON.stringify(coded));
     };
     run('a1', { pass: 'pass-a' }, { episodes: EPISODES });
@@ -156,7 +157,7 @@ test('the pass B run must have used the same pass A run, and every page needs bo
     assert.match(context, /A0001#1\/e1: the robed man at the bridge \[jesus, god\]/);
     assert.throws(() => passC(dir, 'a1', 'b2').context!(ACCOUNT, 'A0001'), /took its episodes from a0/);
     assert.throws(() => passC(dir, 'a1', 'a1').context!(ACCOUNT, 'A0001'), /not pass B/);
-    assert.throws(() => passC(dir, 'a1', 'b1').context!({ ...ACCOUNT, id: '2example_x_nde' }, 'A0001'), /no coded record/);
+    assert.throws(() => passC(dir, 'a1', 'b1').context!({ ...ACCOUNT, id: '2example_x_nde' }, 'A0001'), /no pass B run in b1 attempted it/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

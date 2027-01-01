@@ -17,7 +17,7 @@
 //
 // The account text goes in on stdin, never on the command line.
 
-import { execFile, execFileSync } from 'node:child_process';
+import { execFile, execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -135,6 +135,12 @@ export function readEvents(stdout: string, model: string, durationMs: number): C
   return { ok: problem === null, problem, declined: declined !== null, structuredOutput, models: [rerouted ? rerouted[2] : model], usage, listCostUsd: null, durationMs, raw: { events } };
 }
 
+/** The environment without API keys. A key saved by `codex login` is caught by requireSubscription. */
+const withoutKeys = (): NodeJS.ProcessEnv => {
+  const { OPENAI_API_KEY: _openai, CODEX_API_KEY: _codex, ...env } = process.env;
+  return env;
+};
+
 const catalogs = new Map<string, string>();
 /** Codex's catalog, read once for each run of the program. */
 function catalogOf(executable: string): string {
@@ -152,7 +158,7 @@ export function runCodex(call: CoderCall): Promise<CoderResult> {
   writeFileSync(files.instructions, call.systemPrompt);
   writeFileSync(files.schema, JSON.stringify(forCodex(call.jsonSchema)));
   writeFileSync(files.catalog, JSON.stringify(catalog));
-  const { OPENAI_API_KEY: _openai, CODEX_API_KEY: _codex, ...env } = process.env;
+  const env = withoutKeys();
   const started = Date.now();
   return new Promise((resolve) => {
     const child = execFile(executable, codexArgs(call, files), { cwd: files.workDir, env, timeout: call.timeoutMs ?? 15 * 60_000, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
@@ -171,8 +177,18 @@ export function runCodex(call: CoderCall): Promise<CoderResult> {
   });
 }
 
+/** `codex login status` exits the same way for a key and for a ChatGPT sign-in, so its words are read. */
+export function requireChatGptPlan(status: string): void {
+  if (!/^Logged in using ChatGPT\b/m.test(status)) throw new Error(`Codex isn't signed in with a ChatGPT plan (it says: ${status.trim().split('\n').at(-1)?.slice(0, 60) || 'nothing'}); nothing was sent`);
+}
+
 export const CODEX: Coder = {
   id: 'codex',
   version: (executable = 'codex') => execFileSync(executable, ['--version'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(),
+  requireSubscription: (executable = 'codex') => {
+    // It answers on stderr, and fails when nobody is signed in.
+    const { stdout, stderr } = spawnSync(executable, ['login', 'status'], { encoding: 'utf8', env: withoutKeys() });
+    requireChatGptPlan(`${stdout ?? ''}${stderr ?? ''}`);
+  },
   run: runCodex,
 };

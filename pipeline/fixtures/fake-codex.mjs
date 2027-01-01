@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 const args = process.argv.slice(2);
 const say = (o) => process.stdout.write(`${JSON.stringify(o)}\n`);
 if (args[0] === '--version') process.stdout.write('codex-cli 9.9.9\n');
+else if (args[0] === 'login') process.stderr.write(`${process.env.FAKE_CODEX_LOGIN ?? 'Logged in using ChatGPT'}\n`);
 else if (args[0] === 'debug') say({ models: [{ slug: 'gpt-main', tool_mode: 'code_mode_only', experimental_supported_tools: ['clock'], use_responses_lite: true }] });
 else {
   const counter = process.env.FAKE_CODEX_COUNTER;

@@ -72,7 +72,7 @@ test('passes A to C join into one record, with what coded each', () => {
 
 test('a later pass run on another run\'s episodes or encounters is refused', () => {
   assert.throws(() => joined(setUp({ encounters: [], missingEpisodes: [], withheld: [] }, 'a0')), /took its episodes from a0/);
-  assert.throws(() => joined(setUp({ encounters: [], missingEpisodes: [], withheld: [] }, 'a1', PASS_C, { episodesFrom: 'a1', encountersFrom: 'b0' })), /pass C run c1/);
+  assert.throws(() => joined(setUp({ encounters: [], missingEpisodes: [], withheld: [] }, 'a1', PASS_C, { episodesFrom: 'a1', encountersFrom: 'b0' })), /pass C record in c1 is out of date: it took its encounters from b0/);
 });
 
 test('a page missing a pass, or failing the links, is listed for a rerun, not joined', () => {
@@ -149,5 +149,47 @@ test('a pass can be a rerun of some pages plus the run it patches; each page nam
   assert.deepEqual(reruns, []);
   assert.deepEqual([records[0].coding.passA.runId, records[0].coding.passA.passVersion], ['a2', '0.2']);
   // The pass B run must have taken its episodes from the same list.
-  assert.throws(() => joinFirstRun(data, 'a1', 'b1', 'c1'), /took its episodes from a2,a1/);
+  assert.throws(() => joinFirstRun(data, 'a1', 'b1', 'c1'), /took its episodes from a2, and this page's now come from a1/);
+});
+
+// Two pages, for reruns that cover only one. Each run: its ID, pass, the pages it coded, inputs, tool.
+const OTHER = '1example_y_nde';
+const forPage = (id: string, coded: object) => JSON.parse(JSON.stringify(coded).replaceAll(ID, id));
+function runsOf(...runs: [string, string, string[], object, string?][]) {
+  const data = mkdtempSync(join(tmpdir(), 'join-test-'));
+  const CODED: Record<string, object> = { 'pass-a': PASS_A, 'pass-b': { encounters: [encounter()], missingEpisodes: [], withheld: [] }, 'pass-c': PASS_C };
+  for (const [id, pass, pages, inputs, tool] of runs) {
+    const dir = join(data, 'llm-raw', id);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'run.json'), JSON.stringify({ pass, passVersion: '0.1', tool, model: 'model-x', effort: 'high', inputs, accounts: pages }));
+    writeFileSync(join(dir, 'log.jsonl'), pages.map((accountId) => JSON.stringify({ accountId, ok: true, toolVersion: '9.9.9', truncated: [], attempts: 1, declined: 0 }) + '\n').join(''));
+    for (const page of pages) writeFileSync(join(dir, `${page}.coded.json`), JSON.stringify(forPage(page, CODED[pass])));
+  }
+  return data;
+}
+
+test("one coder's work is never joined with the other's, even when every run ID agrees", () => {
+  // A Claude pass A with Codex passes B and C that both point to it.
+  const mixed = runsOf(['a1', 'pass-a', [ID], {}], ['b1', 'pass-b', [ID], { episodesFrom: 'a1' }, 'codex'], ['c1', 'pass-c', [ID], { episodesFrom: 'a1', encountersFrom: 'b1' }, 'codex']);
+  assert.throws(() => joined(mixed), /b1 is codex's work, and claude-code must not see or be joined with it/);
+  // A partial rerun by the other coder is caught too.
+  const patched = runsOf(['a1', 'pass-a', [ID, OTHER], {}], ['a2', 'pass-a', [OTHER], {}, 'codex'], ['b1', 'pass-b', [ID, OTHER], { episodesFrom: 'a2,a1' }], ['c1', 'pass-c', [ID, OTHER], { episodesFrom: 'a2,a1', encountersFrom: 'b1' }]);
+  assert.throws(() => joinFirstRun(patched, 'a2,a1', 'b1', 'c1'), /must not see or be joined/);
+  const codex = runsOf(['a1', 'pass-a', [ID], {}, 'codex'], ['b1', 'pass-b', [ID], { episodesFrom: 'a1' }, 'codex'], ['c1', 'pass-c', [ID], { episodesFrom: 'a1', encountersFrom: 'b1' }, 'codex']);
+  assert.equal(joined(codex).records.length, 1);
+});
+
+test('a rerun of one page leaves the others usable, and makes that page\'s later records stale until they are rerun', () => {
+  const first: [string, string, string[], object][] = [
+    ['a1', 'pass-a', [ID, OTHER], {}], ['b1', 'pass-b', [ID, OTHER], { episodesFrom: 'a1' }], ['c1', 'pass-c', [ID, OTHER], { episodesFrom: 'a1', encountersFrom: 'b1' }],
+    ['a2', 'pass-a', [OTHER], {}],
+  ];
+  const half = joinFirstRun(runsOf(...first), 'a2,a1', 'b1', 'c1');
+  assert.deepEqual(half.records.map((r) => [r.accountId, r.coding.passA.runId]), [[ID, 'a1']]);
+  assert.deepEqual(half.reruns.map((r) => [r.accountId, r.pass, r.kind]), [[OTHER, 'pass-b', 'stale']]);
+  const patchB: [string, string, string[], object] = ['b2', 'pass-b', [OTHER], { episodesFrom: 'a2,a1' }];
+  assert.deepEqual(joinFirstRun(runsOf(...first, patchB), 'a2,a1', 'b2,b1', 'c1').reruns.map((r) => [r.accountId, r.pass, r.kind]), [[OTHER, 'pass-c', 'stale']]);
+  const whole = joinFirstRun(runsOf(...first, patchB, ['c2', 'pass-c', [OTHER], { episodesFrom: 'a2,a1', encountersFrom: 'b2,b1' }]), 'a2,a1', 'b2,b1', 'c2,c1');
+  assert.deepEqual(whole.reruns, []);
+  assert.deepEqual(whole.records.map((r) => [r.accountId, r.coding.passA.runId, r.coding.passB.runId, r.coding.passC.runId]), [[ID, 'a1', 'b1', 'c1'], [OTHER, 'a2', 'b2', 'c2']]);
 });

@@ -98,6 +98,8 @@ npm run pass -- <path to nderf-raw-data> --pass pass-a --model <model ID> --effo
   newest first: `--episodes-from pass-a-main-2,pass-a-main-1`. Each page comes from the first
   run in the list that attempted it, never from an older run when the rerun failed
   ([`runs.ts`](runs.ts)).
+- Before anything is sent, the tool has to be signed in with a subscription (an API key stops the run),
+  and every earlier run the pass takes input from has to be the same coder's.
 - A page an earlier pass has no record for is logged as not attempted, with the reason, and the run
   goes on.
 - `--run-id` is required (except with `--dry-run`). **Name runs by coder**, not by exact model:
@@ -134,6 +136,7 @@ Everything stays in the private data repository, under `llm-raw/<run ID>/`:
 |---|---|
 | `run.json` | The run's manifest: pass, prompt version, model, effort, SHA-256 fingerprints of the exact prompt and JSON Schema sent, the earlier runs it took input from, its accounts, the tool that ran it, and every version of that tool it has seen. |
 | `<account ID>.<n>.json` | Each attempt's full result from the tool. Holds quotes, so it is never published. |
+| `attempts.jsonl` | One line per call, written as it ends: whether it was declined or failed, and what the next try is sent. An account interrupted between its two tries picks up at the second. Holds quotes. |
 | `<account ID>.coded.json` | The validated answer, with quotes turned into offsets. |
 | `log.jsonl` | One line per account: whether it was coded, attempts, how many the model declined, any problem, fields cut to the cap, tokens, time, and the tool's version. |
 
@@ -150,15 +153,18 @@ checks between passes, is left out and listed with the run's own reason: `declin
 wouldn't code it, `uncoded` for anything else. Pages where a pass withheld something are listed
 too. A page where a later pass found something an
 earlier one missed is joined, flagged, and listed for a rerun of that earlier pass and every
-pass after it. A run that took its episodes or encounters from runs other than the ones being
-joined is refused, so one coder's passes can't be mixed with the other's. Each coder gets a file of its
-own.
+pass after it. After a rerun of some pages, the rest stay usable: a page is listed as `stale` only if
+the earlier record its later passes used has been replaced. Runs by two different coders are refused, and
+each coder gets a file of its own.
 
 ## Looking for omissions
 
 ```bash
-npm run check:omissions -- <path to nderf-raw-data> --records <name>
+npm run check:omissions -- <path to nderf-raw-data> --records <name> --derived accounts
 ```
+
+`--derived accounts` is for a run of the whole archive; leave it out for a practice run. Every page the run
+covered has to be in the derived file, or the check stops.
 
 [`omissions.ts`](omissions.ts) doesn't rely on the coder's word. NDERF's life-threat question has
 boxes for a suicide attempt and for an overdose, which rules read and the model never decides. The check

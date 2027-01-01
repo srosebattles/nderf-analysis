@@ -4,6 +4,7 @@
 //   <data>/llm-raw/<runId>/run.json                   what was run: pass, model, effort, hashes
 //   <data>/llm-raw/<runId>/<accountId>.<n>.json       each attempt's full result (contains quotes)
 //   <data>/llm-raw/<runId>/<accountId>.coded.json     the validated answer, quotes turned into offsets
+//   <data>/llm-raw/<runId>/attempts.jsonl             one line per call, written as it ends
 //   <data>/llm-raw/<runId>/log.jsonl                  one line per account: outcome, tokens, time,
 //                                                     and the version of the tool that coded it
 //
@@ -16,8 +17,14 @@
 // without logging the account, so resuming codes it again.
 //
 // A call the model declines is retried like any other, but it is never quiet: the log line counts
-// every declined call, even when the retry was accepted, and the join carries the reason. An account
-// an earlier pass has no record for is logged with that reason, not skipped.
+// every declined call, even when the retry was accepted, and the join carries the reason. Each call's
+// outcome is written down as it ends, so an account interrupted between its two tries picks up at the
+// second, with the first still counted and its output kept. An account an earlier pass has no record for
+// is logged with that reason, not skipped.
+//
+// Before anything is sent, the tool must be signed in with a subscription, and every earlier run a pass
+// takes input from must be the same coder's. Everything the coder is shown, a retry's list of problems
+// included, uses the neutral key, never the account's ID.
 
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -28,6 +35,7 @@ import { MAX_COPIED_WORDS } from '../schema/codebook-schema.ts';
 import { CLAUDE_CODE } from './claude-code.ts';
 import type { Coder, CoderCall, CoderResult } from './coder.ts';
 import { neutralKey, renderForCoder, restoreAccountId } from './coder-input.ts';
+import { requireSameCoder } from './runs.ts';
 
 export interface PassDefinition<T = unknown> {
   id: string;
@@ -91,6 +99,25 @@ export interface LogLine {
   durationMs: number;
 }
 
+/** One call, written to attempts.jsonl as it ends. */
+interface AttemptLine {
+  accountId: string;
+  /** Its number, and its raw file's. Calls that failed outright are numbered too. */
+  n: number;
+  /** Whether it used one of the account's two tries; a call that failed outright doesn't. */
+  counted: boolean;
+  declined: boolean;
+  /** Null when the answer was accepted. */
+  problem: string | null;
+  truncated: string[];
+  /** What the next try is sent instead of the plain account, under the neutral key. */
+  retryText: string | null;
+  spent: Spent;
+}
+type Spent = Pick<LogLine, 'inputTokens' | 'outputTokens' | 'cacheReadTokens' | 'cacheWriteTokens' | 'thinkingTokens' | 'listCostUsd' | 'durationMs'>;
+const NOTHING_SPENT: Spent = { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, thinkingTokens: 0, listCostUsd: 0, durationMs: 0 };
+const MAX_TRIES = 2;
+
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 /** The run stopped because a call failed outright; resuming picks up where it stopped. */
@@ -118,9 +145,11 @@ export function cutCopies(value: unknown, paths: (string | number)[][]): unknown
 const listIssues = (error: z.ZodError) => error.issues.slice(0, 40).map((i) => `- ${i.path.join('.') || '(top level)'}: ${i.message}`).join('\n');
 
 export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAccount[], opts: RunOptions): Promise<LogLine[]> {
+  const coder = opts.coder ?? CLAUDE_CODE;
+  requireSameCoder(opts.dataDir, Object.values(pass.inputs ?? {}), coder.id);
+  coder.requireSubscription(opts.executable);
   const dir = join(opts.dataDir, 'llm-raw', opts.runId);
   mkdirSync(dir, { recursive: true });
-  const coder = opts.coder ?? CLAUDE_CODE;
   // The tool's version isn't controlled (a cloud session gets whatever its image has), so it is
   // recorded instead: on every log line, and in the manifest as each version a run has seen.
   // What decides the coding (tool, prompt, schema, model, effort) can't change partway.
@@ -152,6 +181,13 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
   const logFile = join(dir, 'log.jsonl');
   const done = new Set(existsSync(logFile) ? readFileSync(logFile, 'utf8').split('\n').filter(Boolean).map((l) => (JSON.parse(l) as LogLine).accountId) : []);
 
+  const attemptsFile = join(dir, 'attempts.jsonl');
+  const earlier = new Map<string, AttemptLine[]>();
+  for (const l of existsSync(attemptsFile) ? readFileSync(attemptsFile, 'utf8').split('\n').filter(Boolean) : []) {
+    const a = JSON.parse(l) as AttemptLine;
+    earlier.set(a.accountId, [...(earlier.get(a.accountId) ?? []), a]);
+  }
+
   const codeOne = async (account: ScrapedAccount, position: number): Promise<LogLine> => {
     const { key, text: accountText } = renderForCoder(account, neutralKey(position));
     let text = accountText;
@@ -160,39 +196,53 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
     } catch (e) {
       if (!(e instanceof NoInput)) throw e;
       return {
-        accountId: account.id, key, toolVersion, ok: false, truncated: [], attempts: 0, problem: `not attempted: ${e.message}`, declined: 0,
-        inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, thinkingTokens: 0, listCostUsd: 0, durationMs: 0,
+        accountId: account.id, key, toolVersion, ok: false, truncated: [], attempts: 0, problem: `not attempted: ${e.message}`, declined: 0, ...NOTHING_SPENT,
       };
     }
-    const total = { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, thinkingTokens: 0, listCostUsd: 0, durationMs: 0 };
-    let userText = text;
-    let problem: string | null = null;
-    let attempts = 0;
-    let declined = 0;
-    let ok = false;
-    let truncated: string[] = [];
-    while (attempts < 2 && !ok) {
-      attempts += 1;
+    // What this account's calls came to before an interruption, if there was one.
+    const before = earlier.get(account.id) ?? [];
+    const total = { ...NOTHING_SPENT };
+    const add = (spent: Spent) => { for (const k of Object.keys(total) as (keyof Spent)[]) total[k] += spent[k]; };
+    before.forEach((a) => add(a.spent));
+    const tried = before.filter((a) => a.counted);
+    let attempts = tried.length;
+    let declined = before.filter((a) => a.declined).length;
+    let problem: string | null = tried.at(-1)?.problem ?? null;
+    let userText = tried.at(-1)?.retryText ?? text;
+    // Accepted, but stopped before its log line was written: nothing left to ask.
+    let ok = tried.length > 0 && problem === null;
+    let truncated = tried.at(-1)?.truncated ?? [];
+    // The next unused number, so a resumed account never writes over an earlier answer.
+    let n = Math.max(0, ...before.map((a) => a.n));
+    while (existsSync(join(dir, `${account.id}.${n + 1}.json`))) n += 1;
+
+    while (attempts < MAX_TRIES && !ok) {
+      n += 1;
       const result: CoderResult = await coder.run({ model: opts.model, effort: opts.effort, systemPrompt: pass.systemPrompt, jsonSchema: pass.jsonSchema, userText, executable: opts.executable });
-      writeFileSync(join(dir, `${account.id}.${attempts}.json`), JSON.stringify({ key, result: result.raw }, null, 2) + '\n');
-      for (const k of ['inputTokens', 'outputTokens', 'cacheReadTokens', 'cacheWriteTokens', 'thinkingTokens'] as const) total[k] += result.usage[k];
-      total.listCostUsd += result.listCostUsd ?? 0;
-      total.durationMs += result.durationMs;
+      writeFileSync(join(dir, `${account.id}.${n}.json`), JSON.stringify({ key, result: result.raw }, null, 2) + '\n');
+      const spent: Spent = { ...result.usage, listCostUsd: result.listCostUsd ?? 0, durationMs: result.durationMs };
+      add(spent);
       if (result.declined) declined += 1;
+      const note = (line: Pick<AttemptLine, 'counted' | 'problem' | 'retryText'>) =>
+        appendFileSync(attemptsFile, JSON.stringify({ accountId: account.id, n, declined: result.declined, truncated, spent, ...line } satisfies AttemptLine) + '\n');
       if (!result.ok) {
         problem = result.problem;
         // A call that failed outright (often a usage limit) stops the run, leaving this account
         // unlogged so a resumed run codes it. A call the wrong model served isn't the coder's
         // mistake to fix either; it is logged as a failure.
-        if (CALL_FAILED.test(problem ?? '')) throw new RunStopped(`${account.id}: ${problem}`);
+        const outright = CALL_FAILED.test(problem ?? '');
+        note({ counted: !outright, problem, retryText: userText === text ? null : userText });
+        if (outright) throw new RunStopped(`${account.id}: ${problem}`);
+        attempts += 1;
         continue;
       }
+      attempts += 1;
       const restored = restoreAccountId(result.structuredOutput, key, account.id);
       const prepared = pass.prepare ? pass.prepare(restored, account) : { value: restored, problems: [] };
       let parsed = pass.schema.safeParse(prepared.value);
       const issues = [...prepared.problems.map((p) => `- ${p}`), ...(parsed.success ? [] : [listIssues(parsed.error)])];
       // On the retry, copied text over the cap is the one problem the pipeline fixes itself.
-      if (!parsed.success && attempts === 2 && prepared.problems.length === 0 && parsed.error.issues.every((i) => i.message === OVER_CAP)) {
+      if (!parsed.success && attempts === MAX_TRIES && prepared.problems.length === 0 && parsed.error.issues.every((i) => i.message === OVER_CAP)) {
         const paths = parsed.error.issues.map((i) => i.path as (string | number)[]);
         const cut = pass.schema.safeParse(cutCopies(prepared.value, paths));
         if (cut.success) {
@@ -206,8 +256,12 @@ export async function runPass(pass: PassDefinition, accounts: readonly ScrapedAc
         writeFileSync(join(dir, `${account.id}.coded.json`), JSON.stringify(parsed.data, null, 2) + '\n');
       } else {
         problem = `invalid: ${prepared.problems.length + (parsed.success ? 0 : parsed.error.issues.length)} problem(s)`;
-        userText = `${text}\nYour previous answer for this account broke these rules:\n${issues.join('\n')}\n\nYour previous answer:\n${JSON.stringify(result.structuredOutput)}\n\nCode the account again, following every rule.\n`;
+        // The checks ran on the real ID, which carries NDERF's classification ("…_probable_nde"), so
+        // whatever they quote goes back to the neutral key before the coder sees it.
+        const rules = issues.join('\n').replaceAll(account.id, key);
+        userText = `${text}\nYour previous answer for this account broke these rules:\n${rules}\n\nYour previous answer:\n${JSON.stringify(result.structuredOutput)}\n\nCode the account again, following every rule.\n`;
       }
+      note({ counted: true, problem, retryText: ok ? null : userText });
     }
     return { accountId: account.id, key, toolVersion, ok, truncated, attempts, problem, declined, ...total };
   };

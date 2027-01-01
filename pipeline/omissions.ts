@@ -25,6 +25,13 @@ export interface TickedBox { accountId: string; part: number; cause: SensitiveCa
 
 type Derived = Pick<DerivedRecord, 'accountId'> & { parts: readonly Pick<DerivedRecord['parts'][number], 'index' | 'lifeThreat'>[] };
 
+/** The covered pages with no derived record. Their boxes can't be read, so a check that skipped them would
+ *  report too few. */
+export const withoutDerived = (covered: readonly string[], derived: readonly Pick<Derived, 'accountId'>[]): string[] => {
+  const held = new Set(derived.map((d) => d.accountId));
+  return covered.filter((id) => !held.has(id));
+};
+
 /** Every ticked box on the pages a run covered, joined or not. */
 export function tickedBoxes(records: readonly EpisodeRuleInput[], notJoined: readonly string[], derived: readonly Derived[]): TickedBox[] {
   const byId = new Map(records.map((r) => [r.accountId, r]));

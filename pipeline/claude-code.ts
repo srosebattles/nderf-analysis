@@ -126,7 +126,7 @@ export function runClaudeCode(call: CoderCall): Promise<CoderResult> {
   const cwd = mkdtempSync(join(tmpdir(), 'nderf-coder-'));
   const started = Date.now();
   return new Promise((resolve) => {
-    const child = execFile(call.executable ?? 'claude', args, { cwd, env: { ...process.env, ...CODER_ENV }, timeout: call.timeoutMs ?? 15 * 60_000, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
+    const child = execFile(call.executable ?? 'claude', args, { cwd, env: { ...withoutKeys(), ...CODER_ENV }, timeout: call.timeoutMs ?? 15 * 60_000, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
       rmSync(cwd, { recursive: true, force: true });
       const result = readResult(stdout, call.model, Date.now() - started);
       if (error && result.ok) resolve({ ...result, ok: false, problem: `exited with an error: ${error.message.split('\n')[0]}` });
@@ -141,8 +141,29 @@ export function runClaudeCode(call: CoderCall): Promise<CoderResult> {
   });
 }
 
+/** The logins `claude auth status` reports that draw on a Claude plan: signing in on claude.ai, and the
+ *  token a cloud session is given for the same account. An API key reads "api_key". */
+const PLAN_LOGINS = ['claude.ai', 'oauth_token'];
+
+export function requireClaudePlan(status: string): void {
+  let login: { loggedIn?: boolean; authMethod?: string; apiProvider?: string } = {};
+  try {
+    login = JSON.parse(status);
+  } catch { /* reported below */ }
+  if (login.loggedIn !== true || login.apiProvider !== 'firstParty' || !PLAN_LOGINS.includes(login.authMethod ?? '')) {
+    throw new Error(`Claude Code isn't signed in with a Claude plan (login: ${login.authMethod ?? 'unknown'}, provider: ${login.apiProvider ?? 'unknown'}); nothing was sent`);
+  }
+}
+
+/** The environment without API keys, which Claude Code would otherwise use ahead of the plan. */
+const withoutKeys = (): NodeJS.ProcessEnv => {
+  const { ANTHROPIC_API_KEY: _key, ANTHROPIC_AUTH_TOKEN: _token, ...env } = process.env;
+  return env;
+};
+
 export const CLAUDE_CODE: Coder = {
   id: 'claude-code',
   version: (executable = 'claude') => execFileSync(executable, ['--version'], { encoding: 'utf8' }).trim(),
+  requireSubscription: (executable = 'claude') => requireClaudePlan(execFileSync(executable, ['auth', 'status'], { encoding: 'utf8', env: withoutKeys() })),
   run: runClaudeCode,
 };

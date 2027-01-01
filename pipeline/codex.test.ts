@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { z } from 'zod';
 import type { ScrapedAccount } from '../derive/input.ts';
 import { CLAUDE_CODE } from './claude-code.ts';
-import { CODEX, forCodex, readEvents, withoutTools } from './codex.ts';
+import { CODEX, forCodex, readEvents, requireChatGptPlan, withoutTools } from './codex.ts';
 import { coderFor } from './coders.ts';
 import { PASS_A } from './pass-a.ts';
 import { passB } from './pass-b.ts';
@@ -128,4 +128,13 @@ test('the tool follows the model, and a model Codex lacks is refused by name', (
   assert.equal(coderFor('gpt-x'), CODEX);
   assert.throws(() => coderFor('other-x'), /no tool is set up/);
   assert.throws(() => withoutTools('{"models":[{"slug":"gpt-a"}]}', 'gpt-b'), /doesn't offer gpt-b \(it lists gpt-a\)/);
+});
+
+test('an API-key login is refused, though it exits like a ChatGPT one', async () => {
+  for (const status of ['Logged in using an API key - sk-***', 'Not logged in', '']) assert.throws(() => requireChatGptPlan(status), /isn't signed in with a ChatGPT plan/);
+  requireChatGptPlan('WARNING: something else\nLogged in using ChatGPT\n');
+  const { dataDir, run } = runIn([good]);
+  process.env.FAKE_CODEX_LOGIN = 'Logged in using an API key - sk-***';
+  await assert.rejects(run(), /nothing was sent/).finally(() => delete process.env.FAKE_CODEX_LOGIN);
+  assert.ok(!existsSync(join(dataDir, 'echo.0')));
 });

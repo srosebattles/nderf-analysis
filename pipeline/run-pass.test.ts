@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { z } from 'zod';
 import type { ScrapedAccount } from '../derive/input.ts';
-import { claudeCodeArgs, forClaudeCode, readResult } from './claude-code.ts';
+import { CLAUDE_CODE, claudeCodeArgs, forClaudeCode, readResult, requireClaudePlan } from './claude-code.ts';
 import { neutralKey, renderForCoder, restoreAccountId } from './coder-input.ts';
 import { CopiedText } from '../schema/codebook-schema.ts';
 import { cutCopies, type LogLine, NoInput, type PassDefinition, RunStopped, runPass } from './run-pass.ts';
@@ -201,4 +201,64 @@ test('a rerun of some pages codes only those, each under its own neutral key', a
   const lines = await runPass(pass as PassDefinition, [ACCOUNT, OTHER], { dataDir, runId: 'r2', model: MODEL, effort: 'low', executable: FAKE, only: [OTHER.id] });
   assert.deepEqual(lines.map((l) => [l.accountId, l.key, l.ok]), [[OTHER.id, 'A0002', true]]);
   assert.deepEqual(JSON.parse(readFileSync(join(dataDir, 'llm-raw', 'r2', 'run.json'), 'utf8')).accounts, [OTHER.id]);
+});
+
+test('a refusal, then a usage limit, then success: the refusal stays counted and its output is kept', async () => {
+  const refusal = { stop_reason: 'refusal', is_error: true, result: 'API Error: declined' };
+  const { dataDir, run } = runIn([refusal, { is_error: true, subtype: 'error_during_execution' }]);
+  await assert.rejects(run(), (e: Error) => e instanceof RunStopped);
+  const dir = join(dataDir, 'llm-raw', 'r1');
+  const first = readFileSync(join(dir, `${ACCOUNT.id}.1.json`), 'utf8');
+  process.env.FAKE_CLAUDE_SCRIPT = JSON.stringify([{ output: { episodeId: 'A0001#1', count: 1 } }]);
+  const [line] = await run();
+  // The refusal used one try; the limit used none; the resumed call was the second.
+  assert.deepEqual([line.ok, line.attempts, line.declined, line.outputTokens], [true, 2, 1, 60]);
+  assert.equal(readFileSync(join(dir, `${ACCOUNT.id}.1.json`), 'utf8'), first);
+  assert.match(first, /refusal/);
+  assert.ok(existsSync(join(dir, `${ACCOUNT.id}.3.json`)));
+  const attempts = readFileSync(join(dir, 'attempts.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.deepEqual(attempts.map((a) => [a.n, a.counted, a.declined]), [[1, true, true], [2, false, false], [3, true, false]]);
+});
+
+test('an account interrupted after an invalid answer resumes with the same feedback, and gets no third try', async () => {
+  const { dataDir, run } = runIn([{ output: { episodeId: 'A0001#1', count: 0 } }, { is_error: true, subtype: 'error_during_execution' }, { output: { episodeId: 'A0001#1', count: 0 } }]);
+  await assert.rejects(run(), (e: Error) => e instanceof RunStopped);
+  const [line] = await run();
+  assert.deepEqual([line.ok, line.attempts], [false, 2]);
+  const sent = (n: number) => JSON.parse(readFileSync(join(dataDir, `echo.${n}`), 'utf8')).stdin;
+  assert.equal(sent(2), sent(1));
+  assert.match(sent(2), /broke these rules:\n- count:/);
+  assert.ok(!existsSync(join(dataDir, 'echo.3')));
+});
+
+test("a retry never shows the account's real ID, which carries NDERF's classification", async () => {
+  const pass = {
+    ...PASS, prepare: (value: unknown, account: ScrapedAccount) => ({ value, problems: [`encounter ${account.id}#1/e1 is listed as jesus, so it needs a mention linked to it`] }),
+  };
+  const { dataDir } = runIn([{ output: { episodeId: 'A0001#1', count: 1 } }]);
+  await runPass(pass as PassDefinition, [ACCOUNT], { dataDir, runId: 'r1', model: MODEL, effort: 'low', executable: FAKE });
+  const { stdin, args } = JSON.parse(readFileSync(join(dataDir, 'echo.1'), 'utf8'));
+  assert.match(stdin, /encounter A0001#1\/e1 is listed as jesus/);
+  for (const hidden of [ACCOUNT.id, 'probable', '1example']) assert.ok(!stdin.includes(hidden) && !args.join(' ').includes(hidden), hidden);
+});
+
+test('nothing is sent unless the tool is signed in with a subscription', async () => {
+  const good = { output: { episodeId: 'A0001#1', count: 1 } };
+  for (const login of ['{"loggedIn":true,"authMethod":"api_key","apiProvider":"firstParty"}', '{"loggedIn":true,"authMethod":"claude.ai","apiProvider":"bedrock"}', '{"loggedIn":false}', 'huh']) {
+    const { dataDir, run } = runIn([good]);
+    process.env.FAKE_CLAUDE_LOGIN = login;
+    await assert.rejects(run(), /isn't signed in with a Claude plan/).finally(() => delete process.env.FAKE_CLAUDE_LOGIN);
+    assert.ok(!existsSync(join(dataDir, 'echo.0')) && !existsSync(join(dataDir, 'llm-raw')), login);
+  }
+  requireClaudePlan('{"loggedIn":true,"authMethod":"oauth_token","apiProvider":"firstParty"}'); // a cloud session's login
+});
+
+test("a pass isn't started on another coder's earlier pass", async () => {
+  const { dataDir, run } = runIn([{ output: { episodeId: 'A0001#1', count: 1 } }]);
+  await run();
+  const next = { ...PASS, inputs: { episodesFrom: 'r1' } };
+  const as = (id: 'claude-code' | 'codex') => runPass(next as PassDefinition, [ACCOUNT], { dataDir, runId: `next-${id}`, model: MODEL, effort: 'low', executable: FAKE, coder: { ...CLAUDE_CODE, id } });
+  await assert.rejects(as('codex'), /r1 is claude-code's work, and codex must not see/);
+  assert.ok(!existsSync(join(dataDir, 'echo.1')));
+  assert.equal((await as('claude-code'))[0].ok, true);
 });
