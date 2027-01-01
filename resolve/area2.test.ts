@@ -123,3 +123,15 @@ test('prior religion is read from the part holding the first qualifying episode,
   // No qualifying episode: the first comparison episode anchors it, an adult's, so childhood is the fallback.
   assert.equal(r.prior.basis, 'upbringing');
 });
+
+test('religious schooling is noted but sets no affiliation by itself, except in the check that counts it', () => {
+  const school = said([catholic], 'schooling', 'childhood');
+  const raisedHindu = said([hindu], 'upbringing', 'childhood');
+  assert.deepEqual(resolve([school, raisedHindu], orientation).prior.traditions, [hindu]);
+  assert.equal(resolve([school], orientation).prior.status, 'unknown');
+  assert.deepEqual(resolve([said([catholic], 'schooling', 'before_experience')], menu('unaffiliated_agnostic', none('agnostic'))).prior, resolve([], menu('unaffiliated_agnostic', none('agnostic'))).prior);
+  // Another indicator counts as it would without the school.
+  assert.deepEqual(resolve([school, said([catholic], 'attendance', 'before_experience')], orientation).prior.traditions, [catholic]);
+  // The sensitivity analysis.
+  assert.deepEqual(resolve([school], orientation, null, [episode(1)], { withSchooling: true }).prior.traditions, [catholic]);
+});

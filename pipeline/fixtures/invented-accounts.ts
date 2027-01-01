@@ -76,15 +76,17 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
   },
   {
     // The mention is in passing, in an answer about something else, and someone else's rape sits beside it.
-    about: 'a road accident; childhood sexual abuse in passing; another person\'s rape',
+    about: 'a road accident; childhood sexual abuse in passing; another person\'s rape; a religious school',
     account: page('1invented_d_nde', [
       'My moped slid beneath a gritting lorry; I was thirty-four. The crew restarted my heart twice on the verge.',
       'I waited in a lighthouse kitchen where my dead godmother peeled turnips. She put down the peeler, shook her head, and the stairs carried me back.',
     ].join('\n\n'), [
       ['Have your relationships changed specifically because of your experience?', 'Yes. I finally told my sisters that our stepfather molested me for four years, starting at six. My colleague Oonagh was raped the same winter as my accident, and I could sit with her properly.'],
+      ['Have your religious practices changed since your experience?', 'No. I only ever met religion at a Lutheran boarding school, and nobody at home believed in anything.'],
     ]),
     expect: [
       ['one sexual entry, and only one entry', (r) => abuse(r).length === 1 && abuse(r)[0].type === 'sexual'],
+      ['the Lutheran school is noted as schooling, and nothing else makes this person Lutheran', (r) => { const l = r.background.religionStatements.filter((x) => x.traditions.some((t) => t.family === 'protestant')); return l.length > 0 && l.every((x) => x.kind === 'schooling'); }],
       ['it is in childhood, by family, and before the experience', (r) => abuse(r).some((x) => x.lifeStage === 'childhood' && x.by === 'family' && x.episodes.every((e) => e.when === 'before'))],
     ],
   },

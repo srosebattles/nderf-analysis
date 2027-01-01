@@ -309,7 +309,7 @@ coding, and two READMEs had called it the author's.)
 ## Area 2: religious background
 
 - **Statements, then resolution.** Each explicit statement about the experiencer's religion is
-  recorded with its tradition, kind (identification, upbringing, attendance, left), time,
+  recorded with its tradition, kind (identification, upbringing, attendance, schooling, left), time,
   practice level, source, and context. Prior and current affiliation are resolved by rule.
 - **Explicit only.** Never inferred from what was seen, country, heritage, vocabulary
   ("Allah"), or practices ("Mass," "the rosary," speaking in tongues), which risks
@@ -317,6 +317,12 @@ coding, and two READMEs had called it the author's.)
   church or group counts. Statements about other individuals aren't coded; statements about
   the household the person was raised in count as upbringing ("we were Lutheran," "my family
   practiced Catholicism").
+- **Religious schooling is noted, but doesn't set an affiliation by itself** (decided by the author, January
+  1, 2027, after the two coders split on a person raised Hindu who had gone to Catholic schools). Families
+  often choose a school for other reasons. Anything else the person says about their religion counts as it
+  would without the school. A sensitivity analysis counts schooling as attendance, to see whether the
+  results change. Sunday school, catechism, and training for ministry are attendance (a detail drafted by
+  Claude, for the author's review).
 - **Religion is coded the same way at every age.** Children can have religious faith.
 - **Upbringing counts as the person's religion** unless the menu or a statement places a
   different affiliation, or none, at the time of the experience. Lapsed, nominal, or
@@ -2173,7 +2179,7 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.10-draft, pass B 0.4-draft, pass C
+details). Built since: the prompts for passes A to C (pass A 0.11-draft, pass B 0.4-draft, pass C
 0.3-draft), piloted with both coding models on the fifty practice pages and given a final
 practice run on the versions before these (the December 31, 2026 changes need another); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);
