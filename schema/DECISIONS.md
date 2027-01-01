@@ -649,14 +649,24 @@ trial-coded on that round and revised. Everything below is in the schema (v4 dra
 
 ### People in detail: vital status and what the experiencer knew
 
-- **Vital status,** for people and animals, at the time of the experience, as the experiencer
-  reports it (including what they learned afterward): alive; dead; died before birth
-  (miscarriage, stillbirth, or abortion, which one if stated); in the womb at the time; not
-  yet conceived; not yet born, timing unclear; or not stated. "Died before birth" rather than
-  "never born," and "not yet conceived" rather than a label such as "pre-existing soul":
-  vital status records a timing the text reports, not a belief about what the being is, and a
-  child already in the womb is kept apart from one conceived later. The experiencer's own
-  framing (a soul waiting to come) stays in the words.
+- **Vital status** records whether a person or animal was living when the experience happened. It goes by
+  everything the experiencer reports, including what they found out later. So if they met a friend they
+  believed was alive, and then learned the friend had already died, the friend's status is dead.
+
+  | Status | Used for |
+  |---|---|
+  | Alive | Someone living at the time. |
+  | Dead | Someone who had been born and had died by then. |
+  | Died before birth | A child who died by miscarriage, stillbirth, or abortion. Which of these it was is recorded if the account says. |
+  | In the womb | A child whose mother was already pregnant then. |
+  | Not yet conceived | A child conceived after the experience. |
+  | Not yet born, timing unclear | A child born later, when the account doesn't say whether the pregnancy had begun. |
+  | Not stated | The account doesn't say. |
+
+  The names describe timing only. They don't say what the being is. That is why the codebook uses "died
+  before birth" and not "never born," and "not yet conceived" and not "pre-existing soul." If the
+  experiencer calls the child something like "a soul waiting to come," those words are kept with the
+  encounter, and the status still records only the timing.
 - **What the experiencer knew at the time:** "knew" when the text says so, or when the death
   plainly comes earlier in their own story; "didn't know" only when the text says so (they
   learned afterward, or were surprised because they believed the person alive); otherwise "not
@@ -1603,20 +1613,19 @@ Decided November 22, 2026, before the hypotheses.
   before the full run as a go/no-go check. After the freeze, both coders code the holdout, and
   the project's author hand-codes its main outcomes without seeing any model's codes for those
   pages: which episodes qualify, prior religion, who was met with any Jesus claims, and the Jesus
-  mentions. Each coder's agreement with the author is reported as its accuracy. If the Claude coder
-  falls short of a bar stated in the registration on a main outcome, the prompt is fixed for both, the
+  mentions. Each coder's agreement with the author is reported as its accuracy. One rule holds for
+  both coders (decided by the author, January 1, 2027): if either falls short of a bar stated in the
+  registration on a main outcome, the prompt they share is fixed once, for both, the
   change is recorded as a dated amendment before any analysis is run, and a fresh practice round
   checks the fix. The holdout pages are then coded and analyzed with every other page. The bar,
   and how many of the two hundred pages are hand-coded, are set with the analysis plan.
 - **A reserve for a failed holdout check** (December 6, 2026). The 100 pages just above the
   holdout in ranking.json are set aside now, unread. They are used only if the holdout
   check fails: after the prompt is fixed and a practice round checks the fix, the author
-  hand-codes the reserve's main outcomes without seeing any model's codes, and the fixed
-  prompt must clear the same bar there. If it does, the full run goes ahead. If it doesn't,
-  the run still goes ahead with the fixed prompt, and the accuracy reported is the
-  reserve's, stated as falling short of the bar. If only the OpenAI coder falls short, nothing is
-  fixed: its run goes ahead on the same prompts, and its accuracy is stated beside its results (decided
-  by the author, December 31, 2026). If the reserve isn't needed, its pages are
+  hand-codes the reserve's main outcomes without seeing any model's codes, and both coders code it on
+  the fixed prompt and are held to the same bar. Both full runs then go ahead whatever the reserve
+  shows. Each coder's accuracy is the reserve's, reported beside its results, and a coder that still
+  falls short is said to. If the reserve isn't needed, its pages are
   coded and analyzed with every other page. Since the holdout will hold only a few dozen
   pages with a Jesus claim, every agreement figure is reported with its 95% Wilson
   interval; the bar applies to the figure itself.
@@ -1850,14 +1859,14 @@ Decided November 22, 2026, before the hypotheses.
     questionnaire form is adjusted for, since the named-figures item that arrived in 2011 names
     Jesus.
   - The holdout check: the author hand-codes all 200 holdout pages' main outcomes. The full run
-    goes ahead if, for Jesus claims, the Claude coder finds at least 9 in 10 of the author's and at
+    goes ahead if, for Jesus claims, each coder finds at least 9 in 10 of the author's and at
     least 9 in 10 of its own are ones the author accepts; and if it agrees with the author on at
     least 90% of pages for which episodes qualify and for prior religion. Cohen's kappa is
     reported alongside, not used as the bar.
   - Every rate gets a 95% Wilson interval.
   - The tested comparisons are logistic regressions of whether each person reports the
     encounter on their group, adjusted for account length (the logarithm of one plus the number
-    of words in the narrative, since six accounts have none), the year the account was first
+    of words in the narrative, since four accounts have none), the year the account was first
     posted (as a number), questionnaire form, and translation (flagged or not). Year and form
     overlap, since the forms followed one another in time; that makes their own coefficients
     imprecise but doesn't affect the comparison between groups, and their coefficients aren't
