@@ -831,6 +831,14 @@ test('cluster 8: predispositions, influence, changed explanations, longing to re
   });
   assert.equal(denied({}), true);
   assert.equal(denied({ category: 'named_figure' }), false); // needs a canonical name
+
+  // The coder gets these on its second try, so each has to say what to do with the paired field too.
+  const figure = (d: object) => {
+    const r = CodedRecord.safeParse(withChange(coded, (c) => Object.assign(c.encounters[1].identity[0], { category: 'named_figure', name: null, suggestedSubcategory: null, tie: null }, d)));
+    return r.success ? [] : r.error.issues.map((i) => i.message);
+  };
+  assert.ok(figure({ suggestedSubcategory: 'other_religious_figure' }).some((m) => m.includes('takes another category, with suggestedSubcategory null')));
+  assert.ok(figure({ category: 'other', suggestedSubcategory: 'other_religious_figure' }).some((m) => m.includes('null for every other category')));
   assert.equal(denied({ category: 'family', name: 'Some Name' }), false); // never named
 
   assert.equal(parses((c) => { c.encounters[0].vital!.apparentCondition = 'healed_or_whole'; }), true);

@@ -905,10 +905,14 @@ export function identityClaimIssues(c: {
   }
   if (c.how.includes('not_stated') && c.how.length > 1) issue("'not_stated' can't be combined with another basis");
   const named = c.category === 'named_figure' || c.category === 'living_religious_leader';
-  if (named && c.name === null) issue(`${c.category} needs a canonical name`);
+  // The coder sees these messages on its second try, so each one gives the whole fix: a message that only
+  // asked for a name sent a nameless figure to another category with its subcategory still filled in.
+  if (named && c.name === null) {
+    issue(`${c.category} needs a canonical name; a figure the text gives no name takes another category, with suggestedSubcategory null`);
+  }
   if (has(PRIVATE_PERSON_CATEGORIES, c.category) && c.name !== null) issue(`${c.category} never gets a canonical name`);
   if ((c.category === 'named_figure') !== (c.suggestedSubcategory !== null)) {
-    issue('suggestedSubcategory is given exactly for named_figure');
+    issue('suggestedSubcategory is given for named_figure, and is null for every other category');
   }
   const t = c.tie;
   const needsTie = ['family', 'relative_never_met', 'friend_or_acquaintance', 'clergy_known_personally'].includes(c.category);
