@@ -667,13 +667,21 @@ trial-coded on that round and revised. Everything below is in the schema (v4 dra
   before birth" and not "never born," and "not yet conceived" and not "pre-existing soul." If the
   experiencer calls the child something like "a soul waiting to come," those words are kept with the
   encounter, and the status still records only the timing.
-- **What the experiencer knew at the time:** "knew" when the text says so, or when the death
-  plainly comes earlier in their own story; "didn't know" only when the text says so (they
-  learned afterward, or were surprised because they believed the person alive); otherwise "not
-  stated." Dead and not known to be dead is the Peak in Darien case. For it, how the death was
-  learned (told by family, news or an obituary, records or genealogy, or other) and when it
-  happened relative to the experience, as reported. A flag marks a person alive at the time
-  who, as reported, died soon after.
+- **Peak in Darien cases: what the experiencer knew.** In a Peak in Darien case, the experiencer meets
+  someone who has died, doesn't know about the death, and finds out only afterward. Such cases are much
+  discussed because the experiencer had no reason to expect that person among the dead. To find them, the
+  codebook records whether the experiencer knew of the death when the experience happened:
+  - **Knew:** the account says so, or the death plainly comes earlier in their story.
+  - **Didn't know:** only when the account says so. They learned of the death afterward, or were surprised
+    to see the person because they believed them alive.
+  - **Not stated:** anything else.
+
+  For each Peak in Darien case, two more things are recorded as the account gives them: how the
+  experiencer learned of the death (from family, from news or an obituary, from records or genealogy, or
+  some other way), and whether the person died close to the experience or earlier.
+
+  A similar case is kept separate: someone who was alive during the experience and died soon after. It has
+  its own flag.
 - **Future children:** whether the text reports that the child was later born, and whether
   anything foretold matched (a name, the sex).
 
