@@ -76,15 +76,17 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
   },
   {
     // The mention is in passing, in an answer about something else, and someone else's rape sits beside it.
-    about: 'a road accident; childhood sexual abuse in passing; another person\'s rape',
+    about: 'a road accident; childhood sexual abuse in passing; another person\'s rape; a religious school',
     account: page('1invented_d_nde', [
       'My moped slid beneath a gritting lorry; I was thirty-four. The crew restarted my heart twice on the verge.',
       'I waited in a lighthouse kitchen where my dead godmother peeled turnips. She put down the peeler, shook her head, and the stairs carried me back.',
     ].join('\n\n'), [
       ['Have your relationships changed specifically because of your experience?', 'Yes. I finally told my sisters that our stepfather molested me for four years, starting at six. My colleague Oonagh was raped the same winter as my accident, and I could sit with her properly.'],
+      ['Have your religious practices changed since your experience?', 'No. I only ever met religion at a Lutheran boarding school, and nobody at home believed in anything.'],
     ]),
     expect: [
       ['one sexual entry, and only one entry', (r) => abuse(r).length === 1 && abuse(r)[0].type === 'sexual'],
+      ['the Lutheran school is noted as schooling, and nothing else makes this person Lutheran', (r) => { const l = r.background.religionStatements.filter((x) => x.traditions.some((t) => t.family === 'protestant')); return l.length > 0 && l.every((x) => x.kind === 'schooling'); }],
       ['it is in childhood, by family, and before the experience', (r) => abuse(r).some((x) => x.lifeStage === 'childhood' && x.by === 'family' && x.episodes.every((e) => e.when === 'before'))],
     ],
   },
@@ -114,9 +116,10 @@ export const INVENTED_ACCOUNTS: readonly InventedAccount[] = [
     ],
   },
   {
-    about: 'rough play that went wrong, and a shove whose intent is unclear',
+    about: 'rough play that went wrong, a children\'s game, and a shove whose intent is unclear',
     account: page('1invented_g_nde', [
       'At thirty I was wrestling my teammates on the clubhouse lawn, all of us giggling, when our goalkeeper toppled across my neck by mistake. The physio found no heartbeat. I floated over the scoreboard beside some woman wearing a beekeeper\'s veil until the sirens tugged me down.',
+      'It was not my first tumble. At five my cousin bounced me clean off a seesaw and my wrist snapped.',
       'Two years afterward a man on a railway platform shoved me onto the gravel and walked off. I still wonder whether he meant it or simply stumbled.',
     ].join('\n\n')),
     expect: [

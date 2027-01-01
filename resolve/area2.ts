@@ -8,7 +8,7 @@ import {
 } from '../schema/codebook-schema.ts';
 import { anchorEpisodeId, anchorPartIndex, type DerivedEpisodeInput, type EpisodeRuleInput, type ResolvedEpisodes } from './area1.ts';
 
-export const AREA2_RULE_VERSION = '0.1';
+export const AREA2_RULE_VERSION = '0.2';
 
 /** What the religion rules read from the coded record (full or first-run). */
 export interface ReligionRuleInput {
@@ -27,6 +27,8 @@ export interface DerivedReligionInput {
 export interface ReligionOptions {
   /** Leave out statements offered to explain the experience: the sensitivity analysis. */
   withoutEncounterPrompted?: boolean;
+  /** Count religious schooling as if it were attendance: a sensitivity analysis. */
+  withSchooling?: boolean;
   ruleVersion?: string;
 }
 
@@ -60,8 +62,10 @@ export function conflicts(a: Tradition, b: Tradition): boolean {
   return false;
 }
 
-/** Attendance sets an affiliation only when it names a church or group: a bare "church" doesn't. */
-const counts = (s: ReligionStatement) => s.kind !== 'attendance' || s.traditions.some((t) => t.family !== 'christian_unspecified');
+/** Attendance sets an affiliation only when it names a church or group: a bare "church" doesn't. Going
+ *  to a religious school never does by itself, since a family may choose one for other reasons. */
+const counts = (s: ReligionStatement, withSchooling = false) =>
+  s.kind === 'schooling' ? withSchooling : s.kind !== 'attendance' || s.traditions.some((t) => t.family !== 'christian_unspecified');
 
 type Affiliation = ResolvedReligion['prior'];
 
@@ -137,7 +141,7 @@ export function resolveReligion(
 
   const statements = coded.background.religionStatements
     .filter((s) => !(opts.withoutEncounterPrompted && s.context === 'explaining_experience'))
-    .filter(counts);
+    .filter((s) => counts(s, opts.withSchooling));
   // Childhood statements count toward the experience's own moment only when it happened in
   // childhood; otherwise they, and any upbringing, are the fallback.
   const inChildhood = anchor?.child.value === 'yes';

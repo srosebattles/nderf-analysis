@@ -7,7 +7,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test schema/*.test.ts schema/tables/*.test.ts derive/*.test.ts pipeline/*.test.ts resolve/*.test.ts tools/*.test.ts",
+    "test": "node --test schema/*.test.ts schema/tables/*.test.ts derive/*.test.ts pipeline/*.test.ts resolve/*.test.ts tools/*.test.ts tools/hand-code/*.test.ts",
     "check:overlap": "node tools/check-overlap.ts",
     "render:tables": "node tools/render-named-figures.ts && node tools/render-visual-features.ts && node tools/render-media-sources.ts",
     "check:derive": "node tools/check-derive.ts",
@@ -17,6 +17,8 @@
     "check:omissions": "node tools/check-omissions.ts",
     "check:coder": "node tools/check-coder.ts",
     "build:countries": "node tools/build-country-table.ts",
+    "hand-code": "node --disable-warning=ExperimentalWarning tools/hand-code.ts",
+    "score:hand-codes": "node tools/score-hand-codes.ts",
     "power": "node tools/power-estimate.ts"
   },
   "dependencies": {

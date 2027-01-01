@@ -695,7 +695,9 @@ export type ConditionStatement = z.infer<typeof ConditionStatement>;
 export const ReligionStatement = obj({
   /** Several for "several faiths", dual belonging, or a group attended alongside. */
   traditions: z.array(Tradition).min(1),
-  kind: z.enum(['identification', 'upbringing', 'attendance', 'left']),
+  /** 'schooling': going to a religious school. Recorded, but it never sets an affiliation by itself
+   *  (resolve/area2.ts); other statements on the page do that. */
+  kind: z.enum(['identification', 'upbringing', 'attendance', 'schooling', 'left']),
   when: z.enum(['childhood', 'before_experience', 'at_experience', 'after_experience', 'now', 'unspecified']),
   practice: z.enum(['devout', 'nominal', 'lapsed', 'non_practicing']).nullable(), // doesn't change affiliation
   term: CopiedText, // as written: 'Pentecostal church'

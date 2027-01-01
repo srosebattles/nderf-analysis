@@ -104,9 +104,13 @@ boilerplate inside a narrative or answer, by its opening and closing words copie
 ## Religion and heritage
 
 What counts:
-- The person's own identification, upbringing, attendance, or leaving.
+- The person's own identification, upbringing, attendance, schooling, or leaving.
 - The household they were raised in counts as upbringing ("we were Lutheran").
 - Attending a named church or group counts.
+- Going to a religious school ("a Lutheran boarding school") is its own `kind`, `schooling`, never
+  `attendance` or `upbringing`. Record whatever else the text says about the person's religion as its own
+  entry. Sunday school, catechism, and training for ministry aren't schooling in this sense: they are
+  `attendance`.
 - Religion is coded the same way at every age.
 
 What doesn't:
@@ -193,9 +197,10 @@ act or only describe it. Give each event, or each stretch of abuse, its own entr
 - `lifeStage`: `childhood` is under eighteen; `both` is for a stretch that ran on into adulthood.
 - `by`: `family` includes a spouse, a partner, and step-relatives; `known` is anyone else the person
   knew.
-- Rough play that wasn't meant to hurt (friends wrestling on a lawn) isn't recorded, whatever came of
-  it, unless the person calls it abuse or assault. When the text leaves the intent unclear, record it.
-  A sexual act against someone who didn't agree to it is never play.
+- Rough play isn't recorded, whatever came of it, unless the person calls it abuse or assault: friends
+  wrestling on a lawn, or children shoving and tussling in a game, even if the text doesn't say
+  whether harm was meant. Outside of play, when the intent is unclear, record it. A sexual act against
+  someone who didn't agree to it is never play.
 - Not recorded: verbal or emotional abuse, taunts, and neglect, when the text names them as that and
   nothing more; bullying, unless the text describes it as physical or sexual.
 - Also not recorded: what was done to someone else, even in the same account; what the person did to

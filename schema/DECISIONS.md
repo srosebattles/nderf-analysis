@@ -309,7 +309,7 @@ coding, and two READMEs had called it the author's.)
 ## Area 2: religious background
 
 - **Statements, then resolution.** Each explicit statement about the experiencer's religion is
-  recorded with its tradition, kind (identification, upbringing, attendance, left), time,
+  recorded with its tradition, kind (identification, upbringing, attendance, schooling, left), time,
   practice level, source, and context. Prior and current affiliation are resolved by rule.
 - **Explicit only.** Never inferred from what was seen, country, heritage, vocabulary
   ("Allah"), or practices ("Mass," "the rosary," speaking in tongues), which risks
@@ -317,6 +317,12 @@ coding, and two READMEs had called it the author's.)
   church or group counts. Statements about other individuals aren't coded; statements about
   the household the person was raised in count as upbringing ("we were Lutheran," "my family
   practiced Catholicism").
+- **Religious schooling is noted, but doesn't set an affiliation by itself** (decided by the author, January
+  1, 2027, after the two coders split on a person raised Hindu who had gone to Catholic schools). Families
+  often choose a school for other reasons. Anything else the person says about their religion counts as it
+  would without the school. A sensitivity analysis counts schooling as attendance, to see whether the
+  results change. Sunday school, catechism, and training for ministry are attendance (a detail drafted by
+  Claude, for the author's review).
 - **Religion is coded the same way at every age.** Children can have religious faith.
 - **Upbringing counts as the person's religion** unless the menu or a statement places a
   different affiliation, or none, at the time of the experience. Lapsed, nominal, or
@@ -1194,9 +1200,10 @@ as what caused the experience and on the other in passing, and two more report a
 - **Details drafted by Claude, for the author's review:** one event of two types gets two entries, which share
   one timing, since the attack as a whole is what the experience followed (Sol had split a rape from the
   strangling in the same attack);
-  being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; rough play not
-  meant to hurt isn't recorded unless the person calls it abuse or assault, but it is when the intent is
-  unclear (decided by the author, January 1, 2027);
+  being held at knifepoint or gunpoint is physical, but a threat alone isn't recorded; rough play,
+  children's included, isn't recorded unless the person calls it abuse or assault, even if the text
+  doesn't say whether harm was meant; outside of play, unclear intent is recorded (decided by the
+  author, January 1, 2027);
   childhood is
   under eighteen, and a stretch that ran on into adulthood is "both"; a spouse or partner is family; and
   war, accidents, medical treatment, past lives, and what a being did inside the experience are left
@@ -1640,6 +1647,31 @@ Decided November 22, 2026, before the hypotheses.
   change is recorded as a dated amendment before any analysis is run, and a fresh practice round
   checks the fix. The holdout pages are then coded and analyzed with every other page. The bar,
   and how many of the two hundred pages are hand-coded, are set with the analysis plan.
+- **How the author codes by hand** (January 1, 2027; drafted by Claude, for the author's review).
+  `npm run hand-code` shows one page at a time, with the same passages the models are given and the main
+  outcomes' questions beside it, and saves the answers privately.
+  - It never reads or shows a model's answers. It numbers pages instead of naming them, because an account's
+    ID holds NDERF's own classification.
+  - The author answers what happened, and the rule that judges the models' codes decides what qualifies.
+  - A button finds words that can mean Jesus. It is a plain word search, offered because a single
+    mention is easy to miss on a long page. It decides nothing, and the write-up says it was used.
+  - The holdout opens only after the freeze and once the registration's link is given; the reserve, only
+    after the holdout has been compared. A page's answers lock when it is compared, and the holdout is
+    compared only when all of it is finished.
+  - The author can code the first twenty pages a second time, kept apart from the first, to measure their
+    own consistency. A second person's codes can be kept the same way.
+- **What the holdout comparison counts** (January 1, 2027; drafted by Claude, for the author's review).
+  The unit is the page, as `npm run score:hand-codes` calculates it:
+  - *Jesus claims:* whether anyone met in any of the page's experiences is claimed to be Jesus, with any
+    certainty. Counting every experience, qualifying or not, gives the check more pages to judge by; the
+    figure for qualifying experiences alone is shown beside it.
+  - *A claim the author accepts* is one on a page where the author's own codes, made blind, also have a
+    Jesus claim. Nobody looks at a model's claim afterward and decides to allow it.
+  - *Which experiences qualify:* the same number of qualifying experiences. Experiences aren't matched
+    one to one, so two coders could agree on the number and mean different ones. Their labels are printed
+    wherever the numbers differ.
+  - *Prior religion:* the same set of religion families (Catholic, Protestant, Hindu, and so on).
+  - Mentions of Jesus, and everyone else met, are reported without a bar.
 - **A reserve for a failed holdout check** (December 6, 2026). The 100 pages just above the
   holdout in ranking.json are set aside now, unread. They are used only if the holdout
   check fails: after the prompt is fixed and a practice round checks the fix, the author
@@ -1932,6 +1964,24 @@ Decided November 22, 2026, before the hypotheses.
     mean about 170 people, but anything from about 50 to 570 fits, and even at 170 only gaps of about
     eleven points or more could be seen reliably.
   - The rules for the group and the comparisons are written as code before the freeze.
+- **The sex of the beings met, by the experiencer's own sex** (exploratory; January 1, 2027). A question
+  from the author, with no prediction registered: do men and women report different proportions of female
+  and male beings? Both coders already record what it needs, so it takes no further coding.
+  - For each person with a qualifying experience, the measure is the share of female beings among the
+    beings they describe as female or male. Women's shares are then compared with men's. The
+    experiencer's sex is NDERF's own field, and people without it are left out and counted.
+  - Three kinds of beings are reported apart: figures known by name, such as Jesus and Mary; relatives and
+    others known in life; and everyone else. The last is the clearest test, since nothing about who those
+    beings are settles their sex beforehand.
+  - Animals are left out, and so are people physically present, such as a surgeon.
+  - Many beings have no stated sex. How many is reported beside every figure, for women and men
+    separately, since the two may differ in how often they mention it.
+  - A group counts as one being, because the codebook doesn't record how many of each sex it held. So
+    whether a crowd seemed balanced can't be asked without a later pass.
+  - It compares what people report. It can't show that anyone misjudged a proportion, since there is no
+    true count to compare with. Misjudging is well documented elsewhere: people shown a grid of faces
+    overestimate whichever sex is in the minority (Khaw, Kranton, and Huettel, 2021), and listeners of
+    both sexes overestimate women's share of a conversation (Cutler and Scott, 1990).
 - **Miller's figures, matched** (November 30, 2026). Miller read 141 consecutive NDERF cases, a
   fifth of which brought up Jesus; after setting aside drug experiences, dreams and visions,
   attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
@@ -2154,7 +2204,7 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.9-draft, pass B 0.4-draft, pass C
+details). Built since: the prompts for passes A to C (pass A 0.11-draft, pass B 0.4-draft, pass C
 0.3-draft), piloted with both coding models on the fifty practice pages and given a final
 practice run on the versions before these (the December 31, 2026 changes need another); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);

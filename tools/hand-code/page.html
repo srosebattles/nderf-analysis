@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand-coding</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.ts"></script>
+</head>
+<body>
+<header>
+  <strong id="sample"></strong>
+  <span class="nav">
+    <button type="button" id="previous">Previous</button>
+    <select id="picker" aria-label="Go to a page"></select>
+    <button type="button" id="next">Next</button>
+  </span>
+  <span id="progress"></span>
+  <span id="status" role="status"></span>
+  <nav>Full rules: <a href="/rules/common" target="_blank">all</a>, <a href="/rules/pass-a" target="_blank">experiences and religion</a>, <a href="/rules/pass-b" target="_blank">beings</a>, <a href="/rules/pass-c" target="_blank">mentions</a></nav>
+</header>
+<main>
+  <article id="account" tabindex="0" aria-label="The account"></article>
+  <form id="form" aria-label="Your answers"></form>
+</main>
+</body>
+</html>
