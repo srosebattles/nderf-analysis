@@ -387,7 +387,14 @@ coding, and two READMEs had called it the author's.)
     non-Trinitarian (Catholic and Lutheran; Protestant and Jehovah's Witness); or two different
     kinds of no religion (agnostic and atheist). A conflict is flagged and the menu's answer is
     used. With no informative menu answer, the same test runs between the statements
-    themselves, and statements in conflict leave religion unknown, flagged.
+    themselves.
+  - Statements that conflict with each other keep what they agree on, flagged (decided by the author,
+    January 1, 2027): agnostic and atheist leave no religion, with no kind given; Lutheran and Baptist leave
+    Protestant. Those that agree on nothing (Catholic and Lutheran; no religion and a religion) leave
+    religion unknown, or the menu's answer if it gave one. Before this, every such conflict left religion
+    unknown, which lost people whose statements all said the same broad thing. It was noticed
+    when one practice page changed from no religion to unknown between two runs. About half the archive has
+    no menu to settle such a case.
   - "Other or several" with no text naming a tradition leaves religion unknown, as "Do not
     know," "No comment," an untouched "Select," and an unrecognized answer do (the first two
     keep their own status).

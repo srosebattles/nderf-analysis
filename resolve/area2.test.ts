@@ -135,3 +135,21 @@ test('religious schooling is noted but sets no affiliation by itself, except in 
   // The sensitivity analysis.
   assert.deepEqual(resolve([school], orientation, null, [episode(1)], { withSchooling: true }).prior.traditions, [catholic]);
 });
+
+test('statements that disagree keep what they agree on, flagged; those that agree on nothing stay unknown', () => {
+  const before = (...traditions: Tradition[]) => traditions.map((t) => said([t], 'identification', 'before_experience'));
+  const prior = (statements: ReligionStatement[], field: ReligionFieldValue | null = orientation) => { const p = resolve(statements, field).prior; return [p.status, p.traditions, p.conflict]; };
+  for (const order of [(x: Tradition[]) => x, (x: Tradition[]) => [...x].reverse()]) {
+    assert.deepEqual(prior(before(...order([none('agnostic'), none('nothing_religious')]))), ['resolved', [none()], true]);
+    assert.deepEqual(prior(before(...order([protestant('lutheran'), protestant('baptist')]))), ['resolved', [protestant()], true]);
+    assert.deepEqual(prior(before(...order([catholic, protestant('lutheran')]))), ['unknown', [], true]);
+    assert.deepEqual(prior(before(...order([catholic, none('atheist')]))), ['unknown', [], true]);
+    // With a menu answer: what the statements agree on, or else the menu's answer, whichever comes first.
+    assert.deepEqual(prior(before(...order([protestant('lutheran'), protestant('baptist')])), menu('christian_protestant', protestant())), ['resolved', [protestant()], true]);
+    assert.deepEqual(prior(before(...order([catholic, protestant('lutheran')])), menu('christian_other', christian)), ['resolved', [christian], true]);
+    assert.deepEqual(prior(before(...order([none('agnostic'), none('atheist')])), menu('unaffiliated_agnostic', none('agnostic'))), ['resolved', [none('agnostic')], true]);
+  }
+  // A tradition alongside the disagreement is kept, and agreement isn't flagged.
+  assert.deepEqual(prior(before(protestant('lutheran'), newAge, protestant('baptist'))), ['resolved', [protestant(), newAge], true]);
+  assert.deepEqual(prior(before(none(), none('agnostic'))), ['resolved', [none('agnostic')], false]);
+});

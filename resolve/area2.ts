@@ -8,7 +8,7 @@ import {
 } from '../schema/codebook-schema.ts';
 import { anchorEpisodeId, anchorPartIndex, type DerivedEpisodeInput, type EpisodeRuleInput, type ResolvedEpisodes } from './area1.ts';
 
-export const AREA2_RULE_VERSION = '0.2';
+export const AREA2_RULE_VERSION = '0.3';
 
 /** What the religion rules read from the coded record (full or first-run). */
 export interface ReligionRuleInput {
@@ -82,6 +82,27 @@ function combine(traditions: readonly Tradition[]): Tradition[] | null {
   return out;
 }
 
+/** What traditions still agree on when two of them are different kinds of no religion (agnostic and
+ *  atheist), or different Protestant families (Lutheran and Baptist): no religion, or Protestant. */
+function commonGround(traditions: readonly Tradition[]): Tradition[] {
+  const several = (values: readonly (string | null)[]) => new Set(values.filter((v) => v !== null && v !== 'unspecified')).size > 1;
+  const noReligion = several(traditions.map(kindOf));
+  const protestant = several(traditions.map(protestantFamilyOf));
+  return traditions.map((t): Tradition =>
+    noReligion && t.family === 'unaffiliated' ? { family: 'unaffiliated', kind: null }
+    : protestant && t.family === 'protestant' ? { family: 'protestant', protestantFamily: 'unspecified', body: null }
+    : t);
+}
+
+/** Combines traditions, falling back to what they agree on, which is flagged as a conflict. Null when they
+ *  agree on nothing (Catholic and Lutheran; no religion and a religion). */
+function settle(traditions: readonly Tradition[]): { traditions: Tradition[]; conflict: boolean } | null {
+  const whole = combine(traditions);
+  if (whole) return { traditions: whole, conflict: false };
+  const shared = combine(commonGround(traditions));
+  return shared && { traditions: shared, conflict: true };
+}
+
 /** The practice stated with the resolved traditions, when the statements agree on one. */
 function practiceOf(used: readonly ReligionStatement[]): Affiliation['practice'] {
   const values = [...new Set(used.map((s) => s.practice).filter((p) => p !== null))];
@@ -96,29 +117,35 @@ function resolveAffiliation(menu: ReligionFieldValue | null, atTime: readonly Re
 
   if (informative) {
     // The menu wins. Statements about the same time add a tradition, make the menu's more
-    // specific, or conflict with it (flagged); a bare "Christian" never overrides it.
-    let traditions: Tradition[] = [informative];
-    let conflict = false;
+    // specific, or conflict with it (flagged); a bare "Christian" never overrides it. Statements that
+    // fit the menu but not each other leave what they agree on, or else the menu's answer alone.
+    const menuAlone = { traditions: [informative], conflict: false };
+    let result = menuAlone;
+    let againstMenu = false;
+    const fitting: Tradition[] = [];
     const used: ReligionStatement[] = [];
     const changed: ReligionStatement[] = [];
     for (const s of held) {
       for (const t of s.traditions) {
-        if (conflicts(informative, t)) { conflict = true; continue; }
+        if (conflicts(informative, t)) { againstMenu = true; continue; }
         used.push(s);
-        const next = combine([...traditions, t]);
-        if (next === null) { conflict = true; continue; }
-        if (JSON.stringify(next) !== JSON.stringify(traditions)) changed.push(s);
-        traditions = next;
+        fitting.push(t);
+        const next = settle([informative, ...fitting]) ?? { ...menuAlone, conflict: true };
+        if (JSON.stringify(next.traditions) !== JSON.stringify(result.traditions)) changed.push(s);
+        result = next;
       }
     }
-    return { status: 'resolved', traditions, basis: 'menu', practice: practiceOf(used), conflict, usesEncounterPromptedStatement: prompted(changed) };
+    return {
+      status: 'resolved', traditions: result.traditions, basis: 'menu', practice: practiceOf(used),
+      conflict: againstMenu || result.conflict, usesEncounterPromptedStatement: prompted(changed),
+    };
   }
 
   const fromStatements = (statements: readonly ReligionStatement[], basis: Affiliation['basis']): Affiliation | null => {
     if (statements.length === 0) return null;
-    const traditions = combine(statements.flatMap((s) => s.traditions));
-    if (traditions === null) return { status: 'unknown', traditions: [], basis: null, practice: null, conflict: true, usesEncounterPromptedStatement: prompted(statements) };
-    return { status: 'resolved', traditions, basis, practice: practiceOf(statements), conflict: false, usesEncounterPromptedStatement: prompted(statements) };
+    const settled = settle(statements.flatMap((s) => s.traditions));
+    if (settled === null) return { status: 'unknown', traditions: [], basis: null, practice: null, conflict: true, usesEncounterPromptedStatement: prompted(statements) };
+    return { status: 'resolved', ...settled, basis, practice: practiceOf(statements), usesEncounterPromptedStatement: prompted(statements) };
   };
   const statementBasis = held.every((s) => s.source === 'religion_field_text') ? 'religion_field_text' : 'explicit_statement';
   const resolved = fromStatements(held, statementBasis) ?? (left ? null : fromStatements(fallback, 'upbringing'));

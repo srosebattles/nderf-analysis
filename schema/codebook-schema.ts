@@ -1767,7 +1767,7 @@ export const ResolvedAffiliation = obj({
   traditions: z.array(Tradition),
   basis: z.enum(['menu', 'religion_field_text', 'explicit_statement', 'upbringing']).nullable(),
   practice: ReligionStatement.shape.practice,
-  /** Menu and an explicit statement about the same time disagree; flagged, not silently resolved. */
+  /** The menu and a statement about the same time disagree, or two statements do; flagged, not silently resolved. */
   conflict: z.boolean(),
   /** Depends on a statement made to explain the experience (sensitivity analysis drops these). */
   usesEncounterPromptedStatement: z.boolean(),
@@ -1789,6 +1789,8 @@ export type ResolvedAffiliation = z.infer<typeof ResolvedAffiliation>;
  *    alongside it (Catholic + attending Edgar Cayce meetings), narrows it (Protestant made
  *    Baptist), or conflicts with it: no religion against a religion, two different churches,
  *    or two different kinds of no religion. A conflict is flagged and the menu wins.
+ *  - Statements that conflict with each other keep what they agree on, flagged (agnostic and
+ *    atheist: no religion; Lutheran and Baptist: Protestant), or leave the menu's answer, or unknown.
  *  Now: menu > 'now' statements > statements about after the experience, same rules.
  *  Computed in resolve/area2.ts (DECISIONS.md, area 2, "Resolving religion"). */
 export const ResolvedReligion = obj({

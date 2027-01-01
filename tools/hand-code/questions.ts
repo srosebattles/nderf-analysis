@@ -104,6 +104,7 @@ export const ASK: Readonly<Record<Question, Ask>> = {
       'What they wrote can add a religion, or name the church when the menu only says "Christian."',
       'A church they attended counts if it\'s named. Going to a religious school doesn\'t count by itself.',
       'Having left a church, with nothing else said, is "not stated."',
+      'If there\'s no menu answer and their statements disagree, keep what they share: agnostic and atheist is "no religion." Catholic and Lutheran share nothing here, so that\'s "not stated."',
       'Don\'t guess from their country, their family\'s background, or whom they met.',
     ],
   },
@@ -122,7 +123,7 @@ export const ASK: Readonly<Record<Question, Ask>> = {
     title: 'Where do they mention Jesus?',
     rules: [
       'Count only the person\'s own words. NDERF\'s question names Jesus as an example, and that never counts.',
-      'Jesus, Christ, Yeshua, Isa, the Son of God, the Lamb, and a capitalized Savior all mean Jesus, unless the text says otherwise.',
+      'Jesus, Christ, Yeshua, Isa, the Lamb, the Son of God, and a capitalized Savior all mean Jesus, unless the text says otherwise.',
       '"Lord" or "Messiah" alone is unclear, unless the text ties it to Jesus.',
       '"Christian" and "Christmas" don\'t count. Neither does "God."',
       'Tick a box once, however many times it happens there.',
