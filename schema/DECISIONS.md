@@ -1932,6 +1932,24 @@ Decided November 22, 2026, before the hypotheses.
     mean about 170 people, but anything from about 50 to 570 fits, and even at 170 only gaps of about
     eleven points or more could be seen reliably.
   - The rules for the group and the comparisons are written as code before the freeze.
+- **The sex of the beings met, by the experiencer's own sex** (exploratory; January 1, 2027). A question
+  from the author, with no prediction registered: do men and women report different proportions of female
+  and male beings? Both coders already record what it needs, so it takes no further coding.
+  - For each person with a qualifying experience, the measure is the share of female beings among the
+    beings they describe as female or male. Women's shares are then compared with men's. The
+    experiencer's sex is NDERF's own field, and people without it are left out and counted.
+  - Three kinds of beings are reported apart: figures known by name, such as Jesus and Mary; relatives and
+    others known in life; and everyone else. The last is the clearest test, since nothing about who those
+    beings are settles their sex beforehand.
+  - Animals are left out, and so are people physically present, such as a surgeon.
+  - Many beings have no stated sex. How many is reported beside every figure, for women and men
+    separately, since the two may differ in how often they mention it.
+  - A group counts as one being, because the codebook doesn't record how many of each sex it held. So
+    whether a crowd seemed balanced can't be asked without a later pass.
+  - It compares what people report. It can't show that anyone misjudged a proportion, since there is no
+    true count to compare with. Misjudging is well documented elsewhere: people shown a grid of faces
+    overestimate whichever sex is in the minority (Khaw, Kranton, and Huettel, 2021), and listeners of
+    both sexes overestimate women's share of a conversation (Cutler and Scott, 1990).
 - **Miller's figures, matched** (November 30, 2026). Miller read 141 consecutive NDERF cases, a
   fifth of which brought up Jesus; after setting aside drug experiences, dreams and visions,
   attempts at leaving the body on purpose, and cases with warning signs (signs of mental illness,
