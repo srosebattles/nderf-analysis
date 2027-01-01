@@ -72,7 +72,7 @@ export function passB(dataDir: string, episodesRunId: string): PassDefinition<Pa
   };
   return {
     id: 'pass-b',
-    version: '0.4-draft',
+    version: '0.5-draft',
     systemPrompt: PASS_B_PROMPT,
     schema: PassB,
     jsonSchema: wireJsonSchema(PassB),

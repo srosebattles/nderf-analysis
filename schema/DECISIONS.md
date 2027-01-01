@@ -1212,7 +1212,9 @@ as what caused the experience and on the other in passing, and two more report a
   doesn't say whether harm was meant; outside of play, unclear intent is recorded (decided by the
   author, January 1, 2027); a sexual act done to someone who is asleep, drugged, or unconscious is
   recorded, even if it was meant as a prank, since the rule on rough play could be read as leaving it
-  out (decided by the author, January 1, 2027);
+  out (decided by the author, January 1, 2027); abuse that began while the experience was already
+  under way is dated "after," since the person had no such history when the experience began
+  (decided by the author, January 1, 2027);
   childhood is
   under eighteen, and a stretch that ran on into adulthood is "both"; a spouse or partner is family; and
   war, accidents, medical treatment, past lives, and what a being did inside the experience are left
@@ -1954,7 +1956,8 @@ Decided November 22, 2026, before the hypotheses.
   with no prediction registered, since how many accounts report abuse isn't known: are people who report
   sexual violence less likely to meet any being, and more likely to meet a female relative?
   - The group is people with a qualifying experience that the sexual violence caused, came before, or
-    was ongoing during. Violence that came later, or whose timing isn't stated, is counted apart.
+    was ongoing during. Violence that came later, began while the experience was already under way, or
+    has no stated timing is counted apart.
   - Attempted and completed assaults are counted together, and the result is also given without the
     attempts. Assault that caused the experience is also reported apart from earlier abuse, and abuse by
     family apart from the rest.
@@ -2213,10 +2216,11 @@ these tables do, at analysis time. Each lives in `schema/tables/`, validated and
 
 Designed and written in: areas 1 to 4, the schema (v4 draft) with area 4's module, and the four
 pre-registered tables (Marian, named figures, visual features, and area 4's sources and
-details). Built since: the prompts for passes A to C (pass A 0.12-draft, pass B 0.4-draft, pass C
+details). Built since: the prompts for passes A to C (pass A 0.13-draft, pass B 0.5-draft, pass C
 0.3-draft), piloted with both coding models on the fifty practice pages, with a final practice
-round on pass A 0.11-draft (0.12 adds one clause to the rule on rough play, tested by itself
-rather than in another full round); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
+round on pass A 0.11-draft and pass B 0.4-draft (three clauses added since, on sexual acts against
+someone asleep or unconscious, on dating abuse, and on children who died before birth, were each
+tested by themselves rather than in another full round); the first-run record that joins them; and the resolvers for areas 1 and 2 (which
 episodes qualify, country, language, and religion; `resolve/area1.ts`, `resolve/area2.ts`);
 and, on December 7, 2026, the country table and the power estimate's draft (both above).
 Areas 1 to 3 were trial-coded on practice round 1 (all fifty pages in notes, five as full JSON

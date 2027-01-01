@@ -189,8 +189,8 @@ act or only describe it. Give each event, or each stretch of abuse, its own entr
 - `episodes` gives a `when` for every episode on the page, including unrelated ones:
   - `caused_it`: the experience came during the assault itself, or from its injuries;
   - `ongoing`: the experience fell in the years or months of the abuse without being caused by it;
-  - `before`: the abuse ended earlier than the experience. `after`: it began later. Ages and dates can
-    show either;
+  - `before`: the abuse ended earlier than the experience. `after`: it began later, or while the
+    experience was already under way. Ages and dates can show either;
   - `not_stated`: the text doesn't place the two.
   A single attack is one event, however many acts it held: its entries share the same `when`, even if
   only one of the acts brought the experience on.

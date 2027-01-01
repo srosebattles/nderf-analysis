@@ -1591,7 +1591,7 @@ export const AbuseStatement = obj({
   completion: z.enum(['completed', 'attempted']),
   /** Its timing relative to every episode on the page. 'caused_it': the experience came during the
    *  assault itself or from its injuries. 'ongoing': it fell in the years or months of the abuse
-   *  without being caused by it. */
+   *  without being caused by it. 'after': it began later, or while the experience was already under way. */
   episodes: z.array(obj({ episodeId: z.string(), when: z.enum(['caused_it', 'ongoing', 'before', 'after', 'not_stated']) })),
   /** Childhood is under eighteen, unlike an episode's `child`. */
   lifeStage: z.enum(['childhood', 'adulthood', 'both', 'not_stated']),

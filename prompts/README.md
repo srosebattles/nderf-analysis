@@ -6,8 +6,8 @@ own file. Every run records a SHA-256 fingerprint of the exact text it sent.
 | File | Pass | Version |
 |---|---|---|
 | [`common.md`](common.md) | conventions for every pass: where the answer goes and what isn't the coder's to weigh, how an account is laid out, evidence, copied words, and the rules that hold everywhere | |
-| [`pass-a.md`](pass-a.md) | A: episodes, eligibility, background, and provenance | 0.12-draft |
-| [`pass-b.md`](pass-b.md) | B: every being met | 0.4-draft |
+| [`pass-a.md`](pass-a.md) | A: episodes, eligibility, background, and provenance | 0.13-draft |
+| [`pass-b.md`](pass-b.md) | B: every being met | 0.5-draft |
 | [`pass-c.md`](pass-c.md) | C: doctrinal statements and every mention of Jesus | 0.3-draft |
 
 The versions live in each pass's code ([`pipeline/pass-a.ts`](../pipeline/pass-a.ts) and the

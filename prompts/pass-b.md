@@ -161,7 +161,8 @@ The earlier pass recorded those.
     unless they were clergy: what kind of friend waits for a later pass.
   - `tie.relationship` for family and relatives never met: the role, the sex from a gendered
     word or pronouns (never from a name), the number of "greats," the side, and the link. A child
-    who died before birth or was not yet born is a child or sibling by role.
+    who died before birth or was not yet born is `family`, never `relative_never_met`, and is a
+    child or sibling by role.
   - Three or more greats (a great-great-great-grandfather) is `relative_never_met` unless the
     text says they met.
   - `clergy_known_personally` is someone known through that role (one's own pastor, a school
